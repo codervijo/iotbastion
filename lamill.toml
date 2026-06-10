@@ -1,0 +1,55 @@
+# lamill.toml — per-site config consumed by lamill (portfolio/ops) and rankmill (content/audits).
+# [content] = stable identity, authored by hand. [todo] = volatile work state.
+# rankmill output lives in sites/<domain>/rankmill-output/, not here.
+
+schema = "lamill-toml-v1"
+
+[deploy]
+platform = "cf-pages"
+production_branch = "main"
+custom_domains = [
+    "iotbastion.com",
+]
+
+[index]
+indexnow_key = "0bcc259f2516d2fef10d81ca8dca4c88"
+indexnow_enabled = true
+
+[stack]
+framework = "astro"
+
+# Tracked todos for iotbastion.com. status: "done" | "open".
+[[todo]]
+status = "open"
+priority = "medium"
+task = "Check SEO: GSC indexation + coverage (revisit ~2026-06-23)"
+
+[[todo]]
+status = "open"
+priority = "medium"
+task = "Verify GA4 is receiving data (check Realtime after first traffic)"
+
+[[todo]]
+status = "open"
+priority = "low"
+task = "Confirm GSC verification + sitemap submitted (re-run deploy if it timed out)"
+
+[content]
+# Declarative content identity for this site.
+# Authored by the human; consumed by rankmill to generate drafts and run audits.
+# Leave fields empty until you have a deliberate answer. Empty is better than wrong.
+site_type = "blog"
+primary_keyword = "EU Cyber Resilience Act compliance"
+secondary_keywords = [
+    "NIST IR 8259",
+    "SBOMs for embedded devices",
+    "CE marking for connected products",
+    "firmware vulnerability teardown",
+    "embedded device security",
+    "CRA vulnerability reporting obligations",
+]
+icp = "A senior or staff embedded firmware engineer with 5–15 years of experience at a 50–500 person hardware company shipping connected products (industrial IoT, automotive ECUs, medical telemetry, or premium consumer IoT) with EU sales exposure. Their VP of Engineering or Compliance Officer has told them the company must meet CRA vulnerability reporting obligations by September 11, 2026 and full conformity by December 11, 2027. They have $50–500/yr in personal tool budget and meaningful influence over $5K–$50K team-level purchases. They read Hacker News, r/embedded, and Embedded.fm; they are actively searching right now for technical guidance from someone who has actually written firmware, not someone selling them a platform."
+urgency_trigger = "Looming EU CRA deadlines (reporting obligations by September 11, 2026; full conformity by December 11, 2027)"
+penalty = "Missed CRA deadlines and regulatory non‑conformity, risking inability to meet EU obligations and sell connected products into the EU"
+tone = "technical, authoritative, engineer-to-engineer, no fluff"
+law = "EU Cyber Resilience Act (CRA)"
