@@ -1,0 +1,26 @@
+---
+import type { Post } from "../lib/posts";
+import { PillarTag } from "./PillarTag";
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+---
+<article class="group py-6 border-b border-border last:border-0">
+  <div class="flex items-center gap-3 mb-2">
+    <PillarTag pillar={post.pillar} />
+    <span class="font-sans text-xs text-muted-foreground">
+      {post.date} · {post.readTime}
+    </span>
+  </div>
+  <h3 class="font-sans text-xl font-bold leading-snug mb-2">
+    <a
+      href={`/posts/${post.slug}`}
+      class="text-foreground hover:text-accent transition-colors"
+    >
+      {post.title}
+    </a>
+  </h3>
+  <p class="text-[17px] text-muted-foreground leading-relaxed">{post.excerpt}</p>
+</article>

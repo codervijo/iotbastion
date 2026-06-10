@@ -1,0 +1,84 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { EmailSignupCard } from "../components/EmailSignup";
+
+const QUOTES = [
+  {
+    text: "Skipped three weeks of standards reading. Wish I'd had this when we started the gateway redesign.",
+    by: "Senior Firmware Engineer, [industrial gateway vendor]",
+  },
+  {
+    text: "Finally a CRA writeup that doesn't read like it was generated from the regulation itself.",
+    by: "Principal Engineer, [smart appliance OEM]",
+  },
+  {
+    text: "Forwarded to the whole team before I'd finished page two.",
+    by: "Embedded Tech Lead, [building automation]",
+  },
+];
+---
+<Layout>
+  <Fragment slot="head">
+    <title>The CRA Compliance Checklist for Embedded Engineers — iotbastion</title>
+    <meta
+      name="description"
+      content="Three pages. Annex I requirements mapped to what you actually need to implement. Free."
+    />
+    <link rel="canonical" href="https://iotbastion.com/cra-checklist" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The CRA Compliance Checklist for Embedded Engineers" />
+    <meta
+      property="og:description"
+      content="Annex I mapped to code patterns. Free, 3 pages, no marketing."
+    />
+    <meta name="twitter:card" content="summary" />
+  </Fragment>
+
+  <div class="mx-auto max-w-2xl px-5 pt-16 pb-20">
+    <h1 class="text-[2.25rem] sm:text-[2.5rem] font-bold leading-[1.1] tracking-tight mb-5">
+      The CRA Compliance Checklist for Embedded Engineers
+    </h1>
+    <p class="text-[1.15rem] text-muted-foreground leading-relaxed mb-10">
+      Three pages. Annex I requirements mapped to what you actually need to implement. No marketing, no fluff. Free.
+    </p>
+
+    <ul class="space-y-3 mb-10 font-sans">
+      <li class="flex gap-3">
+        <span class="text-accent mt-0.5 font-mono">→</span>
+        <span>Annex I essential requirements mapped to code patterns</span>
+      </li>
+      <li class="flex gap-3">
+        <span class="text-accent mt-0.5 font-mono">→</span>
+        <span>The September 11, 2026 vulnerability reporting workflow</span>
+      </li>
+      <li class="flex gap-3">
+        <span class="text-accent mt-0.5 font-mono">→</span>
+        <span>A self-scoring rubric so you can audit your own product</span>
+      </li>
+    </ul>
+
+    <EmailSignupCard
+      client:load
+      title="Send me the checklist"
+      subtitle="One email with the PDF. You can unsubscribe in one click."
+      buttonLabel="Send me the checklist"
+    />
+
+    <p class="font-sans text-sm text-muted-foreground leading-relaxed mt-10 pb-10 border-b border-border">
+      Written by Vik Thomas — ten years on motor-control and IoT gateway firmware, currently shipping connected products into the EU market. Same checklist I use on my own bench.
+    </p>
+
+    <div class="mt-10 space-y-7">
+      {QUOTES.map((q) => (
+        <figure>
+          <blockquote class="text-foreground/90 italic leading-relaxed border-l-2 border-accent pl-4">
+            "{q.text}"
+          </blockquote>
+          <figcaption class="font-sans text-xs text-muted-foreground mt-2 pl-4">
+            — {q.by}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</Layout>

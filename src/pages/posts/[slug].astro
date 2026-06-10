@@ -1,0 +1,98 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { PillarTag } from "../../components/PillarTag";
+import { EmailSignupInline, EmailSignupCard } from "../../components/EmailSignup";
+import { FAQ } from "../../components/FAQ";
+import { ReadingProgress } from "../../components/ReadingProgress";
+import { posts, getAdjacentPosts } from "../../lib/posts";
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { prev, next } = getAdjacentPosts(post.slug);
+
+const FAQ_ITEMS = [
+  {
+    q: "Does this apply to products I shipped before the CRA enforcement date?",
+    a: "Products placed on the market before December 11, 2027 are not in scope for the essential requirements, but vulnerability reporting obligations under Article 14 apply to all in-scope products from September 11, 2026.",
+  },
+  {
+    q: "Is a TPM required for secure boot to count under the CRA?",
+    a: "No. The CRA is technology-neutral. What it requires is a verifiable chain of trust rooted in immutable hardware — an OTP-fused public key in MCU ROM satisfies that as well as a discrete TPM for most embedded products.",
+  },
+  {
+    q: "What about products that can't fit asymmetric crypto on the part?",
+    a: "Symmetric chain-of-trust with per-device key provisioning is acceptable if you can demonstrate the key management process. Document the threat model; an auditor will ask.",
+  },
+];
+---
+<Layout>
+  <Fragment slot="head">
+    <title>{post.title} — iotbastion</title>
+    <meta name="description" content={post.excerpt} />
+    <link rel="canonical" href={`https://iotbastion.com/posts/${post.slug}`} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={post.title} />
+    <meta property="og:description" content={post.excerpt} />
+    <meta property="article:published_time" content={post.dateISO} />
+    <meta property="article:author" content="Vik Thomas" />
+    <meta name="twitter:card" content="summary" />
+  </Fragment>
+
+  <ReadingProgress client:load />
+
+  <article class="mx-auto max-w-3xl px-5 pt-12 pb-20">
+    <header class="mb-10">
+      <div class="mb-4">
+        <PillarTag pillar={post.pillar} />
+      </div>
+      <h1 class="text-[2rem] sm:text-[2.5rem] font-bold leading-[1.15] tracking-tight mb-4">
+        {post.title}
+      </h1>
+      <div class="font-sans text-sm text-muted-foreground">
+        by <span class="text-foreground">Vik Thomas</span> · {post.date} · {post.readTime}
+      </div>
+    </header>
+
+    <div class="prose-post" set:html={post.body} />
+
+    <EmailSignupInline client:load />
+
+    <section class="mt-12">
+      <h2 class="font-sans text-xl font-bold mb-4">FAQ</h2>
+      <FAQ client:load items={FAQ_ITEMS} />
+    </section>
+
+    <section class="mt-14 pt-8 border-t border-border">
+      <h3 class="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-2">
+        What I'm writing about next
+      </h3>
+      <p class="text-foreground/90 leading-relaxed">
+        A bench walkthrough of CRA Annex I, requirement by requirement, against a real ESP32-based product — what passes, what fails, and what an auditor will probably argue about.
+      </p>
+    </section>
+
+    <EmailSignupCard client:load />
+
+    <p class="font-sans text-sm text-muted-foreground italic text-center my-10">
+      If this was useful, the best compliment is forwarding it to a teammate.
+    </p>
+
+    <nav class="mt-10 pt-6 border-t border-border flex justify-between gap-4 font-sans text-sm">
+      {prev ? (
+        <a href={`/posts/${prev.slug}`} class="text-muted-foreground hover:text-accent transition-colors max-w-[45%]">
+          <div class="text-xs uppercase tracking-wider mb-1">← Previous</div>
+          <div class="text-foreground">{prev.title}</div>
+        </a>
+      ) : <span />}
+      {next ? (
+        <a href={`/posts/${next.slug}`} class="text-muted-foreground hover:text-accent transition-colors text-right max-w-[45%]">
+          <div class="text-xs uppercase tracking-wider mb-1">Next →</div>
+          <div class="text-foreground">{next.title}</div>
+        </a>
+      ) : <span />}
+    </nav>
+  </article>
+</Layout>
