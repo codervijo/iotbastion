@@ -4,33 +4,17 @@ import PostCard from "../components/PostCard.astro";
 import { EmailSignupCard } from "../components/EmailSignup";
 import { posts } from "../lib/posts";
 
-const site = "https://iotbastion.com";
 const title = "iotbastion — IoT security for engineers shipping the device";
 const description =
   "Weekly engineering deep-dives, vulnerability teardowns, and CRA compliance guidance for embedded engineers. Written by a practicing engineer, not a vendor.";
 ---
-<Layout>
+<Layout
+  title={title}
+  description={description}
+  path="/"
+  ogDescription="Weekly engineering deep-dives and CRA compliance, by an embedded engineer."
+>
   <Fragment slot="head">
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={site} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta
-      property="og:description"
-      content="Weekly engineering deep-dives and CRA compliance, by an embedded engineer."
-    />
-    <meta property="og:url" content={site} />
-    <meta property="og:site_name" content="iotbastion.com" />
-
-    <!-- Twitter card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-
     <!-- JSON-LD structured data: Organization + WebSite -->
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",

@@ -2,6 +2,42 @@
 import "../styles/global.css";
 import { Header } from "../components/Header";
 import Footer from "../components/Footer.astro";
+
+export interface Props {
+  /** <title> text, verbatim. */
+  title: string;
+  /** <meta name="description">, also the default OG/Twitter description. */
+  description: string;
+  /** Site-relative path of THIS page, e.g. "/", "/about/", "/posts/foo/". */
+  path: string;
+  ogType?: "website" | "article";
+  /** Defaults to `title` - set when the social title should differ. */
+  ogTitle?: string;
+  /** Defaults to `description`. */
+  ogDescription?: string;
+  /** Site-relative image path; resolved to an absolute URL. */
+  image?: string;
+}
+
+const SITE = "https://iotbastion.com";
+
+const {
+  title,
+  description,
+  path,
+  ogType = "website",
+  ogTitle = title,
+  ogDescription = description,
+  image = "/og-default.png",
+} = Astro.props;
+
+// The canonical MUST carry a trailing slash. Astro emits /about/index.html and
+// the host 308-redirects /about -> /about/, so a slash-less canonical points at
+// a redirect and disagrees with @astrojs/sitemap, which lists the slash form.
+// Normalising here is what keeps canonical == served URL == sitemap entry.
+const canonicalPath = path === "/" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}/`;
+const canonical = new URL(canonicalPath, SITE).href;
+const imageURL = new URL(image, SITE).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -30,6 +66,28 @@ import Footer from "../components/Footer.astro";
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
     />
 
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="iotbastion.com" />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={imageURL} />
+
+    <!-- Page-specific extras (JSON-LD, article:* meta). -->
     <slot name="head" />
   </head>
   <body>

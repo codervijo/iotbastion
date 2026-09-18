@@ -1,44 +1,81 @@
 // src/__tests__/seo.test.js
-// Technical-SEO regression check for Astro. Reads src/pages/index.astro,
-// strips frontmatter, asserts the v3.B SEO baseline tags remain.
+// Technical-SEO regression check for Astro.
+//
+// The shared head (title/description/canonical/OG/Twitter/favicon) lives in
+// src/layouts/Layout.astro as of v1.C - pages pass props rather than repeating
+// the tags. Page-specific structured data still lives on the page, so this
+// suite reads both files.
 
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const raw = readFileSync(join(process.cwd(), 'src', 'pages', 'index.astro'), 'utf8');
-// Strip frontmatter (between leading `---` markers) so we just check the HTML body.
-const html = raw.replace(/^---[\s\S]*?---\n/, '');
+const read = (...p) => readFileSync(join(process.cwd(), ...p), 'utf8');
+const stripFrontmatter = (raw) => raw.replace(/^---[\s\S]*?---\n/, '');
 
-describe('SEO baseline (src/pages/index.astro)', () => {
+const layoutRaw = read('src', 'layouts', 'Layout.astro');
+const layout = stripFrontmatter(layoutRaw);
+const index = read('src', 'pages', 'index.astro');
+
+describe('SEO baseline (src/layouts/Layout.astro)', () => {
   it('has a <title>', () => {
-    expect(html).toMatch(/<title>/);
+    expect(layout).toMatch(/<title>/);
   });
 
   it('has <meta name="description">', () => {
-    expect(html).toMatch(/<meta\s+name="description"/);
+    expect(layout).toMatch(/<meta\s+name="description"/);
   });
 
   it('has <link rel="canonical">', () => {
-    expect(html).toMatch(/<link\s+rel="canonical"/);
+    expect(layout).toMatch(/<link\s+rel="canonical"/);
   });
 
   it('has Open Graph tags', () => {
-    expect(html).toMatch(/property="og:title"/);
-    expect(html).toMatch(/property="og:url"/);
+    expect(layout).toMatch(/property="og:title"/);
+    expect(layout).toMatch(/property="og:url"/);
   });
 
   it('has Twitter card meta', () => {
-    expect(html).toMatch(/name="twitter:card"/);
+    expect(layout).toMatch(/name="twitter:card"/);
   });
 
   it('has favicon link', () => {
-    expect(html).toMatch(/<link\s+rel="icon"[^>]*href="\/favicon\.svg"/);
+    expect(layout).toMatch(/<link\s+rel="icon"[^>]*href="\/favicon\.svg"/);
   });
 
-  it('has JSON-LD Organization + WebSite', () => {
-    expect(html).toMatch(/application\/ld\+json/);
-    expect(html).toMatch(/"@type":\s*"Organization"/);
-    expect(html).toMatch(/"@type":\s*"WebSite"/);
+  // v1.D
+  it('has an og:image with explicit dimensions', () => {
+    expect(layout).toMatch(/property="og:image"/);
+    expect(layout).toMatch(/property="og:image:width"\s+content="1200"/);
+    expect(layout).toMatch(/property="og:image:height"\s+content="630"/);
+  });
+
+  // v1.C - the canonical must be normalised to a trailing slash, because the
+  // host 308-redirects the slash-less form and the sitemap lists the slash one.
+  it('normalises the canonical path to a trailing slash', () => {
+    expect(layoutRaw).toMatch(/const canonicalPath\s*=/);
+    expect(layoutRaw).toMatch(/replace\(\/\^\\\/\+\|\\\/\+\$\/g, ""\)/);
+  });
+});
+
+describe('Structured data', () => {
+  it('homepage has JSON-LD Organization + WebSite', () => {
+    expect(index).toMatch(/application\/ld\+json/);
+    expect(index).toMatch(/"@type":\s*"Organization"/);
+    expect(index).toMatch(/"@type":\s*"WebSite"/);
+  });
+
+  // v1.D
+  it('post pages emit BlogPosting structured data', () => {
+    const slug = read('src', 'pages', 'posts', '[slug].astro');
+    expect(slug).toMatch(/application\/ld\+json/);
+    expect(slug).toMatch(/"@type":\s*"BlogPosting"/);
+    expect(slug).toMatch(/"datePublished"/);
+    expect(slug).toMatch(/"publisher"/);
+  });
+
+  it('does not invent a dateModified', () => {
+    const slug = read('src', 'pages', 'posts', '[slug].astro');
+    expect(slug).not.toMatch(/"dateModified"/);
   });
 });

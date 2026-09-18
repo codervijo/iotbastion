@@ -2,23 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 import { EmailSignupCard } from "../components/EmailSignup";
 ---
-<Layout>
-  <Fragment slot="head">
-    <title>About — iotbastion</title>
-    <meta
-      name="description"
-      content="iotbastion is an IoT security publication by Vik Thomas, a practicing embedded engineer."
-    />
-    <link rel="canonical" href="https://iotbastion.com/about" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="About — iotbastion" />
-    <meta
-      property="og:description"
-      content="Why this site exists, written by a practicing embedded engineer."
-    />
-    <meta name="twitter:card" content="summary" />
-  </Fragment>
-
+<Layout
+  title="About — iotbastion"
+  description="iotbastion is an IoT security publication by Vik Thomas, a practicing embedded engineer."
+  path="/about/"
+  ogDescription="Why this site exists, written by a practicing embedded engineer."
+>
   <article class="mx-auto max-w-2xl px-5 pt-16 pb-20">
     <h1 class="text-[2.25rem] font-bold leading-tight mb-8">About iotbastion</h1>
 
