@@ -1,21 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { EmailSignupCard } from "../components/EmailSignup";
-
-const QUOTES = [
-  {
-    text: "Skipped three weeks of standards reading. Wish I'd had this when we started the gateway redesign.",
-    by: "Senior Firmware Engineer, [industrial gateway vendor]",
-  },
-  {
-    text: "Finally a CRA writeup that doesn't read like it was generated from the regulation itself.",
-    by: "Principal Engineer, [smart appliance OEM]",
-  },
-  {
-    text: "Forwarded to the whole team before I'd finished page two.",
-    by: "Embedded Tech Lead, [building automation]",
-  },
-];
 ---
 <Layout
   title="The CRA Compliance Checklist for Embedded Engineers — iotbastion"
@@ -39,7 +24,7 @@ const QUOTES = [
       </li>
       <li class="flex gap-3">
         <span class="text-accent mt-0.5 font-mono">→</span>
-        <span>The September 11, 2026 vulnerability reporting workflow</span>
+        <span>The Article 14 vulnerability reporting workflow, in force since September 11, 2026</span>
       </li>
       <li class="flex gap-3">
         <span class="text-accent mt-0.5 font-mono">→</span>
@@ -58,17 +43,18 @@ const QUOTES = [
       Written by Vik Thomas — ten years on motor-control and IoT gateway firmware, currently shipping connected products into the EU market. Same checklist I use on my own bench.
     </p>
 
-    <div class="mt-10 space-y-7">
-      {QUOTES.map((q) => (
-        <figure>
-          <blockquote class="text-foreground/90 italic leading-relaxed border-l-2 border-accent pl-4">
-            "{q.text}"
-          </blockquote>
-          <figcaption class="font-sans text-xs text-muted-foreground mt-2 pl-4">
-            — {q.by}
-          </figcaption>
-        </figure>
-      ))}
+    <div class="mt-10 font-sans text-sm text-muted-foreground leading-relaxed space-y-4">
+      <p>
+        There are no testimonials on this page. This site is new, and I would rather show you
+        nothing than show you quotes I wrote myself. When readers send feedback worth quoting,
+        it will appear here with a real name and company attached, or it will not appear.
+      </p>
+      <p>
+        What I can tell you is what the checklist is not: it is not a summary of the regulation,
+        it is not generated from the text, and it does not end with a sales call. It is the
+        working document I use to decide whether a product I am shipping would survive the
+        question being asked.
+      </p>
     </div>
   </div>
 </Layout>
