@@ -1,10 +1,10 @@
 ---
 project: iotbastion.com
 prd_version: 2
-project_version: v1.A
+project_version: v1.D
 status: active
 owner: Vijo
-last_updated: 2026-09-16
+last_updated: 2026-09-19
 ---
 
 # iotbastion.com — PRD
@@ -62,18 +62,29 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 |---|---|---|---|
 | **v0.A** | scaffolded | `portfolio new bootstrap` ran; standard files written; git initialized | ✅ |
 | **v1.A** | Astro publication shipped | port tanstack-start → Astro; `index` / `about` / `cra-checklist` / `posts` / `posts/[slug]`; Header/Footer/EmailSignup/FAQ/ReadingProgress; `@astrojs/sitemap`; vitest smoke + seo suites; deployed to CF, 8/10 URLs indexed | ✅ |
-| **v1.B** | real post bodies | replace the five `placeholderBody` assignments in `src/lib/posts.ts` with authored content; retire `placeholderBody` | planned |
-| **v1.C** | canonical + head surface | emit canonicals with trailing slash to match sitemap and served URL; hoist title/description/canonical/OG from the five pages into `Layout.astro` props | planned |
-| **v1.D** | structured data + social | `Article` JSON-LD on `posts/[slug]` (headline, datePublished, author) joined to the existing Organization/WebSite graph; site-wide `og:image` | planned |
+| **v1.B** | real post bodies | 4 of 5 written (JTAG, CRA, SBOM, CAN); `teardown-badbox-2-botnet` still on `placeholderBody` pending sourced figures; 5 `fill-me` markers await operator bench detail; `readTime` now derived from body, not hand-written | 🚧 |
+| **v1.C** | canonical + head surface | emit canonicals with trailing slash to match sitemap and served URL; hoist title/description/canonical/OG from the five pages into `Layout.astro` props | ✅ |
+| **v1.D** | structured data + social | `Article` JSON-LD on `posts/[slug]` (headline, datePublished, author) joined to the existing Organization/WebSite graph; site-wide `og:image` | ✅ |
 | **v1.E** | author entity | `Person` schema + bylined author page; E-E-A-T footing for regulatory content | planned |
+| **v1.F** | testimonial integrity | `cra-checklist.astro` ships three quotes attributed to `"Senior Firmware Engineer, [industrial gateway vendor]"` and similar — bracketed placeholders reading as real endorsements on the main conversion page. Replace with sourced quotes or remove | planned |
+| **v1.G** | revision tracking | regulatory posts get revised (the CRA post already has); add an `updated` field, surface it in the byline, and emit it as `dateModified`. Resolves the May-dated post whose body describes a September event as past | planned |
+| **v1.H** | per-post FAQ | `FAQ_ITEMS` is hardcoded in `[slug].astro`, so all six posts repeat the same three Q&As. Move to per-post data; prerequisite for `FAQPage` schema, which is unsafe to add while the FAQs are identical across URLs | planned |
 
-v1.B gates the rest: the technical fixes in v1.C–v1.E change how Google
-reads pages whose content is currently duplicate, so shipping them first
-would optimise the wrong asset.
+v1.C and v1.D shipped ahead of v1.B completing (commit `a9c2884`). The
+original gating rule — fix the duplicate bodies before optimising how Google
+reads them — still holds for the one post that remains duplicate, but the
+canonical and schema work was independent of body content and there was no
+reason to hold it. v1.E remains blocked on the byline question in §6.
 
 ## 6. Open questions
 
 - *(append-only log; mark answered with date but never delete)*
+- 2026-09-19 — `teardown-badbox-2-botnet` needs a device count with a source.
+  Its own title says 10M and its excerpt says "a million"; both are unsourced
+  and they contradict each other. Blocks the last `placeholderBody`.
+- 2026-09-19 — Should a revised post keep its original `date` (and gain a
+  separate `updated`), or have `date` bumped? Bumping reorders the listing,
+  which renders in array order. Drives v1.G.
 - 2026-09-16 — Does the `lamill project seo` blocker list read a different
   inspection result than its coverage list? Coverage reports `/about/` and
   `/posts/` as `submitted_indexed` while the blocker list calls both
@@ -89,6 +100,12 @@ would optimise the wrong asset.
 Verified against the live site and source on 2026-09-16. GSC 28d at time
 of audit: 79 impressions, 1 click, 1.3% CTR, average position 67.1;
 sitemap 10 URLs, 8/10 inspected URLs indexed.
+
+**Status as of 2026-09-19:** the canonical finding and the structured-data /
+og:image findings below are fixed in `a9c2884` and verified against emitted
+HTML (10/10 canonicals now match their sitemap entry). The duplicate-content
+finding is 4/5 fixed in `a03b643`. Findings are left as written — this is an
+audit record, not a task list.
 
 **Duplicate thin content (drives v1.B).** `src/lib/posts.ts:14` defines
 `placeholderBody` (899 chars) and assigns it to five of six posts at
