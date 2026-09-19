@@ -1,7 +1,7 @@
 ---
 project: iotbastion.com
 prd_version: 2
-project_version: v1.D
+project_version: v1.F
 status: active
 owner: Vijo
 last_updated: 2026-09-19
@@ -66,7 +66,7 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v1.C** | canonical + head surface | emit canonicals with trailing slash to match sitemap and served URL; hoist title/description/canonical/OG from the five pages into `Layout.astro` props | ✅ |
 | **v1.D** | structured data + social | `Article` JSON-LD on `posts/[slug]` (headline, datePublished, author) joined to the existing Organization/WebSite graph; site-wide `og:image` | ✅ |
 | **v1.E** | author entity | `Person` schema + bylined author page; E-E-A-T footing for regulatory content | planned |
-| **v1.F** | testimonial integrity | `cra-checklist.astro` ships three quotes attributed to `"Senior Firmware Engineer, [industrial gateway vendor]"` and similar — bracketed placeholders reading as real endorsements on the main conversion page. Replace with sourced quotes or remove | planned |
+| **v1.F** | testimonial integrity | removed three invented endorsements with bracketed placeholder attributions from `cra-checklist.astro`; replaced with true copy stating no testimonials exist yet and what the checklist is not; retensed the expired reporting-date bullet | ✅ |
 | **v1.G** | revision tracking | regulatory posts get revised (the CRA post already has); add an `updated` field, surface it in the byline, and emit it as `dateModified`. Resolves the May-dated post whose body describes a September event as past | planned |
 | **v1.H** | per-post FAQ | `FAQ_ITEMS` is hardcoded in `[slug].astro`, so all six posts repeat the same three Q&As. Move to per-post data; prerequisite for `FAQPage` schema, which is unsafe to add while the FAQs are identical across URLs | planned |
 
