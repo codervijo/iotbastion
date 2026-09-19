@@ -170,7 +170,7 @@ const readingJtagBody = `
 const craBody = `
 <p>There are two dates in the Cyber Resilience Act and most teams have only internalised the second one. Full conformity — the essential requirements, the conformity assessment, the CE marking on products with digital elements — applies from <strong>11 December 2027</strong>. That is the date in the slide deck.</p>
 
-<p>The date that will actually change your week is <strong>11 September 2026</strong>, when the reporting obligations start. Reporting does not require a conformity assessment, a notified body, or a redesign. It requires you to notice an actively exploited vulnerability in your own product and tell two authorities about it within one day. Almost nobody is staffed for that, and it arrives fifteen months before the regime everyone is planning for.</p>
+<p>The date that already changed your week is <strong>11 September 2026</strong>. The reporting obligations under Article 14 went live that day, and they are in force now. Reporting does not require a conformity assessment, a notified body, or a redesign. It requires you to notice an actively exploited vulnerability in your own product and tell two authorities about it within one day. Almost nobody is staffed for that, and it landed fifteen months ahead of the regime everyone is planning for.</p>
 
 <h2>What Article 14 asks of you</h2>
 
@@ -182,9 +182,9 @@ const craBody = `
   <li><strong>14 days</strong> — a final report, once a corrective measure exists.</li>
 </ol>
 
-<p>A parallel set of clocks covers severe incidents affecting the security of the product, with its own early warning and notification stages.</p>
+<p>Severe incidents having an impact on the security of the product run a parallel set of clocks: the same 24-hour early warning and 72-hour notification, but a final report due within <strong>one month</strong> of the 72-hour notification rather than 14 days.</p>
 
-<blockquote class="fill-me"><strong>‹VERIFY›</strong> — Before publish, check these against the Official Journal text of Regulation (EU) 2024/2847 rather than against secondary summaries: the article number for the reporting duty, the final-report deadline for severe incidents as distinct from vulnerabilities, and the article and paragraph for the support period cited further down. Article numbering is the detail readers will quote back at their compliance officer, and a secondary source getting it wrong propagates.</blockquote>
+<p>Both clocks start when you become aware, and notifications go to ENISA and the coordinating CSIRT through the Single Reporting Platform.</p>
 
 <h2>Why 24 hours is a process problem, not a paperwork problem</h2>
 
@@ -206,7 +206,7 @@ const craBody = `
 <p>Annex I splits into two parts, and engineers tend to read only the first. Part I is product properties — the things you design in. Part II is vulnerability handling, and it is what determines whether you can meet a 24-hour clock at all:</p>
 
 <ul>
-  <li><strong>Know what is in the product.</strong> Identify and document components and vulnerabilities, including a software bill of materials in a commonly used, machine-readable format, covering at minimum the top-level dependencies.</li>
+  <li><strong>Know what is in the product.</strong> Identify and document vulnerabilities and components, <em>&ldquo;including by drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies of the products&rdquo;</em> (Annex I, Part II, point 1).</li>
   <li><strong>Have a coordinated vulnerability disclosure policy.</strong> The intake route above, in writing, published.</li>
   <li><strong>Ship security updates.</strong> Without delay and, where technically feasible, free of charge and separable from functional updates.</li>
   <li><strong>Test and review regularly.</strong> Not once at certification.</li>
@@ -218,7 +218,7 @@ const craBody = `
 
 <p>Three provisions land harder on embedded products than on software:</p>
 
-<p><strong>The support period.</strong> You owe security updates for a defined support period — at least five years, unless the product's expected lifetime is demonstrably shorter. For a device with a ten-year field life, whose main MCU goes end-of-life in year three and whose radio module vendor stops publishing patches in year four, this is a supply-chain commitment masquerading as a security requirement. Your support obligation does not expire when your vendor's does.</p>
+<p><strong>The support period.</strong> Article 13(8) puts it plainly: the support period shall be at least five years, and where the product is expected to be in use for less than five years, the support period corresponds to that expected use time. For a device with a ten-year field life, whose main MCU goes end-of-life in year three and whose radio module vendor stops publishing patches in year four, this is a supply-chain commitment masquerading as a security requirement. Your support obligation does not expire when your vendor's does.</p>
 
 <p><strong>Updateability.</strong> Nothing in the text says "you must implement OTA." But an obligation to ship security updates without delay, across a support period measured in years, is very difficult to meet on a product that requires a technician and a cable. Devices designed without a field update path are the ones where this regime is genuinely expensive.</p>
 
@@ -327,7 +327,11 @@ const sbomBody = `
 const canBusBody = `
 <p>CAN is a 1980s in-vehicle protocol that does exactly what it was designed to do, which is move short messages between cooperating microcontrollers inside a sealed metal box, reliably, in electrical noise, with no central arbiter. It is genuinely excellent at that. Every serious attack against it exploits the same thing: the assumption that everything on the bus is on your side.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — The decade the title promises, up front: the class of products you worked on, the bus topologies you actually shipped, and one incident where CAN's trust model caused you a real problem in the field or on the bench. Three or four paragraphs. This is the hook — it should come before the analysis, because it is why a reader should take the analysis seriously.</blockquote>
+<p>I have written firmware for about ten years — motor control and connected industrial gear, mostly Cortex-M class parts running an RTOS or bare metal. For the last four of those, the work has mostly been some flavour of making an existing product talk to the cloud without burning it down.</p>
+
+<p>That last sentence is where CAN becomes a security problem rather than a wiring problem. The products I am describing were designed as closed systems. The bus was internal, the enclosure was sealed, and the threat model was electrical noise. Then someone adds a gateway so the fleet can be monitored remotely, and a bus designed on the assumption that every participant is cooperative acquires a participant that is reachable from somewhere else. Nothing about the protocol changed. Everything about the assumption did.</p>
+
+<blockquote class="fill-me"><strong>‹FILL›</strong> — The two paragraphs above are drawn from what you already state publicly on /about (motor control and connected industrial gear, Cortex-M class, RTOS or bare metal, about ten years, last four spent adding connectivity to existing products) — check they are right, then add the part only you have: the bus topologies you actually shipped, and one incident where CAN's trust model caused a real problem on the bench or in the field. One or two paragraphs. The analysis below is generic without it.</blockquote>
 
 <h2>The trust model, stated plainly</h2>
 
@@ -453,9 +457,10 @@ const rawPosts: Omit<Post, "readTime">[] = [
   },
   {
     slug: "eu-cra-what-every-embedded-engineer-should-know",
-    title: "EU Cyber Resilience Act: What Every Embedded Engineer Should Know Before September 11, 2026",
+    title:
+      "EU Cyber Resilience Act: What Every Embedded Engineer Should Know Now That Article 14 Reporting Is Live",
     excerpt:
-      "The CRA reporting obligations land before the full essential-requirements regime. Here is the working engineer's read of what changes first and what to have on the bench.",
+      "Article 14 reporting went live on 11 September 2026; full conformity follows on 11 December 2027. The working engineer's read of what is in force now, what the three clocks actually demand, and what to have on the bench.",
     date: "May 5, 2026",
     dateISO: "2026-05-05",
     pillar: "Compliance",
