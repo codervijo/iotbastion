@@ -16,11 +16,11 @@ const { prev, next } = getAdjacentPosts(post.slug);
 const path = `/posts/${post.slug}/`;
 const url = `https://iotbastion.com${path}`;
 
-// v1.D - Article structured data. Self-contained graph: Google should not have
+// v1.E - Article structured data. Self-contained graph: Google should not have
 // to fetch the homepage to resolve the publisher. No dateModified is emitted
 // because we do not track one; an invented value would be worse than its
 // absence. The author Person is inline here and gains a stable @id + author
-// page in v1.E.
+// page in v1.F.
 const articleSchema = {
   "@context": "https://schema.org",
   "@graph": [

@@ -2,7 +2,7 @@
 // Technical-SEO regression check for Astro.
 //
 // The shared head (title/description/canonical/OG/Twitter/favicon) lives in
-// src/layouts/Layout.astro as of v1.C - pages pass props rather than repeating
+// src/layouts/Layout.astro as of v1.D - pages pass props rather than repeating
 // the tags. Page-specific structured data still lives on the page, so this
 // suite reads both files.
 
@@ -43,14 +43,14 @@ describe('SEO baseline (src/layouts/Layout.astro)', () => {
     expect(layout).toMatch(/<link\s+rel="icon"[^>]*href="\/favicon\.svg"/);
   });
 
-  // v1.D
+  // v1.E
   it('has an og:image with explicit dimensions', () => {
     expect(layout).toMatch(/property="og:image"/);
     expect(layout).toMatch(/property="og:image:width"\s+content="1200"/);
     expect(layout).toMatch(/property="og:image:height"\s+content="630"/);
   });
 
-  // v1.C - the canonical must be normalised to a trailing slash, because the
+  // v1.D - the canonical must be normalised to a trailing slash, because the
   // host 308-redirects the slash-less form and the sitemap lists the slash one.
   it('normalises the canonical path to a trailing slash', () => {
     expect(layoutRaw).toMatch(/const canonicalPath\s*=/);
@@ -65,7 +65,7 @@ describe('Structured data', () => {
     expect(index).toMatch(/"@type":\s*"WebSite"/);
   });
 
-  // v1.D
+  // v1.E
   it('post pages emit BlogPosting structured data', () => {
     const slug = read('src', 'pages', 'posts', '[slug].astro');
     expect(slug).toMatch(/application\/ld\+json/);
