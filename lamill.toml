@@ -15,6 +15,9 @@ custom_domains = [
 indexnow_key = "0bcc259f2516d2fef10d81ca8dca4c88"
 indexnow_enabled = true
 
+[analytics]
+ga4_id = "G-F8GS3LEMJ1"
+
 [stack]
 framework = "astro"
 
