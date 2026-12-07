@@ -42,17 +42,21 @@ task = "Confirm GSC verification + sitemap submitted (re-run deploy if it timed 
 # Authored by the human; consumed by rankmill to generate drafts and run audits.
 # Leave fields empty until you have a deliberate answer. Empty is better than wrong.
 site_type = "blog"
-primary_keyword = "EU Cyber Resilience Act compliance"
+primary_keyword = "cra compliance"
+# Measured winnable targets (docs/prd.md §8–§9): volume WW / KD US.
 secondary_keywords = [
-    "NIST IR 8259",
-    "SBOMs for embedded devices",
-    "CE marking for connected products",
-    "firmware vulnerability teardown",
-    "embedded device security",
-    "CRA vulnerability reporting obligations",
+    "cyber resilience act",
+    "cra compliance checklist",
+    "jtag",
+    "jtag connector",
+    "sbom tools",
+    "iso 21434",
+    "iec 62443-4-2",
+    "en 18031",
+    "badbox",
 ]
-icp = "A senior or staff embedded firmware engineer with 5–15 years of experience at a 50–500 person hardware company shipping connected products (industrial IoT, automotive ECUs, medical telemetry, or premium consumer IoT) with EU sales exposure. Their VP of Engineering or Compliance Officer has told them the company must meet CRA vulnerability reporting obligations by September 11, 2026 and full conformity by December 11, 2027. They have $50–500/yr in personal tool budget and meaningful influence over $5K–$50K team-level purchases. They read Hacker News, r/embedded, and Embedded.fm; they are actively searching right now for technical guidance from someone who has actually written firmware, not someone selling them a platform."
-urgency_trigger = "Looming EU CRA deadlines (reporting obligations by September 11, 2026; full conformity by December 11, 2027)"
+icp = "A senior or staff embedded firmware engineer with 5–15 years of experience at a 50–500 person hardware company shipping CRA-scoped connected products (industrial IoT or premium consumer IoT) with EU sales exposure. Their VP of Engineering or Compliance Officer has told them the company must comply with the CRA: Article 14 vulnerability reporting has applied since September 11, 2026, and full conformity is required by December 11, 2027. Secondary: automotive-ECU and medical-telemetry firmware teams — the CRA excludes vehicles and medical devices (their sector regimes apply: UN R155 / ISO 21434, MDR / FDA), so they are reached through those regimes, not CRA content. They have $50–500/yr in personal tool budget and meaningful influence over $5K–$50K team-level purchases. They read Hacker News, r/embedded, and Embedded.fm; they are actively searching right now for technical guidance from someone who has actually written firmware, not someone selling them a platform."
+urgency_trigger = "EU CRA in force: Article 14 reporting obligations apply since September 11, 2026; full conformity due December 11, 2027"
 penalty = "Missed CRA deadlines and regulatory non‑conformity, risking inability to meet EU obligations and sell connected products into the EU"
 tone = "technical, authoritative, engineer-to-engineer, no fluff"
 law = "EU Cyber Resilience Act (CRA)"
