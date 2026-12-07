@@ -54,7 +54,7 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 |---|---|---|
 | v0 | scaffold | local builds, CF wrangler.jsonc + public/_headers in place, repo initialized |
 | v1 | publication live and indexable | Astro site deployed, real post bodies on every sitemap URL, clean canonical/schema surface, GSC coverage ≥90% |
-| v2 | lead capture → product | CRA checklist converting to email list; build-in-public posts feeding a validated SaaS wedge |
+| v2 | lead capture → product | keyword-mapped content clusters (§8) driving CRA checklist sign-ups; build-in-public posts feeding a validated SaaS wedge |
 
 ## 5. Phases
 
@@ -70,7 +70,11 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v1.G** | testimonial integrity | removed three invented endorsements with bracketed placeholder attributions from `cra-checklist.astro`; replaced with true copy stating no testimonials exist yet and what the checklist is not; retensed the expired reporting-date bullet | ✅ |
 | **v1.H** | revision tracking | regulatory posts get revised (the CRA post already has); add an `updated` field, surface it in the byline, and emit it as `dateModified`. Resolves the May-dated post whose body describes a September event as past | planned |
 | **v1.I** | per-post FAQ | `FAQ_ITEMS` is hardcoded in `[slug].astro`, so all six posts repeat the same three Q&As. Move to per-post data; prerequisite for `FAQPage` schema, which is unsafe to add while the FAQs are identical across URLs | planned |
-| **v1.J** | soft-404 fix | `wrangler.jsonc` `not_found_handling: "single-page-application"` (SPA-template leftover) serves the homepage with HTTP 200 for any unknown path — verified 2026-11-03 on `/zzz-nope`. Switch to `"404-page"`, add `src/pages/404.astro` (no 404 page exists today), assert a real 404 status in tests | planned |
+| **v1.J** | soft-404 fix | `not_found_handling` → `"404-page"`; noindex `src/pages/404.astro` (no canonical, kept out of sitemap); test asserts the config. Same pass: internal links now carry the trailing slash (no 308 hop), dropped the footer link to the nonexistent `/rss.xml`, `‹FILL›` prompts stripped from production builds, `/posts/` no longer ships every post body as island props | ✅ |
+| **v2.A** | kickoff / keyword-map lock | research done 2026-11-03 (§8). Lock: final post list, one target keyword per URL (no two URLs on the same term), checklist CTA per post. Build phases gated on v1.C + v1.J landing — no new URLs beside duplicate/soft-404 pages | 🚧 |
+| **v2.B** | standards cluster | new posts: EN 18031 / RED cybersecurity for firmware engineers; IEC 62443-4-1/4-2 for device firmware teams; ISO 21434 + UN R155 from the ECU side; EN 303 645 vs EN 18031 vs CRA | planned |
+| **v2.C** | CRA hub + SBOM | retarget the existing CRA post as hub for `cyber resilience act` / `cra compliance`; new dated CRA timeline post (depends on v1.H `updated`); ENISA Single Reporting Platform walkthrough; expand SBOM post for `cra sbom`; new CycloneDX vs SPDX for firmware | planned |
+| **v2.D** | bench cluster | new posts: firmware extraction with binwalk on a real image; voltage glitching / side-channel bench post; TF-M / TrustZone-M; expand secure-boot post (`mcuboot`) and CAN post (`can bus hacking/attack/security`). Requires operator bench material — no synthesized bench detail | planned |
 
 v1.D and v1.E shipped ahead of v1.C completing (commit `a9c2884`). The
 original gating rule — fix the duplicate bodies before optimising how Google
@@ -138,3 +142,43 @@ WebSite) — posts expose no author or date entity.
 **Ruled out.** The React `client:load` header still emits nav links into
 static HTML (13 internal links on the homepage), so crawlability is not a
 factor.
+
+## 8. Keyword map — 2026-11-03
+
+Pulled via treg on 2026-11-03. Volume = DataForSEO Google Ads monthly
+searches (worldwide English / US). KD = DataForSEO Labs organic keyword
+difficulty, US, 0–100. KD 0 or `–` often means insufficient SERP data, not
+a guaranteed easy ranking. Feeds v2.A; re-pull before locking if stale.
+
+| Cluster | Keyword | Vol WW / US | KD | Phase |
+|---|---|---|---|---|
+| RED / EN 18031 | en 18031 | 1,600 / 110 | 0 | v2.B |
+| | en 18031-1 | 590 / 50 | 0 | v2.B |
+| | red cybersecurity | 390 / 40 | 0 | v2.B |
+| | etsi en 303 645 | 1,000 / 70 | 4 | v2.B |
+| Industrial | iec 62443-4-1 | 1,900 / 140 | 11 | v2.B |
+| | iec 62443-4-2 | 1,900 / 170 | 11 | v2.B |
+| Automotive | iso 21434 | 5,400 / 480 | 0 | v2.B |
+| | un r155 | 880 / 50 | 0 | v2.B |
+| CRA | cyber resilience act | 27,100 / 1,300 | 32 | v2.C |
+| | cra compliance | 1,600 / 390 | 22 | v2.C |
+| | cra sbom | 390 / 30 | 9 | v2.C |
+| | cyber resilience act timeline | 170 / 40 | 16 | v2.C |
+| | enisa single reporting platform | 210 / 20 | – | v2.C |
+| SBOM | cyclonedx | 6,600 / 880 | 19 | v2.C |
+| | spdx vs cyclonedx | 210 / 50 | 0 | v2.C |
+| Bench | binwalk | 8,100 / 1,300 | 13 | v2.D |
+| | side channel attack | 6,600 / 1,600 | 10 | v2.D |
+| | voltage glitching | 320 / 90 | 0 | v2.D |
+| | fault injection attack | 260 / 50 | 5 | v2.D |
+| | arm trustzone | 1,600 / 260 | 14 | v2.D |
+| | trusted firmware-m | 210 / 20 | 14 | v2.D |
+| | mcuboot | 1,600 / 260 | 21 | v2.D |
+| | can bus hacking | 320 / 90 | 10 | v2.D |
+| | can bus attack | 170 / 40 | 0 | v2.D |
+| | can bus security | 70 / 20 | 9 | v2.D |
+
+**Rejected:** `hardware security module` (90,500 / 18,100, KD 30 —
+enterprise/payments HSM intent); `vulnerability disclosure policy` (KD 67);
+`psa certified` (volume is trading-card grading); `eu cra` (KD 40,
+ambiguous acronym).
