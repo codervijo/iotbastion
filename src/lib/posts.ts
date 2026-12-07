@@ -9,6 +9,8 @@ export interface Post {
   readTime: string;
   pillar: Pillar;
   body: string;
+  /** Unwritten: listed and routed in dev only, absent from production builds. */
+  draft?: boolean;
 }
 
 const placeholderBody = `
@@ -485,6 +487,7 @@ const rawPosts: Omit<Post, "readTime">[] = [
     dateISO: "2026-05-19",
     pillar: "Teardown",
     body: placeholderBody,
+    draft: true,
   },
   {
     slug: "can-bus-security-weak-points",
@@ -498,7 +501,9 @@ const rawPosts: Omit<Post, "readTime">[] = [
   },
 ];
 
-export const posts: Post[] = rawPosts.map((p) => ({
+export const posts: Post[] = rawPosts
+  .filter((p) => !(p.draft && import.meta.env.PROD))
+  .map((p) => ({
   ...p,
   readTime: readingTime(p.body),
 }));
