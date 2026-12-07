@@ -51,19 +51,19 @@ export function Header() {
         </a>
         <nav className="flex items-center gap-5 font-sans text-sm">
           <a
-            href="/posts"
+            href="/posts/"
             className="text-muted-foreground hover:text-foreground transition-colors"
           >
             Posts
           </a>
           <a
-            href="/cra-checklist"
+            href="/cra-checklist/"
             className="text-muted-foreground hover:text-foreground transition-colors"
           >
             CRA Checklist
           </a>
           <a
-            href="/about"
+            href="/about/"
             className="text-muted-foreground hover:text-foreground transition-colors"
           >
             About

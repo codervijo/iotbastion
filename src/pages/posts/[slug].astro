@@ -13,6 +13,12 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 const { prev, next } = getAdjacentPosts(post.slug);
 
+// ‹FILL› prompts for operator bench detail stay visible in dev, never in a
+// production build.
+const body = import.meta.env.PROD
+  ? post.body.replace(/<blockquote class="fill-me">[\s\S]*?<\/blockquote>\s*/g, "")
+  : post.body;
+
 const path = `/posts/${post.slug}/`;
 const url = `https://iotbastion.com${path}`;
 
@@ -90,7 +96,7 @@ const FAQ_ITEMS = [
       </div>
     </header>
 
-    <div class="prose-post" set:html={post.body} />
+    <div class="prose-post" set:html={body} />
 
     <EmailSignupInline client:load />
 
@@ -116,13 +122,13 @@ const FAQ_ITEMS = [
 
     <nav class="mt-10 pt-6 border-t border-border flex justify-between gap-4 font-sans text-sm">
       {prev ? (
-        <a href={`/posts/${prev.slug}`} class="text-muted-foreground hover:text-accent transition-colors max-w-[45%]">
+        <a href={`/posts/${prev.slug}/`} class="text-muted-foreground hover:text-accent transition-colors max-w-[45%]">
           <div class="text-xs uppercase tracking-wider mb-1">← Previous</div>
           <div class="text-foreground">{prev.title}</div>
         </a>
       ) : <span />}
       {next ? (
-        <a href={`/posts/${next.slug}`} class="text-muted-foreground hover:text-accent transition-colors text-right max-w-[45%]">
+        <a href={`/posts/${next.slug}/`} class="text-muted-foreground hover:text-accent transition-colors text-right max-w-[45%]">
           <div class="text-xs uppercase tracking-wider mb-1">Next →</div>
           <div class="text-foreground">{next.title}</div>
         </a>

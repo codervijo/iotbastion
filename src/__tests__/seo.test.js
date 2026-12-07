@@ -79,3 +79,17 @@ describe('Structured data', () => {
     expect(slug).not.toMatch(/"dateModified"/);
   });
 });
+
+// v1.J — unknown paths must 404, not fall back to the homepage with 200.
+describe('404 handling (v1.J)', () => {
+  it('wrangler serves the 404 page, not the SPA fallback', () => {
+    const wrangler = read('wrangler.jsonc');
+    expect(wrangler).toMatch(/"not_found_handling":\s*"404-page"/);
+    expect(wrangler).not.toMatch(/single-page-application/);
+  });
+
+  it('has a noindex 404 page', () => {
+    const page = read('src', 'pages', '404.astro');
+    expect(page).toMatch(/\bnoindex\b/);
+  });
+});

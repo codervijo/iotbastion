@@ -6,7 +6,7 @@ export function PostListRow({ post }: { post: Post }) {
     <li className="py-5 border-b border-border last:border-0">
       <div className="flex items-baseline justify-between gap-4 mb-1.5 flex-wrap">
         <a
-          href={`/posts/${post.slug}`}
+          href={`/posts/${post.slug}/`}
           className="font-sans font-semibold text-foreground hover:underline underline-offset-4 text-[17px] flex-1 min-w-0"
         >
           {post.title}
