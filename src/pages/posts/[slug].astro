@@ -23,10 +23,9 @@ const path = `/posts/${post.slug}/`;
 const url = `https://iotbastion.com${path}`;
 
 // v1.E - Article structured data. Self-contained graph: Google should not have
-// to fetch the homepage to resolve the publisher. No dateModified is emitted
-// because we do not track one; an invented value would be worse than its
-// absence. The author Person is inline here and gains a stable @id + author
-// page in v1.F.
+// to fetch the homepage to resolve the publisher. dateModified only when the
+// post records a real revision (v1.H) - never invented. The author Person is
+// inline here and gains a stable @id + author page in v1.F.
 const articleSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -36,6 +35,7 @@ const articleSchema = {
       "headline": post.title,
       "description": post.excerpt,
       "datePublished": post.dateISO,
+      ...(post.updatedISO ? { "dateModified": post.updatedISO } : {}),
       "articleSection": post.pillar,
       "inLanguage": "en",
       "mainEntityOfPage": { "@type": "WebPage", "@id": url },
@@ -52,20 +52,7 @@ const articleSchema = {
   ],
 };
 
-const FAQ_ITEMS = [
-  {
-    q: "Does this apply to products I shipped before the CRA enforcement date?",
-    a: "Products placed on the market before December 11, 2027 are not in scope for the essential requirements, but vulnerability reporting obligations under Article 14 apply to all in-scope products from September 11, 2026.",
-  },
-  {
-    q: "Is a TPM required for secure boot to count under the CRA?",
-    a: "No. The CRA is technology-neutral. What it requires is a verifiable chain of trust rooted in immutable hardware — an OTP-fused public key in MCU ROM satisfies that as well as a discrete TPM for most embedded products.",
-  },
-  {
-    q: "What about products that can't fit asymmetric crypto on the part?",
-    a: "Symmetric chain-of-trust with per-device key provisioning is acceptable if you can demonstrate the key management process. Document the threat model; an auditor will ask.",
-  },
-];
+const faq = post.faq ?? [];
 ---
 <Layout
   title={`${post.title} — iotbastion`}
@@ -76,6 +63,7 @@ const FAQ_ITEMS = [
 >
   <Fragment slot="head">
     <meta property="article:published_time" content={post.dateISO} />
+    {post.updatedISO && <meta property="article:modified_time" content={post.updatedISO} />}
     <meta property="article:author" content="Vik Thomas" />
     <meta property="article:section" content={post.pillar} />
     <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
@@ -92,7 +80,7 @@ const FAQ_ITEMS = [
         {post.title}
       </h1>
       <div class="font-sans text-sm text-muted-foreground">
-        by <span class="text-foreground">Vik Thomas</span> · {post.date} · {post.readTime}
+        by <span class="text-foreground">Vik Thomas</span> · {post.date}{post.updated && <> · Updated {post.updated}</>} · {post.readTime}
       </div>
     </header>
 
@@ -100,10 +88,12 @@ const FAQ_ITEMS = [
 
     <EmailSignupInline client:load />
 
-    <section class="mt-12">
-      <h2 class="font-sans text-xl font-bold mb-4">FAQ</h2>
-      <FAQ client:load items={FAQ_ITEMS} />
-    </section>
+    {faq.length > 0 && (
+      <section class="mt-12">
+        <h2 class="font-sans text-xl font-bold mb-4">FAQ</h2>
+        <FAQ client:load items={faq} />
+      </section>
+    )}
 
     <section class="mt-14 pt-8 border-t border-border">
       <h3 class="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-muted-foreground mb-2">

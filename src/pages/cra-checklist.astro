@@ -1,43 +1,503 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { EmailSignupCard } from "../components/EmailSignup";
+
+// Every legal claim on this page cites Regulation (EU) 2024/2847 by article,
+// paragraph or annex point. Source text: EUR-Lex, OJ L, 2024/2847, 20.11.2024.
+const EURLEX = "https://eur-lex.europa.eu/eli/reg/2024/2847/oj";
+
+// Rendered visibly below AND emitted as FAQPage JSON-LD — one source so the
+// markup can never drift from the page text.
+const faq = [
+  {
+    q: "Does the Cyber Resilience Act apply to products we put on the market before 11 December 2027?",
+    a: "Only partly. Article 69(2) says products placed on the market before 11 December 2027 are subject to the Regulation only if they undergo a substantial modification from that date. Article 69(3) is the exception: the Article 14 reporting obligations apply to all in-scope products, including those already on the market. So a device you shipped in 2024 does not need a new conformity assessment, but an actively exploited vulnerability in it must still be reported within 24 hours.",
+  },
+  {
+    q: "Do we have to publish our SBOM?",
+    a: "No. Annex I Part II point 1 requires you to draw up a software bill of materials in a commonly used, machine-readable format covering at least top-level dependencies. Publishing it is optional: Annex II point 9 only applies if the manufacturer decides to make it available to users. Market surveillance authorities can request it on a reasoned request (Annex VII point 8, Article 13(25)).",
+  },
+  {
+    q: "How long do we have to provide security updates?",
+    a: "For the support period, which Article 13(8) says must be at least five years unless the product is expected to be in use for less time, in which case it matches the expected use time. Each security update you release must then stay available for at least 10 years after issue or the remainder of the support period, whichever is longer (Article 13(9)). The end date, at least month and year, must be clear at the time of purchase (Article 13(19)).",
+  },
+  {
+    q: "Our product uses a microcontroller with security functions. Does that make it an important product?",
+    a: "Not by itself. Microcontrollers with security-related functionalities are Annex III Class I, but Article 7(1) states that integrating a product with that core functionality does not in itself make the product it is integrated into subject to the Class I or II procedures. Classification follows your product's own core functionality.",
+  },
+  {
+    q: "Can we self-assess, or do we need a notified body?",
+    a: "Default-category products may use internal control (module A) under Article 32(1). Important Class I products may use module A only if they apply harmonised standards, common specifications or a European cybersecurity certification scheme at assurance level at least substantial in full; otherwise they need EU-type examination plus internal production control (modules B and C) or full quality assurance (module H) under Article 32(2). Class II and critical products cannot self-assess (Article 32(3) and (4)).",
+  },
+  {
+    q: "What are the fines for non-compliance?",
+    a: "Article 64(2): breaching the Annex I essential requirements or the Article 13 and 14 obligations carries administrative fines of up to EUR 15 000 000 or 2.5% of total worldwide annual turnover, whichever is higher. Article 64(3) sets up to EUR 10 000 000 or 2% for other listed obligations, including the declaration of conformity (Article 28), CE marking (Article 30) and technical documentation (Article 31). Member States set the actual penalty rules.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
 ---
 <Layout
-  title="The CRA Compliance Checklist for Embedded Engineers — iotbastion"
-  description="Three pages. Annex I requirements mapped to what you actually need to implement. Free."
+  title="CRA Compliance Checklist (Cyber Resilience Act) — iotbastion"
+  description="Every EU Cyber Resilience Act obligation as a checklist — Annex I, Articles 13–14, Annex VII, conformity route — with firmware practice and audit evidence."
   path="/cra-checklist/"
-  ogTitle="The CRA Compliance Checklist for Embedded Engineers"
-  ogDescription="Annex I mapped to code patterns. Free, 3 pages, no marketing."
+  ogTitle="Cyber Resilience Act Checklist for Firmware Teams"
+  ogDescription="Annex I Parts I and II, Article 13 and 14 duties, technical documentation, conformity route by product class — each mapped to firmware practice and audit evidence."
 >
-  <div class="mx-auto max-w-2xl px-5 pt-16 pb-20">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+
+  <article class="mx-auto max-w-2xl px-5 pt-16 pb-20">
     <h1 class="text-[2.25rem] sm:text-[2.5rem] font-bold leading-[1.1] tracking-tight mb-5">
-      The CRA Compliance Checklist for Embedded Engineers
+      Cyber Resilience Act Checklist: Every CRA Requirement, Mapped to Firmware
     </h1>
-    <p class="text-[1.15rem] text-muted-foreground leading-relaxed mb-10">
-      Three pages. Annex I requirements mapped to what you actually need to implement. No marketing, no fluff. Free.
-    </p>
 
-    <ul class="space-y-3 mb-10 font-sans">
-      <li class="flex gap-3">
-        <span class="text-accent mt-0.5 font-mono">→</span>
-        <span>Annex I essential requirements mapped to code patterns</span>
-      </li>
-      <li class="flex gap-3">
-        <span class="text-accent mt-0.5 font-mono">→</span>
-        <span>The Article 14 vulnerability reporting workflow, in force since September 11, 2026</span>
-      </li>
-      <li class="flex gap-3">
-        <span class="text-accent mt-0.5 font-mono">→</span>
-        <span>A self-scoring rubric so you can audit your own product</span>
-      </li>
-    </ul>
+    <div class="prose-post">
+      <p>
+        A CRA compliance checklist has six parts: the product-security requirements in Annex I Part I (one
+        umbrella requirement plus 13 properties), the 8 vulnerability-handling requirements in Annex I Part II, the manufacturer obligations in
+        Article 13, the 24-hour / 72-hour / final-report clocks in Article 14, the technical documentation
+        in Annex VII, and a conformity assessment route that depends on whether your product is default,
+        Important Class I, Important Class II or Critical. Article 14 reporting has applied since
+        11 September 2026; everything else applies from 11 December 2027 (Article 71(2)).
+      </p>
+      <p>
+        Below is every item, written for the engineer who has to produce the evidence: what the
+        regulation says, what it means on a microcontroller or embedded Linux device, and what an
+        assessor or market surveillance authority would expect you to hand over. Citations are to
+        <a href={EURLEX} rel="noopener">Regulation (EU) 2024/2847</a>. This is an engineering reading of the
+        text, not legal advice.
+      </p>
 
-    <EmailSignupCard
-      client:load
-      title="Send me the checklist"
-      subtitle="One email with the PDF. You can unsubscribe in one click."
-      buttonLabel="Send me the checklist"
-    />
+      <nav aria-label="On this page" class="not-prose font-sans text-sm border border-border rounded p-4 my-8">
+        <p class="font-semibold mb-2">On this page</p>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li><a class="text-accent hover:underline" href="#scope">Step 0: is the product in scope, and what dates apply</a></li>
+          <li><a class="text-accent hover:underline" href="#class">Classify the product and pick the conformity route</a></li>
+          <li><a class="text-accent hover:underline" href="#annex-i-part-i">Annex I Part I: product security requirements (14 items)</a></li>
+          <li><a class="text-accent hover:underline" href="#annex-i-part-ii">Annex I Part II: vulnerability handling (8 items)</a></li>
+          <li><a class="text-accent hover:underline" href="#article-13">Article 13: manufacturer obligations</a></li>
+          <li><a class="text-accent hover:underline" href="#article-14">Article 14: reporting clocks</a></li>
+          <li><a class="text-accent hover:underline" href="#annex-vii">Annex VII: technical documentation</a></li>
+          <li><a class="text-accent hover:underline" href="#doc-ce">Declaration of conformity and CE marking</a></li>
+          <li><a class="text-accent hover:underline" href="#support">Support period</a></li>
+          <li><a class="text-accent hover:underline" href="#examples">Worked examples</a></li>
+          <li><a class="text-accent hover:underline" href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="my-10">
+      <EmailSignupCard
+        client:load
+        title="Want it as a PDF?"
+        subtitle="A condensed three-page version with a self-scoring rubric. One email with the PDF; unsubscribe in one click."
+        buttonLabel="Send me the checklist"
+      />
+    </div>
+
+    <div class="prose-post">
+      <h2 id="scope">Step 0: is the product in scope, and which dates apply</h2>
+      <p>
+        <strong>Scope.</strong> The CRA applies to products with digital elements made available on the EU
+        market "the intended purpose or reasonably foreseeable use of which includes a direct or indirect
+        logical or physical data connection to a device or network" (Article 2(1)). For firmware that is
+        almost everything with a radio, an Ethernet port, a USB data connection or a fieldbus. An indirect
+        connection counts: a sensor that only talks to a gateway is still in scope.
+      </p>
+      <p>
+        <strong>Exclusions.</strong> Products covered by the medical device regulations (EU) 2017/745 and
+        2017/746 and the vehicle type-approval regulation (EU) 2019/2144 are outside the CRA (Article 2(2)),
+        as are products certified under the aviation regulation (EU) 2018/1139 (Article 2(3)), marine
+        equipment under Directive 2014/90/EU (Article 2(4)), and like-for-like spare parts (Article 2(6)).
+      </p>
+      <p><strong>Dates</strong> (Article 71(2) and Article 69):</p>
+      <ul>
+        <li><strong>11 June 2026</strong> — Chapter IV (notified bodies, Articles 35–51) applies. Assessors can be designated.</li>
+        <li><strong>11 September 2026</strong> — Article 14 reporting applies, including to products already on the market (Article 69(3)).</li>
+        <li><strong>11 December 2027</strong> — everything else applies: Annex I, conformity assessment, CE marking. Products placed on the market before this date only come into scope if substantially modified afterwards (Article 69(2)).</li>
+      </ul>
+      <p>
+        "Substantial modification" is defined in Article 3(30) as a change that affects compliance with
+        Annex I Part I or changes the intended purpose. A firmware update that adds a new network-facing
+        service is the obvious candidate; a security patch to an existing function is the obvious
+        non-candidate. Record your reasoning per release.
+      </p>
+      <p>
+        For the full dated sequence see the <a href="/posts/cyber-resilience-act-timeline/">Cyber Resilience
+        Act timeline</a>.
+      </p>
+
+      <h2 id="class">Classify the product and pick the conformity route</h2>
+      <p>
+        Classification decides whether you can self-assess, so do it first. It follows your product's
+        <em>core functionality</em> against the categories in Annex III (important products) and Annex IV
+        (critical products). Anything not listed is a default product.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Where listed</th><th>Conformity route</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Default</td>
+            <td>Not in Annex III or IV</td>
+            <td>Any route in Article 32(1): internal control (module A), EU-type examination + internal production control (modules B + C), full quality assurance (module H), or a European cybersecurity certification scheme where available.</td>
+          </tr>
+          <tr>
+            <td>Important, Class I</td>
+            <td>Annex III, Class I</td>
+            <td>Module A only if you apply harmonised standards, common specifications or a certification scheme at assurance level at least "substantial" <em>in full</em>. Otherwise B + C or H, with a notified body (Article 32(2)).</td>
+          </tr>
+          <tr>
+            <td>Important, Class II</td>
+            <td>Annex III, Class II</td>
+            <td>B + C, H, or a certification scheme at assurance level at least "substantial". No self-assessment (Article 32(3)).</td>
+          </tr>
+          <tr>
+            <td>Critical</td>
+            <td>Annex IV</td>
+            <td>A European cybersecurity certificate where a delegated act under Article 8(1) requires one; otherwise any Article 32(3) route (Article 32(4)).</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Annex III and IV entries an embedded team is most likely to hit:</p>
+      <ul>
+        <li><strong>Class I:</strong> boot managers (point 8); physical and virtual network interfaces (10); operating systems (11); routers, modems intended for connection to the internet, and switches (12); microprocessors and microcontrollers with security-related functionalities (13, 14); ASICs and FPGAs with security-related functionalities (15); smart home products with security functionalities, "including smart door locks, security cameras, baby monitoring systems and alarm systems" (17); internet-connected toys with social interactive or location-tracking features (18); personal wearables with a health-monitoring purpose outside the medical device regulations, or intended for children (19).</li>
+        <li><strong>Class II:</strong> hypervisors and container runtimes (1); firewalls and intrusion detection/prevention systems (2); tamper-resistant microprocessors and microcontrollers (3, 4).</li>
+        <li><strong>Critical (Annex IV):</strong> hardware devices with security boxes; smart meter gateways and other devices for advanced security purposes, including secure cryptoprocessing; smartcards or similar devices, including secure elements.</li>
+      </ul>
+      <p>
+        Two rules decide most borderline cases. First, Article 7(1): integrating a component that is
+        itself an important product "shall not in itself render the product in which it is integrated"
+        subject to the Class I or II procedures. Using a secure MCU does not make your thermostat Class I.
+        Second, Article 7(4) required the Commission to adopt an implementing act with technical
+        descriptions of each Annex III and IV category. Check your product against that act's
+        descriptions, not just the one-line headings above.
+      </p>
+      <p>
+        <strong>Evidence:</strong> a short classification memo in the technical documentation naming the
+        core functionality, each Annex III/IV category considered, and why it does or does not apply.
+      </p>
+
+      <h2 id="annex-i-part-i">Annex I Part I: product security requirements</h2>
+      <p>
+        Part I applies to the product itself. Point (1) is the umbrella requirement; point (2) lists 13
+        properties, each qualified by "on the basis of the cybersecurity risk assessment referred to in
+        Article 13(2) and where applicable". "Where applicable" is not an opt-out: if you decide a point
+        does not apply, Article 13(4) requires "a clear justification to that effect" in the technical
+        documentation.
+      </p>
+
+      <h3 id="i-1">☐ Part I (1) — Appropriate level of cybersecurity based on the risks</h3>
+      <blockquote>"designed, developed and produced in such a way that they ensure an appropriate level of cybersecurity based on the risks"</blockquote>
+      <p><strong>In firmware:</strong> this is satisfied through the risk assessment, not through any single control. Article 13(3) says the assessment must state how each point (2) item is applicable and implemented, and how point (1) and Part II are applied.</p>
+      <p><strong>Evidence:</strong> a risk assessment that maps every Part I item to a design decision or a written non-applicability justification, versioned with the product.</p>
+
+      <h3 id="i-2a">☐ Part I (2)(a) — No known exploitable vulnerabilities at release</h3>
+      <blockquote>"be made available on the market without known exploitable vulnerabilities"</blockquote>
+      <p><strong>In firmware:</strong> before each release, check every component in the image — bootloader, RTOS or kernel, vendor SDK and HAL, radio stacks, crypto library, and binary blobs from the silicon vendor — against public vulnerability data, using the SBOM as the component list. The test is <em>exploitable</em>, so each hit needs triage: is the vulnerable code compiled in, reachable, and exploitable in your configuration?</p>
+      <p><strong>Evidence:</strong> a release-gate scan report tied to the exact build and SBOM, plus a triage record for every finding left open, with the reasoning for each "not exploitable" decision.</p>
+
+      <h3 id="i-2b">☐ Part I (2)(b) — Secure by default, with reset to original state</h3>
+      <blockquote>"made available on the market with a secure by default configuration … including the possibility to reset the product to its original state"</blockquote>
+      <p><strong>In firmware:</strong> no shared default passwords; production builds with JTAG/SWD and UART consoles disabled or locked (readout protection, debug authentication, fuses); unused services and radios off; a factory reset that returns to the secure shipped state, not to a development configuration.</p>
+      <p><strong>Evidence:</strong> a production configuration manifest, a test on a production unit showing the debug port is locked, and a reset test showing the post-reset state matches the shipped state.</p>
+
+      <h3 id="i-2c">☐ Part I (2)(c) — Vulnerabilities can be addressed through security updates</h3>
+      <blockquote>"including, where applicable, through automatic security updates that are installed within an appropriate timeframe enabled as a default setting, with a clear and easy-to-use opt-out mechanism, through the notification of available updates to users, and the option to temporarily postpone them"</blockquote>
+      <p><strong>In firmware:</strong> a field-update path that survives power loss mid-update (A/B slots or a recovery image), automatic installation on by default where applicable, and user controls to opt out and postpone. Annex II point 8(e) requires the user instructions to say how to turn automatic updates off.</p>
+      <p><strong>Evidence:</strong> update architecture description, test reports for interrupted and failed updates, screenshots or specs of the opt-out and postpone controls, and the relevant user-manual section.</p>
+
+      <h3 id="i-2d">☐ Part I (2)(d) — Protection from unauthorised access</h3>
+      <blockquote>"ensure protection from unauthorised access by appropriate control mechanisms, including but not limited to authentication, identity or access management systems, and report on possible unauthorised access"</blockquote>
+      <p><strong>In firmware:</strong> unique per-device credentials provisioned at manufacture; authentication on every local and remote interface (cloud API, local web UI, BLE pairing, maintenance port); attempt limiting. Note the second half: the product must also <em>report</em> possible unauthorised access, so failed-authentication events need to go somewhere.</p>
+      <p><strong>Evidence:</strong> an interface inventory listing the authentication mechanism per interface, the provisioning procedure, and test results for unauthenticated and brute-force access attempts.</p>
+
+      <h3 id="i-2e">☐ Part I (2)(e) — Confidentiality of data</h3>
+      <blockquote>"protect the confidentiality of stored, transmitted or otherwise processed data, personal or other, such as by encrypting relevant data at rest or in transit by state of the art mechanisms"</blockquote>
+      <p><strong>In firmware:</strong> TLS or DTLS with certificate validation actually enabled; keys and credentials in a secure element, TrustZone secure storage or encrypted flash; no secrets in plaintext in the image or in logs.</p>
+      <p><strong>Evidence:</strong> a data-flow diagram listing each data class and how it is protected at rest and in transit, the crypto configuration (protocol versions, cipher suites, key sizes), and a check that the shipped image contains no hardcoded secrets.</p>
+
+      <h3 id="i-2f">☐ Part I (2)(f) — Integrity of data, commands, programs and configuration</h3>
+      <blockquote>"protect the integrity of stored, transmitted or otherwise processed data, personal or other, commands, programs and configuration against any manipulation or modification not authorised by the user, and report on corruptions"</blockquote>
+      <p><strong>In firmware:</strong> secure boot verifying a signed chain from ROM to application, signed update packages, authenticated commands, integrity checks on stored configuration, and a reported event when verification fails. See <a href="/posts/secure-boot-isnt-just-turn-it-on/">what secure boot actually involves</a>.</p>
+      <p><strong>Evidence:</strong> a chain-of-trust description, the signing-key management procedure, and a test showing a modified image and a modified config are rejected and reported.</p>
+
+      <h3 id="i-2g">☐ Part I (2)(g) — Data minimisation</h3>
+      <blockquote>"process only data, personal or other, that are adequate, relevant and limited to what is necessary in relation to the intended purpose"</blockquote>
+      <p><strong>In firmware:</strong> telemetry and crash reports carry only fields needed for the intended purpose; debug dumps that capture user data are not enabled in production.</p>
+      <p><strong>Evidence:</strong> a data inventory with the purpose of each field collected or transmitted.</p>
+
+      <h3 id="i-2h">☐ Part I (2)(h) — Availability of essential functions, including under DoS</h3>
+      <blockquote>"protect the availability of essential and basic functions, also after an incident, including through resilience and mitigation measures against denial-of-service attacks"</blockquote>
+      <p><strong>In firmware:</strong> define which functions are essential (local control of a heater, safe state of an actuator), then make sure they survive network floods, malformed traffic and backend outages: watchdogs, bounded queues, rate limiting in the network stack, a degraded mode that keeps local function, a recovery image.</p>
+      <p><strong>Evidence:</strong> the list of essential functions, flood and fuzz test reports, and recovery test results.</p>
+
+      <h3 id="i-2i">☐ Part I (2)(i) — Minimise impact on other devices and networks</h3>
+      <blockquote>"minimise the negative impact by the products themselves or connected devices on the availability of services provided by other devices or networks"</blockquote>
+      <p><strong>In firmware:</strong> reconnect logic with backoff and jitter so a fleet does not hammer a backend or network after an outage; bounded broadcast and multicast; behaviour that does not degrade a shared bus or radio channel.</p>
+      <p><strong>Evidence:</strong> a network-behaviour specification and a test of fleet or device behaviour when the backend is unreachable.</p>
+
+      <h3 id="i-2j">☐ Part I (2)(j) — Limit attack surfaces, including external interfaces</h3>
+      <blockquote>"be designed, developed and produced to limit attack surfaces, including external interfaces"</blockquote>
+      <p><strong>In firmware:</strong> every open port, radio, USB function, debug header, test-mode command and bootloader entry is either needed by the intended purpose or removed. Unused features compiled out, not just disabled at runtime.</p>
+      <p><strong>Evidence:</strong> an attack-surface inventory (each interface, its status and the reason it exists) and a port scan and interface probe of a production unit.</p>
+
+      <h3 id="i-2k">☐ Part I (2)(k) — Exploitation mitigation</h3>
+      <blockquote>"be designed, developed and produced to reduce the impact of an incident using appropriate exploitation mitigation mechanisms and techniques"</blockquote>
+      <p><strong>In firmware:</strong> stack protection, non-executable data regions enforced by the MPU or MMU, privilege separation (unprivileged tasks, TrustZone or process isolation), hardened compiler and linker flags, ASLR where the OS supports it.</p>
+      <p><strong>Evidence:</strong> build configuration showing the flags, the MPU/MMU region map, and a statement of which mitigations the platform cannot support and what compensates.</p>
+
+      <h3 id="i-2l">☐ Part I (2)(l) — Security logging and monitoring, with user opt-out</h3>
+      <blockquote>"provide security related information by recording and monitoring relevant internal activity, including the access to or modification of data, services or functions, with an opt-out mechanism for the user"</blockquote>
+      <p><strong>In firmware:</strong> a security event log covering authentication failures, configuration changes, update attempts and results, and boot verification results; bounded storage that cannot be used to exhaust flash; an export path; and a user opt-out.</p>
+      <p><strong>Evidence:</strong> the event catalogue, the log format and retention, and the opt-out mechanism.</p>
+
+      <h3 id="i-2m">☐ Part I (2)(m) — Secure, permanent removal of data and settings</h3>
+      <blockquote>"provide the possibility for users to securely and easily remove on a permanent basis all data and settings"</blockquote>
+      <p><strong>In firmware:</strong> a reset that actually erases user partitions and destroys user-bound keys, rather than clearing a flag. Account for wear levelling and copies in backup slots. Where data can be transferred to another product, the transfer must also be secure.</p>
+      <p><strong>Evidence:</strong> the wipe procedure and a test that reads back flash after a reset to confirm user data is gone.</p>
+
+      <h2 id="annex-i-part-ii">Annex I Part II: vulnerability handling</h2>
+      <p>
+        Part II applies to the manufacturer's processes and runs for the whole support period
+        (Article 13(8)). These are the items that keep running after the firmware ships.
+      </p>
+
+      <h3 id="ii-1">☐ Part II (1) — Identify components; draw up an SBOM</h3>
+      <blockquote>"including by drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies"</blockquote>
+      <p><strong>In firmware:</strong> generate the SBOM from the build, not by hand, in CycloneDX or SPDX. Include vendor SDKs and binary blobs, which are the components most often missing. See <a href="/posts/sbom-for-embedded-firmware/">SBOMs for embedded firmware</a>.</p>
+      <p><strong>Evidence:</strong> one SBOM per released firmware version, traceable to the build that produced it.</p>
+
+      <h3 id="ii-2">☐ Part II (2) — Remediate without delay; separate security updates</h3>
+      <blockquote>"address and remediate vulnerabilities without delay, including by providing security updates; where technically feasible, new security updates shall be provided separately from functionality updates"</blockquote>
+      <p><strong>In firmware:</strong> a branching and release process that can ship a security-only patch on top of the current field version without pulling in unreleased features.</p>
+      <p><strong>Evidence:</strong> vulnerability tickets with discovery and fix timestamps, and release notes that distinguish security fixes from feature changes.</p>
+
+      <h3 id="ii-3">☐ Part II (3) — Effective and regular security testing</h3>
+      <blockquote>"apply effective and regular tests and reviews of the security of the product"</blockquote>
+      <p><strong>In firmware:</strong> static analysis in CI, fuzzing of every parser that handles external input (network protocols, update packages, config files), security review of changes to exposed interfaces, and periodic penetration tests.</p>
+      <p><strong>Evidence:</strong> dated test reports showing the cadence is actually "regular". These are also the Annex VII point 6 test reports.</p>
+
+      <h3 id="ii-4">☐ Part II (4) — Publicly disclose fixed vulnerabilities</h3>
+      <blockquote>"once a security update has been made available, share and publicly disclose information about fixed vulnerabilities, including a description of the vulnerabilities, information allowing users to identify the product … affected, the impacts of the vulnerabilities, their severity and clear and accessible information helping users to remediate"</blockquote>
+      <p><strong>In firmware:</strong> a security advisories page listing affected models and firmware versions, severity, impact and the fixed version. Publication may be delayed in "duly justified cases" until users have had the chance to patch.</p>
+      <p><strong>Evidence:</strong> the published advisories, and a record of the reasoning for any delayed disclosure.</p>
+
+      <h3 id="ii-5">☐ Part II (5) — Coordinated vulnerability disclosure policy</h3>
+      <blockquote>"put in place and enforce a policy on coordinated vulnerability disclosure"</blockquote>
+      <p><strong>In firmware:</strong> a published CVD policy covering how reports are received, acknowledged, triaged and credited, and expected timelines. "Enforce" means the process is actually followed.</p>
+      <p><strong>Evidence:</strong> the published policy and records showing reports were handled under it. Annex VII point 2(b) lists the policy explicitly.</p>
+
+      <h3 id="ii-6">☐ Part II (6) — Make it easy to report vulnerabilities, including in third-party components</h3>
+      <blockquote>"including by providing a contact address for the reporting of the vulnerabilities discovered in the product"</blockquote>
+      <p><strong>In firmware:</strong> a monitored contact address, published where researchers will look (a security page, a <code>security.txt</code> file), plus a process for passing reports about third-party components upstream (see also Article 13(6) below).</p>
+      <p><strong>Evidence:</strong> Annex VII point 2(b) asks for "evidence of the provision of a contact address".</p>
+
+      <h3 id="ii-7">☐ Part II (7) — Secure update distribution</h3>
+      <blockquote>"provide for mechanisms to securely distribute updates … to ensure that vulnerabilities are fixed or mitigated in a timely manner and, where applicable for security updates, in an automatic manner"</blockquote>
+      <p><strong>In firmware:</strong> signed update packages verified on the device, authenticated delivery, anti-rollback so an attacker cannot reinstall a vulnerable version, and protection of the signing keys.</p>
+      <p><strong>Evidence:</strong> Annex VII point 2(b) requires "a description of the technical solutions chosen for the secure distribution of updates".</p>
+
+      <h3 id="ii-8">☐ Part II (8) — Disseminate updates without delay, free of charge, with advisories</h3>
+      <blockquote>"disseminated without delay and, unless otherwise agreed between a manufacturer and a business user in relation to a tailor-made product …, free of charge, accompanied by advisory messages"</blockquote>
+      <p><strong>In firmware:</strong> security updates cannot sit behind a paid support contract for standard products, and each one ships with a message telling users what changed and what to do.</p>
+      <p><strong>Evidence:</strong> the update and pricing policy, and sample advisory messages.</p>
+
+      <h2 id="article-13">Article 13: manufacturer obligations</h2>
+      <p>Annex I says what the product and processes must achieve. Article 13 says what the manufacturer must do around it. The items that land on an engineering team:</p>
+      <ul>
+        <li>☐ <strong>Risk assessment</strong> (13(2)–(4)) — documented, considering intended purpose, foreseeable use, operating environment and expected lifetime; updated during the support period; included in the technical documentation with justifications for any Annex I item judged not applicable.</li>
+        <li>☐ <strong>Due diligence on third-party components</strong> (13(5)) — including open-source components. Evidence: how components are selected, assessed and monitored.</li>
+        <li>☐ <strong>Report component vulnerabilities upstream</strong> (13(6)) — tell the maintainer, and share your fix "where appropriate in a machine-readable format".</li>
+        <li>☐ <strong>Systematic documentation</strong> (13(7)) — of security-relevant aspects, vulnerabilities you become aware of and third-party information, updating the risk assessment where applicable.</li>
+        <li>☐ <strong>Support period and vulnerability handling</strong> (13(8)–(9)) — see <a href="#support">Support period</a>.</li>
+        <li>☐ <strong>Technical documentation before placing on the market</strong> (13(12), Article 31) — see <a href="#annex-vii">Annex VII</a>.</li>
+        <li>☐ <strong>Retention</strong> (13(13)) — technical documentation and EU declaration of conformity kept for at least 10 years after placing on the market or for the support period, whichever is longer.</li>
+        <li>☐ <strong>Series production stays conformant</strong> (13(14)) — procedures to account for changes in design, production or the referenced standards.</li>
+        <li>☐ <strong>Product identification</strong> (13(15)) — type, batch or serial number on the product, or on packaging or accompanying documents if that is not possible. For firmware, the version must be identifiable too (Annex VII point 1(b)).</li>
+        <li>☐ <strong>Manufacturer contact details</strong> (13(16)) — on the product, packaging or accompanying document.</li>
+        <li>☐ <strong>Single point of contact</strong> (13(17)) — for users, including vulnerability reports; must let users choose their means of communication and "shall not limit such means to automated tools".</li>
+        <li>☐ <strong>User information and instructions per Annex II</strong> (13(18)) — including the vulnerability contact, intended purpose and security properties, the support end date, secure commissioning and decommissioning, how to install updates, how to turn off automatic updates, and integrator information if the product goes into other products. Kept available for at least 10 years or the support period, whichever is longer.</li>
+        <li>☐ <strong>Support end date at purchase</strong> (13(19)) — at least month and year; where technically feasible, notify users when support ends.</li>
+        <li>☐ <strong>Declaration of conformity with the product</strong> (13(20)) — full or simplified (Annex VI) with the exact URL of the full one.</li>
+        <li>☐ <strong>Corrective action</strong> (13(21)) — if you know or have reason to believe the product or processes are non-conformant, fix, withdraw or recall.</li>
+        <li>☐ <strong>Cooperate with market surveillance</strong> (13(22)) — provide documentation on reasoned request.</li>
+        <li>☐ <strong>Cessation of operations</strong> (13(23)) — inform authorities and, as far as possible, users before you stop.</li>
+      </ul>
+
+      <h2 id="article-14">Article 14: reporting clocks</h2>
+      <p>
+        In force since 11 September 2026 and applicable to products already on the market (Article 69(3)).
+        Two triggers, each with three deadlines. Notifications go simultaneously to the CSIRT designated as
+        coordinator and to ENISA, through the single reporting platform (Article 14(1), (3), (7); Article 16).
+      </p>
+      <table>
+        <thead>
+          <tr><th>Deadline</th><th>Actively exploited vulnerability (14(2))</th><th>Severe incident (14(4))</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>24 hours from awareness</td>
+            <td>Early warning, including Member States where the product is available</td>
+            <td>Early warning, including whether unlawful or malicious acts are suspected, and Member States affected</td>
+          </tr>
+          <tr>
+            <td>72 hours from awareness</td>
+            <td>Vulnerability notification: product, nature of exploit and vulnerability, mitigations taken and available to users, sensitivity</td>
+            <td>Incident notification: nature of the incident, initial assessment, mitigations, sensitivity</td>
+          </tr>
+          <tr>
+            <td>Final report</td>
+            <td>No later than 14 days after a corrective or mitigating measure is available: description, severity and impact; malicious actor information where available; details of the fix</td>
+            <td>Within one month of the 72-hour incident notification: detailed description, likely root cause or threat type, applied and ongoing mitigations</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>☐ <strong>Know the triggers.</strong> An "actively exploited vulnerability" is one "for which there is reliable evidence that a malicious actor has exploited it in a system without permission of the system owner" (Article 3(42)). A proof-of-concept from a researcher is not that. An incident is "severe" if it affects or can affect the product's ability to protect the availability, authenticity, integrity or confidentiality of sensitive or important data or functions, or has led or can lead to malicious code execution (Article 14(5)).</li>
+        <li>☐ <strong>Know your CSIRT.</strong> It is the coordinator CSIRT of the Member State of your main establishment — where cybersecurity decisions are predominantly taken (Article 14(7)). Manufacturers without an EU establishment follow the fallback order in Article 14(7): authorised representative, then importer, then distributor, then most users.</li>
+        <li>☐ <strong>Inform users</strong> (14(8)) — impacted users, and where appropriate all users, with mitigation measures, "where appropriate in a structured, machine-readable format".</li>
+        <li>☐ <strong>Be ready for intermediate reports</strong> (14(6)) — the CSIRT may ask for status updates.</li>
+        <li>☐ <strong>Evidence:</strong> a written procedure naming who decides "aware", who files, and the on-call cover for weekends; a drill record; and a log of past notifications.</li>
+      </ul>
+      <p>
+        Filing mechanics are covered in the <a href="/posts/enisa-single-reporting-platform-walkthrough/">ENISA
+        Single Reporting Platform walkthrough</a>.
+      </p>
+
+      <h2 id="annex-vii">Annex VII: technical documentation</h2>
+      <p>
+        Drawn up before placing on the market, kept updated at least during the support period (Article 31(2)),
+        and retained under Article 13(13). Annex VII sets the minimum content:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Annex VII point</th><th>What to put in it for a firmware product</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. General description</td><td>Intended purpose; the software versions affecting compliance; photos or illustrations of external features, marking and internal layout for hardware; the Annex II user information.</td></tr>
+          <tr><td>2(a). Design and development</td><td>System architecture "explaining how software components build on or feed into each other": boot chain, partitions, RTOS/OS, application, radio stacks, cloud interfaces.</td></tr>
+          <tr><td>2(b). Vulnerability handling</td><td>The SBOM, the CVD policy, evidence of a vulnerability contact address, and the technical solution for secure update distribution.</td></tr>
+          <tr><td>2(c). Production and monitoring</td><td>Production processes and their validation: key provisioning, debug lock at end of line, image programming.</td></tr>
+          <tr><td>3. Risk assessment</td><td>The Article 13 assessment, including how each Annex I Part I requirement applies.</td></tr>
+          <tr><td>4. Support period</td><td>The information used to set the support period under Article 13(8).</td></tr>
+          <tr><td>5. Standards applied</td><td>Harmonised standards, common specifications or certification schemes applied, in full or in part. Where none, a description of the solutions adopted for each Annex I Part I and II requirement.</td></tr>
+          <tr><td>6. Test reports</td><td>Reports verifying conformity of the product and the vulnerability handling processes with Annex I Parts I and II.</td></tr>
+          <tr><td>7. Declaration of conformity</td><td>A copy of the EU declaration of conformity.</td></tr>
+          <tr><td>8. SBOM on request</td><td>Where applicable, the SBOM provided to a market surveillance authority on reasoned request.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Point 5 matters for the conformity route: conforming to harmonised standards whose references are
+        published in the Official Journal gives a presumption of conformity for the requirements they cover
+        (Article 27(1)), and for Class I products it is the only way to keep module A. Check the Official
+        Journal for which CRA harmonised standards have been published before planning on that route.
+      </p>
+
+      <h2 id="doc-ce">Declaration of conformity and CE marking</h2>
+      <ul>
+        <li>☐ <strong>EU declaration of conformity</strong> (Article 28, Annex V) — product identification; manufacturer name and address; statement of sole responsibility; object of the declaration; statement of conformity; standards, common specifications or certification applied; where applicable, the notified body name and number, procedure and certificate; signature, place and date. One declaration covering all EU acts that apply (Article 28(3)) — for a radio product, typically alongside the Radio Equipment Directive. Available in the languages the Member State requires.</li>
+        <li>☐ <strong>Simplified declaration</strong> (Annex VI) — allowed with the product if it includes the exact URL of the full declaration (Article 13(20)).</li>
+        <li>☐ <strong>CE marking</strong> (Article 30) — affixed before placing on the market, "visibly, legibly and indelibly" on the product, or on packaging and the declaration where that is not possible. It may be smaller than 5 mm if still legible. Under module H, the CE marking is followed by the notified body's identification number (Article 30(4)).</li>
+        <li>☐ <strong>Retention</strong> — declaration kept with the technical documentation for 10 years or the support period, whichever is longer (Article 13(13); Annex VIII Part I point 4.2).</li>
+      </ul>
+
+      <h2 id="support">Support period</h2>
+      <ul>
+        <li>☐ <strong>Set it</strong> (Article 13(8)) — reflecting the time the product is expected to be in use, considering reasonable user expectations, the nature and intended purpose of the product, and relevant EU law. Factors you may also consider include competitors' support periods, operating environment availability, and the support periods of third-party components that provide core functions. "The support period shall be at least five years", unless the product is expected to be in use for less, in which case it matches the expected use time.</li>
+        <li>☐ <strong>Check component support against it.</strong> If your SoC vendor's SDK or your OS branch stops receiving fixes before your support period ends, the gap is yours to close.</li>
+        <li>☐ <strong>Keep updates available</strong> (Article 13(9)) — each security update issued during the support period stays available for at least 10 years after issue or the remainder of the support period, whichever is longer.</li>
+        <li>☐ <strong>State the end date</strong> (Article 13(19); Annex II point 7) — at least month and year, clear at the time of purchase; notify users at end of support where technically feasible.</li>
+        <li>☐ <strong>Document the basis</strong> (Annex VII point 4).</li>
+      </ul>
+
+      <h2 id="examples">Worked examples</h2>
+
+      <h3>Example 1: a smart door lock</h3>
+      <p>
+        Annex III Class I point 17 names "smart door locks" explicitly. Under Article 32(2) the
+        manufacturer can use internal control only by applying harmonised standards, common specifications
+        or a substantial-level certification scheme in full. If any Annex I requirement is met by a solution
+        outside those, that requirement goes to a notified body under modules B + C or H. Conclusion: plan
+        the standards strategy before the design freezes, because it decides whether an external assessor
+        is on the critical path.
+      </p>
+
+      <h3>Example 2: an industrial sensor built on a secure microcontroller</h3>
+      <p>
+        The MCU itself is Class I (Annex III points 13–14) or Class II if tamper-resistant (Class II
+        points 3–4). The sensor's core functionality is measurement, which is not an Annex III category.
+        Article 7(1) says integration does not in itself make the sensor important. Conclusion: default
+        category, any Article 32(1) route including module A — but all of Annex I still applies.
+      </p>
+
+      <h3>Example 3, where classification goes wrong: "it's just a gateway"</h3>
+      <p>
+        A team classifies its field gateway as default because it thinks of it as a data concentrator. But
+        if the product's core functionality is forwarding traffic between a local network and the internet,
+        Annex III Class I point 12 ("Routers, modems intended for the connection to the internet, and
+        switches") is in play. The internal label does not decide classification; the core functionality, read against
+        the Article 7(4) technical descriptions, does. Conclusion: write the classification memo early and
+        have it challenged by someone outside the team.
+      </p>
+
+      <h3>Example 4: running the Article 14 clock</h3>
+      <p>
+        Your PSIRT receives reliable evidence on a Friday at 16:00 that a vulnerability in your device is
+        being exploited in the wild. The early warning is due by Saturday 16:00 and the vulnerability
+        notification by Monday 16:00 — 24 and 72 hours from awareness, regardless of weekends. The final
+        report is due no later than 14 days after the fix or mitigation is available, so a fix released on
+        the following Thursday puts the final report deadline 14 days after that Thursday. A procedure
+        that only runs in office hours misses the first deadline.
+      </p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+    </div>
+
+    <div class="not-prose border-t border-border mb-12">
+      {faq.map((f) => (
+        <details class="border-b border-border group">
+          <summary class="cursor-pointer py-4 font-sans font-semibold text-foreground hover:text-accent transition-colors">
+            {f.q}
+          </summary>
+          <p class="pb-5 text-foreground/90 leading-relaxed">{f.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <div class="prose-post">
+      <h2 id="related">Related reading</h2>
+      <ul>
+        <li><a href="/posts/eu-cra-what-every-embedded-engineer-should-know/">The EU Cyber Resilience Act for embedded engineers</a> — the overview this checklist hangs off.</li>
+        <li><a href="/posts/cyber-resilience-act-timeline/">Cyber Resilience Act timeline</a> — every date, in order.</li>
+        <li><a href="/posts/enisa-single-reporting-platform-walkthrough/">Filing an Article 14 report on the ENISA Single Reporting Platform</a></li>
+        <li><a href="/posts/sbom-for-embedded-firmware/">Building an SBOM for embedded firmware</a> — Annex I Part II point 1 in practice.</li>
+        <li><a href="/posts/secure-boot-isnt-just-turn-it-on/">Secure boot isn't just "turn it on"</a> — the integrity requirement in Part I (2)(f).</li>
+      </ul>
+      <p>
+        Source for every citation on this page: <a href={EURLEX} rel="noopener">Regulation (EU) 2024/2847
+        of the European Parliament and of the Council of 23 October 2024</a> (Cyber Resilience Act),
+        OJ L, 2024/2847, 20.11.2024.
+      </p>
+    </div>
+
+    <div class="mt-12">
+      <EmailSignupCard
+        client:load
+        title="Get the three-page PDF"
+        subtitle="The same checklist, condensed, with a self-scoring rubric for auditing your own product. One email; unsubscribe in one click."
+        buttonLabel="Send me the checklist"
+      />
+    </div>
 
     <p class="font-sans text-sm text-muted-foreground leading-relaxed mt-10 pb-10 border-b border-border">
       Written by Vik Thomas — ten years on motor-control and IoT gateway firmware, currently shipping connected products into the EU market. Same checklist I use on my own bench.
@@ -49,12 +509,6 @@ import { EmailSignupCard } from "../components/EmailSignup";
         nothing than show you quotes I wrote myself. When readers send feedback worth quoting,
         it will appear here with a real name and company attached, or it will not appear.
       </p>
-      <p>
-        What I can tell you is what the checklist is not: it is not a summary of the regulation,
-        it is not generated from the text, and it does not end with a sales call. It is the
-        working document I use to decide whether a product I am shipping would survive the
-        question being asked.
-      </p>
     </div>
-  </div>
+  </article>
 </Layout>

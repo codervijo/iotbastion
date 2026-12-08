@@ -77,16 +77,16 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v1.E** | structured data + social | `Article` JSON-LD on `posts/[slug]` (headline, datePublished, author) joined to the existing Organization/WebSite graph; site-wide `og:image` | ✅ |
 | **v1.F** | author entity | `Person` schema + bylined author page; E-E-A-T footing for regulatory content | planned |
 | **v1.G** | testimonial integrity | removed three invented endorsements with bracketed placeholder attributions from `cra-checklist.astro`; replaced with true copy stating no testimonials exist yet and what the checklist is not; retensed the expired reporting-date bullet | ✅ |
-| **v1.H** | revision tracking | regulatory posts get revised (the CRA post already has); add an `updated` field, surface it in the byline, and emit it as `dateModified`. Resolves the May-dated post whose body describes a September event as past | planned |
-| **v1.I** | per-post FAQ | `FAQ_ITEMS` is hardcoded in `[slug].astro`, so all six posts repeat the same three Q&As. Move to per-post data; prerequisite for `FAQPage` schema, which is unsafe to add while the FAQs are identical across URLs | planned |
+| **v1.H** | revision tracking | optional `updated`/`updatedISO` on post meta; byline shows "Updated …", emits `dateModified` + `article:modified_time` only when set. Original `date` never bumped (listing order stable). CRA post carries its 2026-09-19 revision (commit `95c551e`) | ✅ |
+| **v1.I** | per-post FAQ | posts moved to one module each (`src/lib/bodies/<slug>.ts`, auto-registered via `import.meta.glob`); optional per-post `faq`; no FAQ section when absent. The shared CRA/secure-boot Q&As now live only on those two posts. `FAQPage` schema not added | ✅ |
 | **v1.J** | soft-404 fix | `not_found_handling` → `"404-page"`; noindex `src/pages/404.astro` (no canonical, kept out of sitemap); test asserts the config. Same pass: internal links now carry the trailing slash (no 308 hop), dropped the footer link to the nonexistent `/rss.xml`, `‹FILL›` prompts stripped from production builds, `/posts/` no longer ships every post body as island props | ✅ |
-| **v2.A** | kickoff / keyword-map lock | research done 2026-11-03 (§8). Lock: final post list, one target keyword per URL (no two URLs on the same term), checklist CTA per post. Build phases gated on v1.C + v1.J landing — no new URLs beside duplicate/soft-404 pages | 🚧 |
-| **v2.B** | JTAG cluster | expand the JTAG post (`reading-jtag-output-locked-out`) to also own `jtag` / `jtag interface`; new JTAG/SWD connector & pinout reference (`jtag connector`, `jtag pinout`, `jtag cable`); `jtag programmer` folded into the JTAG post (SERP 2026-12-07: non-shop results are "what is it / do I need one" Q&A); `jtag debugger` dropped — SERP is shopping (product carousel, 6 of 8 organic are shops/vendors). One target keyword per URL. Existing JTAG post already ranks ~16, so this is the cheapest lift | 🚧 |
-| **v2.C** | /cra-checklist/ fix | page ranks ~66 as a ~200-word gated page on a SERP shared with clinical-research-associate and Community Reinvestment Act results. Put the Annex I items on-page as HTML; spell out "Cyber Resilience Act" in title + H1; keep the PDF as the email incentive. Owns `cra compliance checklist` / `cra checklist`; `cra compliance` stays with the v2.F hub | planned |
-| **v2.D** | threat-teardown series | finish BadBox 2.0 (v1.C, `badbox` 5,400 WW, KD 14) then one sourced post per named threat: BlueBorne, KRACK, Ripple20, BrakTooth, SweynTooth, URGENT/11 (§9). Firmware-engineer angle: what failed, what would have caught it, CRA mapping. No unsourced figures | planned |
-| **v2.E** | standards cluster | new posts: EN 18031 / RED cybersecurity for firmware engineers; IEC 62443-4-1/4-2 for device firmware teams; ISO 21434 + UN R155 from the ECU side; EN 303 645 vs EN 18031 vs CRA | planned |
-| **v2.F** | CRA hub + SBOM | retarget the existing CRA post as hub for `cyber resilience act` / `cra compliance`; new dated CRA timeline post (depends on v1.H `updated`); ENISA Single Reporting Platform walkthrough; expand SBOM post for `cra sbom`; new CycloneDX vs SPDX for firmware | planned |
-| **v2.G** | bench cluster | new posts: firmware extraction with binwalk on a real image; voltage glitching / side-channel bench post; TF-M / TrustZone-M; expand secure-boot post (`mcuboot`) and CAN post (`can bus hacking/attack/security`). Requires operator bench material — no synthesized bench detail | planned |
+| **v2.A** | kickoff / keyword-map lock | research done 2026-11-03 (§8). Lock: final post list, one target keyword per URL (no two URLs on the same term), checklist CTA per post. Build phases gated on v1.C + v1.J landing — no new URLs beside duplicate/soft-404 pages **Locked 2026-12-08 — see §10.** Gate overridden by operator ("finish all of v2"); v1.C still open. | ✅ |
+| **v2.B** | JTAG cluster | expand the JTAG post (`reading-jtag-output-locked-out`) to also own `jtag` / `jtag interface`; new JTAG/SWD connector & pinout reference (`jtag connector`, `jtag pinout`, `jtag cable`); `jtag programmer` folded into the JTAG post (SERP 2026-12-07: non-shop results are "what is it / do I need one" Q&A); `jtag debugger` dropped — SERP is shopping (product carousel, 6 of 8 organic are shops/vendors). One target keyword per URL. Existing JTAG post already ranks ~16, so this is the cheapest lift Written 2026-12-07/08; open ‹FILL› blocks (stripped in prod) await operator — see §10. | 🚧 |
+| **v2.C** | /cra-checklist/ fix | page ranks ~66 as a ~200-word gated page on a SERP shared with clinical-research-associate and Community Reinvestment Act results. Put the Annex I items on-page as HTML; spell out "Cyber Resilience Act" in title + H1; keep the PDF as the email incentive. Owns `cra compliance checklist` / `cra checklist`; `cra compliance` stays with the v2.F hub Rewritten 2026-12-07: full Annex I / Art 13–14 / Annex VII checklist on-page, ~5,600 words, sourced to EUR-Lex. | ✅ |
+| **v2.D** | threat-teardown series | finish BadBox 2.0 (v1.C, `badbox` 5,400 WW, KD 14) then one sourced post per named threat: BlueBorne, KRACK, Ripple20, BrakTooth, SweynTooth, URGENT/11 (§9). Firmware-engineer angle: what failed, what would have caught it, CRA mapping. No unsourced figures Written 2026-12-07/08; open ‹FILL› blocks (stripped in prod) await operator — see §10. | 🚧 |
+| **v2.E** | standards cluster | new posts: EN 18031 / RED cybersecurity for firmware engineers; IEC 62443-4-1/4-2 for device firmware teams; ISO 21434 + UN R155 from the ECU side; EN 303 645 vs EN 18031 vs CRA Written 2026-12-07/08; open ‹FILL› blocks (stripped in prod) await operator — see §10. | 🚧 |
+| **v2.F** | CRA hub + SBOM | retarget the existing CRA post as hub for `cyber resilience act` / `cra compliance`; new dated CRA timeline post (depends on v1.H `updated`); ENISA Single Reporting Platform walkthrough; expand SBOM post for `cra sbom`; new CycloneDX vs SPDX for firmware Written 2026-12-07/08; open ‹FILL› blocks (stripped in prod) await operator — see §10. | 🚧 |
+| **v2.G** | bench cluster | new posts: firmware extraction with binwalk on a real image; voltage glitching / side-channel bench post; TF-M / TrustZone-M; expand secure-boot post (`mcuboot`) and CAN post (`can bus hacking/attack/security`). Requires operator bench material — no synthesized bench detail Written 2026-12-07/08; open ‹FILL› blocks (stripped in prod) await operator — see §10. | 🚧 |
 | **v3.A** | kickoff / breadth lock | SERP-check every §9 v3 cluster before committing (tool names may be navigational to project docs/GitHub; `psti` acronym clash unchecked); lock one keyword per URL; order v3.B–E | planned |
 | **v3.B** | tool pages | hands-on: OpenOCD (links JTAG cluster), Buildroot, flashrom, RAUC, hawkBit, JTAGulator, router UART, EMBA, EEPROM dump, Firmadyne. Requires operator bench material | planned |
 | **v3.C** | secure development + disclosure | STRIDE threat modelling for devices, MISRA C, CERT C, SESIP, stack canaries; security.txt + coordinated disclosure as the CRA Annex I Part II mechanism | planned |
@@ -107,7 +107,8 @@ reason to hold it. v1.F remains blocked on the byline question in §6.
   and they contradict each other. Blocks the last `placeholderBody`.
 - 2026-09-19 — Should a revised post keep its original `date` (and gain a
   separate `updated`), or have `date` bumped? Bumping reorders the listing,
-  which renders in array order. Drives v1.H.
+  which renders in array order. Drives v1.H. **Answered 2026-12-07:** keep
+  `date`, add `updated` (v1.H). Listing now sorts newest-first by `dateISO`.
 - 2026-09-16 — Does the `lamill project seo` blocker list read a different
   inspection result than its coverage list? Coverage reports `/about/` and
   `/posts/` as `submitted_indexed` while the blocker list calls both
@@ -239,3 +240,39 @@ explainers beyond Art 14 (210) / Annex I (140), per-component CVE pages
 `jtag debugger` (shopping SERP). `nis2` 74,000 (KD 24) governs
 organisations, not products — off-audience unless the operator decides
 otherwise.
+
+## 10. Keyword → URL lock (v2.A) — 2026-12-08
+
+One primary target per URL; secondaries listed must not be primary anywhere
+else. ‹FILL› = operator-owed bench/first-hand blocks (stripped in production
+builds, so pages ship complete without them).
+
+| URL | Primary | Secondaries | ‹FILL› |
+|---|---|---|---|
+| /cra-checklist/ | cra compliance checklist | cra checklist, cyber resilience act checklist | 0 |
+| /posts/eu-cra-what-every-embedded-engineer-should-know/ | cra compliance | cyber resilience act, cra requirements, what is the cyber resilience act, cra article 14 | 1 |
+| /posts/cyber-resilience-act-timeline/ | cra deadline | cyber resilience act timeline, cyber resilience act 2027 | 0 |
+| /posts/enisa-single-reporting-platform-walkthrough/ | enisa single reporting platform | cra reporting obligations, cra vulnerability reporting | 1 |
+| /posts/sbom-for-embedded-firmware/ | sbom tools | cra sbom, sbom meaning, sbom example, sbom for rtos | 1 |
+| /posts/cyclonedx-vs-spdx-firmware/ | cyclonedx | spdx vs cyclonedx | 1 |
+| /posts/en-18031-red-cybersecurity-firmware/ | en 18031 | en 18031-1, red cybersecurity | 1 |
+| /posts/en-303-645-vs-en-18031-vs-cra/ | etsi en 303 645 | — | 1 |
+| /posts/iec-62443-4-1-4-2-device-firmware/ | iec 62443-4-2 | iec 62443-4-1 | 1 |
+| /posts/iso-21434-un-r155-ecu-firmware/ | iso 21434 | un r155 | 1 |
+| /posts/reading-jtag-output-locked-out/ | jtag | jtag interface, jtag programmer | 3 |
+| /posts/jtag-swd-connector-pinout-reference/ | jtag connector | jtag pinout, jtag cable | 2 |
+| /posts/teardown-badbox-2-botnet/ | badbox | badbox 2.0 | 1 |
+| /posts/teardown-blueborne-bluetooth/ | blueborne | — | 1 |
+| /posts/teardown-krack-wpa2/ | krack attack | — | 1 |
+| /posts/teardown-ripple20-treck/ | ripple20 | — | 1 |
+| /posts/teardown-braktooth-bluetooth-classic/ | braktooth | — | 1 |
+| /posts/teardown-sweyntooth-ble/ | sweyntooth | — | 1 |
+| /posts/teardown-urgent-11-ipnet/ | urgent/11 | — | 1 |
+| /posts/binwalk-firmware-extraction/ | binwalk | — | 3 |
+| /posts/voltage-glitching-side-channel-attacks/ | side channel attack | voltage glitching, fault injection attack | 3 |
+| /posts/trustzone-m-tf-m-firmware/ | arm trustzone | trusted firmware-m, tf-m | 2 |
+| /posts/secure-boot-isnt-just-turn-it-on/ | mcuboot | secure boot linux | 1 |
+| /posts/can-bus-security-weak-points/ | can bus hacking | can bus attack, can bus security | 3 |
+
+Total open ‹FILL› blocks: 33. Pages with 3 (JTAG, binwalk, glitching, CAN)
+lean hardest on operator bench material and should be filled first.

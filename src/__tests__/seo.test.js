@@ -74,9 +74,9 @@ describe('Structured data', () => {
     expect(slug).toMatch(/"publisher"/);
   });
 
-  it('does not invent a dateModified', () => {
+  it('emits dateModified only from a recorded revision (v1.H)', () => {
     const slug = read('src', 'pages', 'posts', '[slug].astro');
-    expect(slug).not.toMatch(/"dateModified"/);
+    expect(slug).toMatch(/post\.updatedISO \? \{ "dateModified": post\.updatedISO \}/);
   });
 });
 
@@ -91,5 +91,14 @@ describe('404 handling (v1.J)', () => {
   it('has a noindex 404 page', () => {
     const page = read('src', 'pages', '404.astro');
     expect(page).toMatch(/\bnoindex\b/);
+  });
+});
+
+// v1.I — FAQ is per-post data, never a shared hardcoded block.
+describe('per-post FAQ (v1.I)', () => {
+  it('has no shared FAQ_ITEMS in the post template', () => {
+    const slug = read('src', 'pages', 'posts', '[slug].astro');
+    expect(slug).not.toMatch(/FAQ_ITEMS/);
+    expect(slug).toMatch(/post\.faq/);
   });
 });
