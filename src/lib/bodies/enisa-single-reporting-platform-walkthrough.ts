@@ -129,8 +129,6 @@ export const body = `
 
 <p>The practical reading: you are not expected to pre-register on the SRP, but you should have EU Login accounts with MFA already set up for the people who will file, the AR user manual read, and the manufacturer details (legal name, main establishment, coordinating CSIRT) written down. And because drafts are private to one AR, the person who starts a report should be the person who submits it &mdash; a hand-over at shift change means re-entering it.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> &mdash; If you have registered as an Assigned Representative or filed a notification on the SRP, describe it: how long EU Login + registration took, which screens or fields slowed you down, and anything the AR manual did not prepare you for. Only first-hand detail; leave this out if you have not used the platform.</blockquote>
-
 <h2>Telling your users</h2>
 
 <p>Reporting to authorities is half of Article 14. Under Article 14(8), once you are aware of an actively exploited vulnerability or severe incident, you must inform the impacted users &mdash; and where appropriate all users &mdash; and, where necessary, tell them what risk-mitigation and corrective measures they can deploy, where appropriate in a structured, machine-readable format that is easily processed automatically. If you do not inform users in a timely manner, the notified CSIRTs may do it themselves.</p>

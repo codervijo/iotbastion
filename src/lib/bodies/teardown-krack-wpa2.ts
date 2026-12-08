@@ -119,8 +119,6 @@ export const body = `
 
 <p>Each of those is a separate failure point. On some Wi-Fi modules the supplicant runs inside a binary blob on the radio, and the product team can't patch it at all without a vendor release.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — if you were on a product team in October 2017: how you found out which Wi-Fi stack and version your products used, whether a module/SoC vendor fix existed, and how long it took to reach devices. One paragraph. Optional.</blockquote>
-
 <h2>What would have caught or prevented it</h2>
 
 <h3>State-machine testing, not just input fuzzing</h3>

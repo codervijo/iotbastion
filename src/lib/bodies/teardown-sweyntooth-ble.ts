@@ -92,8 +92,6 @@ export const body = `
 
 <p>The Bluetooth Classic sequel, <a href="/posts/teardown-braktooth-bluetooth-classic/">BrakTooth</a>, came from the same group and the same method, aimed at the link manager instead of the link layer. <a href="/posts/teardown-blueborne-bluetooth/">BlueBorne</a> is the host-stack equivalent from a few years earlier.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — If you have shipped a BLE product on one of these SoC families, say what your path from "vendor posts a new SDK" to "devices in the field run it" actually looked like: how often you rebased, and whether a ROM-resident stack ever forced a workaround. One paragraph.</blockquote>
-
 <h2>What would have caught it</h2>
 
 <h3>An SBOM that records the SDK version, not just the part</h3>

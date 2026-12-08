@@ -120,8 +120,6 @@ void on_lmp_feature_res_ext(const uint8_t *pdu) {
 
 <p>The BLE counterpart is <a href="/posts/teardown-sweyntooth-ble/">SweynTooth</a>, from the same group; the host-stack counterpart is <a href="/posts/teardown-blueborne-bluetooth/">BlueBorne</a>. The supply-chain shape is the same one behind the TCP/IP stack bugs in <a href="/posts/teardown-ripple20-treck/">Ripple20</a> and <a href="/posts/teardown-urgent-11-ipnet/">URGENT/11</a>.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — If you have integrated an ESP32 or another Bluetooth Classic part, describe whether you could tell which controller firmware version your shipped units were running, and how you would have pushed the BrakTooth fix to them. One paragraph.</blockquote>
-
 <h2>What would have caught it</h2>
 
 <h3>Inventory down to controller firmware version</h3>

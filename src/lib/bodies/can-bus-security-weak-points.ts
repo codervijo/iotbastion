@@ -37,8 +37,6 @@ export const body = `
 
 <p>That last sentence is where CAN becomes a security problem rather than a wiring problem. The products I am describing were designed as closed systems. The bus was internal, the enclosure was sealed, and the threat model was electrical noise. Then someone adds a gateway so the fleet can be monitored remotely, and a bus designed on the assumption that every participant is cooperative acquires a participant that is reachable from somewhere else. Nothing about the protocol changed. Everything about the assumption did.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — The two paragraphs above are drawn from what you already state publicly on /about (motor control and connected industrial gear, Cortex-M class, RTOS or bare metal, about ten years, last four spent adding connectivity to existing products) — check they are right, then add the part only you have: the bus topologies you actually shipped, and one incident where CAN's trust model caused a real problem on the bench or in the field. One or two paragraphs. The analysis below is generic without it.</blockquote>
-
 <h2>The trust model, stated plainly</h2>
 
 <p>Four properties define the security posture, and all four are consequences of good 1986 engineering decisions:</p>
@@ -135,8 +133,6 @@ candump can0 | cantools decode vehicle.dbc        # decode live frames
 
 <p>Do this on a bench harness or a vehicle you own. Injecting frames on a moving vehicle or someone else's equipment is dangerous and, in most jurisdictions, illegal.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — A real capture from your bench: the setup (adapter, bitrate, which product bus), a short <code>candump -tA</code> excerpt pasted verbatim, and what you learned from <code>cansniffer</code> about which identifiers carry which signals. Then one controlled experiment you actually ran on the bench — injection, replay or a flood — and exactly what the receiving node did, with the log. Anonymise identifiers if needed; do not reconstruct.</blockquote>
-
 <h2>What actually helps</h2>
 
 <p>You cannot add source authentication to classic CAN without changing what is on the wire. The realistic options:</p>
@@ -166,8 +162,6 @@ signal_update(frame.id, frame.data);
 </code></pre>
 
 <p>Two costs are worth stating honestly. The MAC has to be computed inside the frame period on an MCU that is already busy, which is a real budget question and not a footnote. And freshness state has to survive resets and node restarts without desynchronising the bus, which is the part that consumes the schedule. The cryptography is the easy half.</p>
-
-<blockquote class="fill-me"><strong>‹FILL›</strong> — Your view on what is actually deployable on a constrained part: where the MAC cost landed in your timing budget, or why you concluded monitoring was the pragmatic answer instead. One or two paragraphs, concrete about the part and the loop rate.</blockquote>
 
 <h3>AUTOSAR SecOC</h3>
 

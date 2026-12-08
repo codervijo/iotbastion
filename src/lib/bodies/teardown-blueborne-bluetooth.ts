@@ -86,8 +86,6 @@ void parse_conf_rsp(const uint8_t *rsp, size_t len, uint8_t *out)
 
 <p>The phones and PCs got patches quickly: CERT/CC's note says fixes are in current Windows, iOS, Linux kernel and Android releases, with Android devices fixed at the September 9, 2017 patch level. The embedded tail is the problem. An embedded Linux product with Bluetooth compiled into a vendor BSP kernel is fixed only if somebody rebuilds that kernel and ships it. CERT/CC's own advice for devices without an update is blunt: "Disable Bluetooth on your device."</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — if you've shipped or maintained an embedded Linux product with Bluetooth: which kernel version the vendor BSP was pinned to, and what it actually took to get a stack fix like this into a field update (backport vs. kernel bump, who owned it, how long). One paragraph. Optional.</blockquote>
-
 <h2>What would have caught or prevented it</h2>
 
 <h3>Fuzzing the pre-auth parsers</h3>

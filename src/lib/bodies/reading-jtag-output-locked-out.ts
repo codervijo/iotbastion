@@ -37,8 +37,6 @@ export const body = `
 
 <p>The standard makes a small set of instructions mandatory. BYPASS uses an all-ones opcode and connects a one-bit register so a device can be skipped. SAMPLE, PRELOAD and EXTEST operate on the boundary-scan register. IDCODE is optional but close to universal. It selects a 32-bit register whose first bit shifted out is always 1, and the rest encodes manufacturer, part number and version. That is how a probe identifies a part before it knows anything else about it. Devices daisy-chain: TDO of one feeds TDI of the next, with TCK and TMS shared. That is how a probe can report three devices in the chain on a board with one connector.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — Paste real chain-scan output from one of your own boards (OpenOCD or your probe's tool): the detected IDCODEs and IR lengths, with the board and parts named. Real output only. One or two sentences on what it told you.</blockquote>
-
 <h3>Boundary scan versus debug access</h3>
 
 <p>Two very different things share these four wires. <strong>Boundary scan</strong> is what 1149.1 itself specifies. Each I/O pin has a cell that can sample or drive the pin independently of the core. The part's BSDL (Boundary Scan Description Language) file describes those cells. With it, a tester can drive one chip's pins and read them on another, which finds opens and shorts on a populated board. Boundary scan never touches the CPU.</p>
@@ -62,8 +60,6 @@ export const body = `
   <li><strong>Your part's unlock flow.</strong> Confirm that your host tool implements the mass-erase, option-byte or debug-authentication sequence for your exact part. Generic tooling does not always do so.</li>
   <li><strong>Voltage reference.</strong> The probe has to match the target's I/O voltage through the reference pin rather than drive its own level into the part.</li>
 </ul>
-
-<blockquote class="fill-me"><strong>‹FILL›</strong> — Which probe(s) you actually keep on the bench for this kind of recovery work, and the one reason you reach for each. One or two sentences, no prices.</blockquote>
 
 <h2>Know which lock you actually set</h2>
 
@@ -105,8 +101,6 @@ export const body = `
   <li><strong>Reflashing over a protected part and expecting a merge.</strong> On most parts, a write attempt against active readout protection triggers a mass erase. That is the designed behaviour, not a bug, and it destroys the evidence you were trying to read.</li>
   <li><strong>Boundary scan as a firmware-debug tool.</strong> Boundary scan tests interconnect. It will find your cracked BGA ball. It will not tell you what the application was doing.</li>
 </ul>
-
-<blockquote class="fill-me"><strong>‹FILL›</strong> — One concrete brick from your own bench: which part, which lock state you were actually in, what you tried in what order, and what finally told you the answer. Two or three paragraphs. This is the section a reader cannot get anywhere else, and the reason the post exists.</blockquote>
 
 <h2>Design so you never come back here</h2>
 

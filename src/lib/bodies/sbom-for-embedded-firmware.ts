@@ -249,8 +249,6 @@ export const body = `
 
 <p>Binary composition analysis tools identify components in a compiled image by string, symbol and signature matching. They are the right tool for auditing a supplier's image you did not build, and a useful second opinion on your own. They are the wrong primary source for your own firmware: a match is a guess with a confidence level, version identification on stripped, optimised C is unreliable, and they cannot see a patch you backported.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — Your own toolchain reality: which build system you generate from, what your worst undocumented component actually was, and how long the first honest inventory of a shipping image took you. Two paragraphs. The concrete number is what makes the argument land, because every reader is quietly guessing at their own.</blockquote>
-
 <h2>Make the SBOM a build artifact</h2>
 
 <p>Whichever generator you use, the SBOM is emitted by the same CI job that emits the image, from the build system's metadata and the map file, with blob hashes computed at link time. Three properties make it trustworthy: it is regenerated on every build so it cannot drift, it is versioned alongside the image so you can retrieve the inventory for any firmware that ever shipped, and it fails the build when a component appears with no recorded origin. That last rule is the one that keeps the document honest a year later.</p>

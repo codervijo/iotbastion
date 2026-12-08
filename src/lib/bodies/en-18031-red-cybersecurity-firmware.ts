@@ -170,8 +170,6 @@ export const body = `
 
 <p>A connected children's toy whose companion app offers "continue without a password" and has no parental control over who can pair. Both OJEU restrictions bite: the password opt-out (clauses 6.2.5.1/6.2.5.2) and the EN 18031-2 parental or guardian access control restriction for toy equipment. Applying EN 18031 will not give presumption of conformity for either, so Module A is off the table and a notified body must assess. Either change the design — mandatory credential, parental control — or plan for EU-type examination time and cost.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — A real EN 18031 assessment you have been through or watched: which mechanism took the longest to document, which decision-tree branch the lab challenged, and what you would inventory earlier next time.</blockquote>
-
 <h2>How RED hands over to the CRA</h2>
 
 <p>RED cybersecurity has an end date. <a href="https://eur-lex.europa.eu/eli/reg_del/2026/339/oj/eng">Commission Delegated Regulation (EU) 2026/339</a>, published on 29 April 2026, states that "Delegated Regulation (EU) 2022/30 is repealed with effect from 11 December 2027" — the day the <a href="/posts/eu-cra-what-every-embedded-engineer-should-know/">Cyber Resilience Act</a> applies in full. Its recitals give the reasoning: CRA Annex I essential requirements include all the elements of RED Article 3(3)(d), (e) and (f), and radio equipment should not be subject to two parallel cybersecurity regimes. Radio equipment placed on the market between 1 August 2025 and 10 December 2027 remains subject to RED market surveillance for those requirements.</p>

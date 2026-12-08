@@ -117,8 +117,6 @@ export const body = `
 
 <p>The question to ask your own process: <em>if someone at the programming station flashed a different image with the same version string, what would notice?</em></p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — one or two paragraphs from your own bench: how images actually got onto boards at a contract manufacturer you've worked with (who held the image, who held signing keys, what end-of-line test ran), and whether that process would have noticed a substituted image. Skip it if you have nothing first-hand; the post stands without it.</blockquote>
-
 <h2>What would have caught it: a firmware team's controls</h2>
 
 <h3>1. Secure boot with keys the brand owner holds</h3>

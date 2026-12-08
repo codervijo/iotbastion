@@ -72,7 +72,7 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v0.A** | scaffolded | `portfolio new bootstrap` ran; standard files written; git initialized | ✅ |
 | **v1.A** | kickoff / decisions lock | retroactive row — no separate planning phase ran; v1 decisions (Astro over tanstack-start, CF Workers Static Assets, pnpm, v1 acceptance in §4) were locked during the port | ✅ |
 | **v1.B** | Astro publication shipped | port tanstack-start → Astro; `index` / `about` / `cra-checklist` / `posts` / `posts/[slug]`; Header/Footer/EmailSignup/FAQ/ReadingProgress; `@astrojs/sitemap`; vitest smoke + seo suites; deployed to CF, 8/10 URLs indexed | ✅ |
-| **v1.C** | real post bodies | 4 of 5 written (JTAG, CRA, SBOM, CAN); `teardown-badbox-2-botnet` still on `placeholderBody` pending sourced figures — marked `draft`, so it is out of production (404) since 2026-12-07; 5 `fill-me` markers await operator bench detail; `readTime` now derived from body, not hand-written | 🚧 |
+| **v1.C** | real post bodies | every post has a real body: BadBox 2.0 rewritten from primary sources (out of draft, 2026-12-07); `fill-me` prompts removed 2026-12-08 and preserved in §11; `readTime` derived from body | ✅ |
 | **v1.D** | canonical + head surface | emit canonicals with trailing slash to match sitemap and served URL; hoist title/description/canonical/OG from the five pages into `Layout.astro` props | ✅ |
 | **v1.E** | structured data + social | `Article` JSON-LD on `posts/[slug]` (headline, datePublished, author) joined to the existing Organization/WebSite graph; site-wide `og:image` | ✅ |
 | **v1.F** | author entity | `Person` schema + bylined author page; E-E-A-T footing for regulatory content | planned |
@@ -81,12 +81,12 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v1.I** | per-post FAQ | posts moved to one module each (`src/lib/bodies/<slug>.ts`, auto-registered via `import.meta.glob`); optional per-post `faq`; no FAQ section when absent. The shared CRA/secure-boot Q&As now live only on those two posts. `FAQPage` schema not added | ✅ |
 | **v1.J** | soft-404 fix | `not_found_handling` → `"404-page"`; noindex `src/pages/404.astro` (no canonical, kept out of sitemap); test asserts the config. Same pass: internal links now carry the trailing slash (no 308 hop), dropped the footer link to the nonexistent `/rss.xml`, `‹FILL›` prompts stripped from production builds, `/posts/` no longer ships every post body as island props | ✅ |
 | **v2.A** | kickoff / keyword-map lock | research done 2026-11-03 (§8). Lock: final post list, one target keyword per URL (no two URLs on the same term), checklist CTA per post. Build phases gated on v1.C + v1.J landing — no new URLs beside duplicate/soft-404 pages **Locked 2026-12-08 — see §10.** Gate overridden by operator ("finish all of v2"); v1.C still open. | ✅ |
-| **v2.B** | JTAG cluster | expand the JTAG post (`reading-jtag-output-locked-out`) to also own `jtag` / `jtag interface`; new JTAG/SWD connector & pinout reference (`jtag connector`, `jtag pinout`, `jtag cable`); `jtag programmer` folded into the JTAG post (SERP 2026-12-07: non-shop results are "what is it / do I need one" Q&A); `jtag debugger` dropped — SERP is shopping (product carousel, 6 of 8 organic are shops/vendors). One target keyword per URL. Existing JTAG post already ranks ~16, so this is the cheapest lift Written 2026-12-07/08; open ‹FILL› blocks (stripped in prod) await operator — see §10. | 🚧 |
+| **v2.B** | JTAG cluster | expand the JTAG post (`reading-jtag-output-locked-out`) to also own `jtag` / `jtag interface`; new JTAG/SWD connector & pinout reference (`jtag connector`, `jtag pinout`, `jtag cable`); `jtag programmer` folded into the JTAG post (SERP 2026-12-07: non-shop results are "what is it / do I need one" Q&A); `jtag debugger` dropped — SERP is shopping (product carousel, 6 of 8 organic are shops/vendors). One target keyword per URL. Existing JTAG post already ranks ~16, so this is the cheapest lift Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v2.C** | /cra-checklist/ fix | page ranks ~66 as a ~200-word gated page on a SERP shared with clinical-research-associate and Community Reinvestment Act results. Put the Annex I items on-page as HTML; spell out "Cyber Resilience Act" in title + H1; keep the PDF as the email incentive. Owns `cra compliance checklist` / `cra checklist`; `cra compliance` stays with the v2.F hub Rewritten 2026-12-07: full Annex I / Art 13–14 / Annex VII checklist on-page, ~5,600 words, sourced to EUR-Lex. | ✅ |
-| **v2.D** | threat-teardown series | finish BadBox 2.0 (v1.C, `badbox` 5,400 WW, KD 14) then one sourced post per named threat: BlueBorne, KRACK, Ripple20, BrakTooth, SweynTooth, URGENT/11 (§9). Firmware-engineer angle: what failed, what would have caught it, CRA mapping. No unsourced figures Written 2026-12-07/08; open ‹FILL› blocks (stripped in prod) await operator — see §10. | 🚧 |
-| **v2.E** | standards cluster | new posts: EN 18031 / RED cybersecurity for firmware engineers; IEC 62443-4-1/4-2 for device firmware teams; ISO 21434 + UN R155 from the ECU side; EN 303 645 vs EN 18031 vs CRA Written 2026-12-07/08; open ‹FILL› blocks (stripped in prod) await operator — see §10. | 🚧 |
-| **v2.F** | CRA hub + SBOM | retarget the existing CRA post as hub for `cyber resilience act` / `cra compliance`; new dated CRA timeline post (depends on v1.H `updated`); ENISA Single Reporting Platform walkthrough; expand SBOM post for `cra sbom`; new CycloneDX vs SPDX for firmware Written 2026-12-07/08; open ‹FILL› blocks (stripped in prod) await operator — see §10. | 🚧 |
-| **v2.G** | bench cluster | new posts: firmware extraction with binwalk on a real image; voltage glitching / side-channel bench post; TF-M / TrustZone-M; expand secure-boot post (`mcuboot`) and CAN post (`can bus hacking/attack/security`). Requires operator bench material — no synthesized bench detail Written 2026-12-07/08; open ‹FILL› blocks (stripped in prod) await operator — see §10. | 🚧 |
+| **v2.D** | threat-teardown series | finish BadBox 2.0 (v1.C, `badbox` 5,400 WW, KD 14) then one sourced post per named threat: BlueBorne, KRACK, Ripple20, BrakTooth, SweynTooth, URGENT/11 (§9). Firmware-engineer angle: what failed, what would have caught it, CRA mapping. No unsourced figures Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
+| **v2.E** | standards cluster | new posts: EN 18031 / RED cybersecurity for firmware engineers; IEC 62443-4-1/4-2 for device firmware teams; ISO 21434 + UN R155 from the ECU side; EN 303 645 vs EN 18031 vs CRA Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
+| **v2.F** | CRA hub + SBOM | retarget the existing CRA post as hub for `cyber resilience act` / `cra compliance`; new dated CRA timeline post (depends on v1.H `updated`); ENISA Single Reporting Platform walkthrough; expand SBOM post for `cra sbom`; new CycloneDX vs SPDX for firmware Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
+| **v2.G** | bench cluster | new posts: firmware extraction with binwalk on a real image; voltage glitching / side-channel bench post; TF-M / TrustZone-M; expand secure-boot post (`mcuboot`) and CAN post (`can bus hacking/attack/security`). Requires operator bench material — no synthesized bench detail Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v3.A** | kickoff / breadth lock | SERP-check every §9 v3 cluster before committing (tool names may be navigational to project docs/GitHub; `psti` acronym clash unchecked); lock one keyword per URL; order v3.B–E | planned |
 | **v3.B** | tool pages | hands-on: OpenOCD (links JTAG cluster), Buildroot, flashrom, RAUC, hawkBit, JTAGulator, router UART, EMBA, EEPROM dump, Firmadyne. Requires operator bench material | planned |
 | **v3.C** | secure development + disclosure | STRIDE threat modelling for devices, MISRA C, CERT C, SESIP, stack canaries; security.txt + coordinated disclosure as the CRA Annex I Part II mechanism | planned |
@@ -105,6 +105,10 @@ reason to hold it. v1.F remains blocked on the byline question in §6.
 - 2026-09-19 — `teardown-badbox-2-botnet` needs a device count with a source.
   Its own title says 10M and its excerpt says "a million"; both are unsourced
   and they contradict each other. Blocks the last `placeholderBody`.
+  **Answered 2026-12-07:** both have primary sources measuring different
+  things — HUMAN Satori ~1M (Mar 2025), Google's S.D.N.Y. complaint "more
+  than ten million" (Apr 2025). The post tabulates both; the title carries
+  no number.
 - 2026-09-19 — Should a revised post keep its original `date` (and gain a
   separate `updated`), or have `date` bumped? Bumping reorders the listing,
   which renders in array order. Drives v1.H. **Answered 2026-12-07:** keep
@@ -250,29 +254,115 @@ builds, so pages ship complete without them).
 | URL | Primary | Secondaries | ‹FILL› |
 |---|---|---|---|
 | /cra-checklist/ | cra compliance checklist | cra checklist, cyber resilience act checklist | 0 |
-| /posts/eu-cra-what-every-embedded-engineer-should-know/ | cra compliance | cyber resilience act, cra requirements, what is the cyber resilience act, cra article 14 | 1 |
+| /posts/eu-cra-what-every-embedded-engineer-should-know/ | cra compliance | cyber resilience act, cra requirements, what is the cyber resilience act, cra article 14 | 0 |
 | /posts/cyber-resilience-act-timeline/ | cra deadline | cyber resilience act timeline, cyber resilience act 2027 | 0 |
-| /posts/enisa-single-reporting-platform-walkthrough/ | enisa single reporting platform | cra reporting obligations, cra vulnerability reporting | 1 |
-| /posts/sbom-for-embedded-firmware/ | sbom tools | cra sbom, sbom meaning, sbom example, sbom for rtos | 1 |
-| /posts/cyclonedx-vs-spdx-firmware/ | cyclonedx | spdx vs cyclonedx | 1 |
-| /posts/en-18031-red-cybersecurity-firmware/ | en 18031 | en 18031-1, red cybersecurity | 1 |
-| /posts/en-303-645-vs-en-18031-vs-cra/ | etsi en 303 645 | — | 1 |
-| /posts/iec-62443-4-1-4-2-device-firmware/ | iec 62443-4-2 | iec 62443-4-1 | 1 |
-| /posts/iso-21434-un-r155-ecu-firmware/ | iso 21434 | un r155 | 1 |
-| /posts/reading-jtag-output-locked-out/ | jtag | jtag interface, jtag programmer | 3 |
-| /posts/jtag-swd-connector-pinout-reference/ | jtag connector | jtag pinout, jtag cable | 2 |
-| /posts/teardown-badbox-2-botnet/ | badbox | badbox 2.0 | 1 |
-| /posts/teardown-blueborne-bluetooth/ | blueborne | — | 1 |
-| /posts/teardown-krack-wpa2/ | krack attack | — | 1 |
-| /posts/teardown-ripple20-treck/ | ripple20 | — | 1 |
-| /posts/teardown-braktooth-bluetooth-classic/ | braktooth | — | 1 |
-| /posts/teardown-sweyntooth-ble/ | sweyntooth | — | 1 |
-| /posts/teardown-urgent-11-ipnet/ | urgent/11 | — | 1 |
-| /posts/binwalk-firmware-extraction/ | binwalk | — | 3 |
-| /posts/voltage-glitching-side-channel-attacks/ | side channel attack | voltage glitching, fault injection attack | 3 |
-| /posts/trustzone-m-tf-m-firmware/ | arm trustzone | trusted firmware-m, tf-m | 2 |
-| /posts/secure-boot-isnt-just-turn-it-on/ | mcuboot | secure boot linux | 1 |
-| /posts/can-bus-security-weak-points/ | can bus hacking | can bus attack, can bus security | 3 |
+| /posts/enisa-single-reporting-platform-walkthrough/ | enisa single reporting platform | cra reporting obligations, cra vulnerability reporting | 0 |
+| /posts/sbom-for-embedded-firmware/ | sbom tools | cra sbom, sbom meaning, sbom example, sbom for rtos | 0 |
+| /posts/cyclonedx-vs-spdx-firmware/ | cyclonedx | spdx vs cyclonedx | 0 |
+| /posts/en-18031-red-cybersecurity-firmware/ | en 18031 | en 18031-1, red cybersecurity | 0 |
+| /posts/en-303-645-vs-en-18031-vs-cra/ | etsi en 303 645 | — | 0 |
+| /posts/iec-62443-4-1-4-2-device-firmware/ | iec 62443-4-2 | iec 62443-4-1 | 0 |
+| /posts/iso-21434-un-r155-ecu-firmware/ | iso 21434 | un r155 | 0 |
+| /posts/reading-jtag-output-locked-out/ | jtag | jtag interface, jtag programmer | 0 |
+| /posts/jtag-swd-connector-pinout-reference/ | jtag connector | jtag pinout, jtag cable | 0 |
+| /posts/teardown-badbox-2-botnet/ | badbox | badbox 2.0 | 0 |
+| /posts/teardown-blueborne-bluetooth/ | blueborne | — | 0 |
+| /posts/teardown-krack-wpa2/ | krack attack | — | 0 |
+| /posts/teardown-ripple20-treck/ | ripple20 | — | 0 |
+| /posts/teardown-braktooth-bluetooth-classic/ | braktooth | — | 0 |
+| /posts/teardown-sweyntooth-ble/ | sweyntooth | — | 0 |
+| /posts/teardown-urgent-11-ipnet/ | urgent/11 | — | 0 |
+| /posts/binwalk-firmware-extraction/ | binwalk | — | 0 |
+| /posts/voltage-glitching-side-channel-attacks/ | side channel attack | voltage glitching, fault injection attack | 0 |
+| /posts/trustzone-m-tf-m-firmware/ | arm trustzone | trusted firmware-m, tf-m | 0 |
+| /posts/secure-boot-isnt-just-turn-it-on/ | mcuboot | secure boot linux | 0 |
+| /posts/can-bus-security-weak-points/ | can bus hacking | can bus attack, can bus security | 0 |
 
-Total open ‹FILL› blocks: 33. Pages with 3 (JTAG, binwalk, glitching, CAN)
-lean hardest on operator bench material and should be filled first.
+All ‹FILL› blocks removed 2026-12-08 (operator decision); the prompts are
+preserved in §11 for adding the bench detail back later.
+
+## 11. First-hand additions backlog — removed ‹FILL› prompts (2026-12-08)
+
+The operator chose to ship v2 without first-person bench detail rather than
+leave placeholders. Each prompt below marks where the author's own
+experience would make the page something a content farm could not produce
+(§3 goal: ≥30% first-hand). To add one back: write it into the post body at
+the matching section, set `updated` / `updatedISO` on the post (v1.H), and
+delete the line here. Never synthesize these — they are the author's only.
+
+**/posts/binwalk-firmware-extraction/**
+- [ ] Run steps 1–3 on one real image you are allowed to publish output from (your own product's update file, or a vendor image whose licence allows redistribution — name it, with version and download URL). Paste the actual binwalk scan table, the actual entropy PNG, and the top-level tree -L 2 of the extraction directory. Note the binwalk version (binwalk --version). Do not reconstruct any of it.
+- [ ] One real flash read from your bench: the board (or a generic description if under NDA), the flash part number, the programmer and clip, the exact flashrom command line you ran, and whether you had to hold the SoC in reset. A photo of the clip on the chip. Then the binwalk scan of that dump next to the scan of the same product's update file, and what the dump contained that the update file did not.
+- [ ] From your own work: one thing binwalk found in a shipping (or near-shipping) image that should not have been there — the category of finding, how it got into the build, and the build-system change that stopped it recurring. Anonymise as needed. This is the paragraph a content farm cannot write.
+
+**/posts/can-bus-security-weak-points/**
+- [ ] The two paragraphs above are drawn from what you already state publicly on /about (motor control and connected industrial gear, Cortex-M class, RTOS or bare metal, about ten years, last four spent adding connectivity to existing products) — check they are right, then add the part only you have: the bus topologies you actually shipped, and one incident where CAN's trust model caused a real problem on the bench or in the field. One or two paragraphs. The analysis below is generic without it.
+- [ ] A real capture from your bench: the setup (adapter, bitrate, which product bus), a short candump -tA excerpt pasted verbatim, and what you learned from cansniffer about which identifiers carry which signals. Then one controlled experiment you actually ran on the bench — injection, replay or a flood — and exactly what the receiving node did, with the log. Anonymise identifiers if needed; do not reconstruct.
+- [ ] Your view on what is actually deployable on a constrained part: where the MAC cost landed in your timing budget, or why you concluded monitoring was the pragmatic answer instead. One or two paragraphs, concrete about the part and the loop rate.
+
+**/posts/cyclonedx-vs-spdx-firmware/**
+- [ ] Which format you chose for your own firmware and the one thing that decided it (a customer requirement, Dependency-Track, your build system's default). One short paragraph; readers want to know which way a practitioner actually went.
+
+**/posts/en-18031-red-cybersecurity-firmware/**
+- [ ] A real EN 18031 assessment you have been through or watched: which mechanism took the longest to document, which decision-tree branch the lab challenged, and what you would inventory earlier next time.
+
+**/posts/en-303-645-vs-en-18031-vs-cra/**
+- [ ] If you have taken a product from an EN 303 645 assessment to EN 18031: which provisions mapped cleanly, which needed rework, and roughly how much of the original evidence survived.
+
+**/posts/enisa-single-reporting-platform-walkthrough/**
+- [ ] — If you have registered as an Assigned Representative or filed a notification on the SRP, describe it: how long EU Login + registration took, which screens or fields slowed you down, and anything the AR manual did not prepare you for. Only first-hand detail; leave this out if you have not used the platform.
+
+**/posts/eu-cra-what-every-embedded-engineer-should-know/**
+- [ ] — How this actually landed in your organisation: who first raised the CRA internally, whether it came from engineering or from sales losing an EU deal, and what the first concrete change was. One or two paragraphs. Readers are trying to calibrate whether their own company's reaction is normal.
+
+**/posts/iec-62443-4-1-4-2-device-firmware/**
+- [ ] A concrete account from your own bench of mapping a real device to 62443-4-2: which EDR requirement was hardest on the MCU you used (boot authenticity, tamper detection, key provisioning), what it cost in flash, cycles or BOM, and what you told the assessor where you fell short.
+
+**/posts/iso-21434-un-r155-ecu-firmware/**
+- [ ] From your own ECU work: the clause of a real cybersecurity interface agreement that caused the most argument (who owns vulnerability monitoring after SOP, who pays for the penetration test, which TARA assumptions the supplier was asked to accept), and how it was resolved.
+
+**/posts/jtag-swd-connector-pinout-reference/**
+- [ ] One real header hunt from your own bench: the device (or class of device), what the pads looked like, which of the steps above identified it, and what the probe saw on first connect. Two short paragraphs. Real details only, no invented part numbers or readings.
+- [ ] Your actual cable kit: which adapters and flying-lead sets you keep with the probe, and the one cable mistake that has cost you the most time. One or two sentences each, no prices.
+
+**/posts/reading-jtag-output-locked-out/**
+- [ ] Paste real chain-scan output from one of your own boards (OpenOCD or your probe's tool): the detected IDCODEs and IR lengths, with the board and parts named. Real output only. One or two sentences on what it told you.
+- [ ] Which probe(s) you actually keep on the bench for this kind of recovery work, and the one reason you reach for each. One or two sentences, no prices.
+- [ ] One concrete brick from your own bench: which part, which lock state you were actually in, what you tried in what order, and what finally told you the answer. Two or three paragraphs. This is the section a reader cannot get anywhere else, and the reason the post exists.
+
+**/posts/sbom-for-embedded-firmware/**
+- [ ] Your own toolchain reality: which build system you generate from, what your worst undocumented component actually was, and how long the first honest inventory of a shipping image took you. Two paragraphs. The concrete number is what makes the argument land, because every reader is quietly guessing at their own.
+
+**/posts/secure-boot-isnt-just-turn-it-on/**
+- [ ] Your MCUboot bring-up on a real part: the MCU, MCUboot version, upgrade mode and why you chose it, your actual flash map (slot sizes, scratch), the exact imgtool sign line from your build, and the UART log of a test swap, a deliberate crash before confirmation, and the revert on the next boot — verbatim. If you implemented the security counter, say where it lives (which OTP / counter) and how you tested that an older image is refused.
+
+**/posts/teardown-badbox-2-botnet/**
+- [ ] one or two paragraphs from your own bench: how images actually got onto boards at a contract manufacturer you've worked with (who held the image, who held signing keys, what end-of-line test ran), and whether that process would have noticed a substituted image. Skip it if you have nothing first-hand; the post stands without it.
+
+**/posts/teardown-blueborne-bluetooth/**
+- [ ] if you've shipped or maintained an embedded Linux product with Bluetooth: which kernel version the vendor BSP was pinned to, and what it actually took to get a stack fix like this into a field update (backport vs. kernel bump, who owned it, how long). One paragraph. Optional.
+
+**/posts/teardown-braktooth-bluetooth-classic/**
+- [ ] If you have integrated an ESP32 or another Bluetooth Classic part, describe whether you could tell which controller firmware version your shipped units were running, and how you would have pushed the BrakTooth fix to them. One paragraph.
+
+**/posts/teardown-krack-wpa2/**
+- [ ] if you were on a product team in October 2017: how you found out which Wi-Fi stack and version your products used, whether a module/SoC vendor fix existed, and how long it took to reach devices. One paragraph. Optional.
+
+**/posts/teardown-ripple20-treck/**
+- [ ] If you have ever had to answer "are we affected by Ripple20?" (or an equivalent stack CVE) for a real product line, describe how long it took and where the answer actually came from: SBOM, supplier email, or grepping a binary. One paragraph.
+
+**/posts/teardown-sweyntooth-ble/**
+- [ ] If you have shipped a BLE product on one of these SoC families, say what your path from "vendor posts a new SDK" to "devices in the field run it" actually looked like: how often you rebased, and whether a ROM-resident stack ever forced a workaround. One paragraph.
+
+**/posts/teardown-urgent-11-ipnet/**
+- [ ] If you have shipped on VxWorks, INTEGRITY or another commercial RTOS, describe how your team would have learned which network stack (and which version) was in a given product line in 2019. One paragraph; the honest answer is the useful one.
+
+**/posts/trustzone-m-tf-m-firmware/**
+- [ ] Your bring-up: the board and TF-M version (tag), the exact build commands that worked, the isolation level and profile you chose, and the UART boot log from BL2 through TF-M to the non-secure application, pasted verbatim. Then the measured footprint from your build (flash and RAM for BL2, SPE and NSPE, from the map files) — your numbers only.
+- [ ] One integration problem you actually hit (a peripheral left on the wrong side of the PPC, a DMA that could reach secure SRAM, an RTOS context-switch issue with secure calls, a NS pointer the secure side trusted) and how you found it.
+
+**/posts/voltage-glitching-side-channel-attacks/**
+- [ ] Your bench run. The target (part number and board), what you glitched (a password loop, an RDP check, a signature-check branch), the rig (ChipWhisperer model or custom; which supply rail; decoupling removed or not), and a photo. The parameter region where you observed faults and the outcome counts from your own log — successes, resets, no-effect — exactly as recorded, with the number of attempts. A screenshot of the result plot. If you did not get a successful glitch, say so; that is useful data too.
+- [ ] If you ran CPA: the target, the number of traces captured, and the trace count at which the correct key byte became distinguishable in your run, with the correlation plot. Your numbers only.
+- [ ] Your judgement call from real products: where you have drawn the line between "physical attacks are in scope" and "out of scope", and what made the difference (asset value, field access, fleet key versus per-device key). One paragraph.
+

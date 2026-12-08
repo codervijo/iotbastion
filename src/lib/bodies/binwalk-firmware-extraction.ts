@@ -157,8 +157,6 @@ binwalk --exclude=jpeg,png,gif firmware.bin
 binwalk -l results.json firmware.bin
 </code></pre>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — Run steps 1–3 on one real image you are allowed to publish output from (your own product's update file, or a vendor image whose licence allows redistribution — name it, with version and download URL). Paste the actual <code>binwalk</code> scan table, the actual entropy PNG, and the top-level <code>tree -L 2</code> of the extraction directory. Note the binwalk version (<code>binwalk --version</code>). Do not reconstruct any of it.</blockquote>
-
 <h3>Reading the result</h3>
 
 <p>Work from the scan table and the entropy graph together:</p>
@@ -190,8 +188,6 @@ binwalk -l results.json firmware.bin
   <li><strong>Through the debug port.</strong> If JTAG or SWD is live, the debugger can read internal and external memory. If it reports that the part is locked, see <a href="/posts/reading-jtag-output-locked-out/">what a locked-out JTAG response actually tells you</a>; the <a href="/posts/jtag-swd-connector-pinout-reference/">JTAG and SWD pinout reference</a> covers finding the header.</li>
 </ol>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — One real flash read from your bench: the board (or a generic description if under NDA), the flash part number, the programmer and clip, the exact <code>flashrom</code> command line you ran, and whether you had to hold the SoC in reset. A photo of the clip on the chip. Then the <code>binwalk</code> scan of that dump next to the scan of the same product's update file, and what the dump contained that the update file did not.</blockquote>
-
 <h2>The defender's version of this exercise</h2>
 
 <p>Run binwalk against your own release artefact before every release, and read the result as an attacker would. The questions that matter:</p>
@@ -222,8 +218,6 @@ fi
 </code></pre>
 
 <p>It is crude on purpose. It runs on every build, it catches the most expensive mistake, and it is a starting point for the checks specific to your product.</p>
-
-<blockquote class="fill-me"><strong>‹FILL›</strong> — From your own work: one thing binwalk found in a shipping (or near-shipping) image that should not have been there — the category of finding, how it got into the build, and the build-system change that stopped it recurring. Anonymise as needed. This is the paragraph a content farm cannot write.</blockquote>
 
 <h2>Related</h2>
 

@@ -130,7 +130,5 @@ export const body = `
   <li><strong>Add what neither standard gives you, for the CRA.</strong> A machine-readable SBOM, a coordinated vulnerability disclosure policy with a working intake route, a support period of at least five years or the expected use time, and a staffed process for the 24-hour Article 14 early warning — already in force. The <a href="/cra-checklist/">CRA checklist</a> walks through these.</li>
 </ol>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — If you have taken a product from an EN 303 645 assessment to EN 18031: which provisions mapped cleanly, which needed rework, and roughly how much of the original evidence survived.</blockquote>
-
 <p>The order matters. EN 303 645 is where many teams learned the vocabulary; EN 18031 is what gets an EU radio product through RED today; the CRA is where every product with digital elements ends up from December 2027. Work done for the first two is not thrown away — it is the Annex I Part I half of the CRA, already built.</p>
 `;

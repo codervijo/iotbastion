@@ -208,8 +208,6 @@ export const body = `
 
 <p>Whatever you pick, the content requirements are identical — supplier, name, version, hash, dependency relationships, known unknowns. A complete SPDX document beats an incomplete CycloneDX one every time. The format is the least important decision in your SBOM programme; the depth of the inventory is the most important. The rest of the Annex I list is on the <a href="/cra-checklist/">CRA compliance checklist</a>.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — Which format you chose for your own firmware and the one thing that decided it (a customer requirement, Dependency-Track, your build system's default). One short paragraph; readers want to know which way a practitioner actually went.</blockquote>
-
 <h2>Converting between CycloneDX and SPDX</h2>
 
 <p>Two maintained options:</p>

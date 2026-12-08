@@ -131,9 +131,7 @@ for width in WIDTH_RANGE:              # your sweep, per target
 
 <p>The attribute names are from the ChipWhisperer source (<code>ChipWhispererGlitch.py</code>). They differ by hardware — for example, the <code>"clkgen"</code> glitch clock source is not available on Husky — so check the documentation for your model and software version.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — Your bench run. The target (part number and board), what you glitched (a password loop, an RDP check, a signature-check branch), the rig (ChipWhisperer model or custom; which supply rail; decoupling removed or not), and a photo. The parameter region where you observed faults and the outcome counts from your own log — successes, resets, no-effect — exactly as recorded, with the number of attempts. A screenshot of the result plot. If you did not get a successful glitch, say so; that is useful data too.</blockquote>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — If you ran CPA: the target, the number of traces captured, and the trace count at which the correct key byte became distinguishable in your run, with the correlation plot. Your numbers only.</blockquote>
 
 <h2>Firmware countermeasures</h2>
 
@@ -208,8 +206,6 @@ if (flow != (STEP_HASH + STEP_VERIFY + STEP_ROLLBACK)) fault_response();
 <h2>Where this lands for compliance</h2>
 
 <p>The EU Cyber Resilience Act does not mention glitching. It requires a risk assessment and protections proportionate to it, including for confidentiality and integrity of stored data. For a product where physical access is plausible and the stored secret matters — a fleet-wide key, a payment credential, the only thing between a buyer and a counterfeit clone — "we enabled RDP" is not a risk assessment. The <a href="/posts/eu-cra-what-every-embedded-engineer-should-know/">CRA overview</a> covers how that assessment is structured.</p>
-
-<blockquote class="fill-me"><strong>‹FILL›</strong> — Your judgement call from real products: where you have drawn the line between "physical attacks are in scope" and "out of scope", and what made the difference (asset value, field access, fleet key versus per-device key). One paragraph.</blockquote>
 
 <h2>Related</h2>
 

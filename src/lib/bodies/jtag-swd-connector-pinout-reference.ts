@@ -231,8 +231,6 @@ export const body = `
 
 <p>When you have a row of candidate pads and no datasheet, tools such as the open-hardware JTAGulator, or OpenOCD-based scanning scripts, try each permutation of pins and watch for a valid IDCODE or SWD response. Set the tool's output voltage to match the VTRef you measured in step 3 before you connect anything.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — One real header hunt from your own bench: the device (or class of device), what the pads looked like, which of the steps above identified it, and what the probe saw on first connect. Two short paragraphs. Real details only, no invented part numbers or readings.</blockquote>
-
 <p>Finding the port is half the job. If it answers but refuses access, you have hit readout protection or debug authentication, and <a href="/posts/reading-jtag-output-locked-out/">the locked-out triage post</a> covers what to do next. If you are on the design side, an exposed and unlocked debug port on a production unit is the finding to fix first. The <a href="/posts/secure-boot-isnt-just-turn-it-on/">secure boot post</a> covers where debug lockdown fits in the chain of trust.</p>
 
 <h2>JTAG cable and adapter pitfalls</h2>
@@ -247,8 +245,6 @@ export const body = `
   <li><strong>Arm cable on a TI header.</strong> The layouts disagree from pin 1 onward, so they need an adapter. TI publishes a <a href="https://software-dl.ti.com/ccs/esd/documents/xdsdebugprobes/emu_jtag_adapters.html">JTAG Adapters</a> page for exactly this.</li>
   <li><strong>Unstable at speed.</strong> If the chain scan works but memory reads fail at random, lower TCK before you suspect the silicon. On cores with RTCK, use adaptive clocking.</li>
 </ul>
-
-<blockquote class="fill-me"><strong>‹FILL›</strong> — Your actual cable kit: which adapters and flying-lead sets you keep with the probe, and the one cable mistake that has cost you the most time. One or two sentences each, no prices.</blockquote>
 
 <h2>Common questions</h2>
 

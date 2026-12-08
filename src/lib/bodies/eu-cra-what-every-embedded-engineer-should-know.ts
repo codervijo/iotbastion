@@ -165,8 +165,6 @@ export const body = `
 
 <p><strong>Immutable boot code.</strong> If a vulnerability is in ROM or in a region your own secure boot will not let you rewrite, your corrective measure may be mitigation rather than a fix &mdash; and you still have to report it, explain it, and live with it for the support period. Worth knowing before you fuse anything.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> &mdash; How this actually landed in your organisation: who first raised the CRA internally, whether it came from engineering or from sales losing an EU deal, and what the first concrete change was. One or two paragraphs. Readers are trying to calibrate whether their own company's reaction is normal.</blockquote>
-
 <h2>Article 14: vulnerability and incident reporting</h2>
 
 <p>The reporting duty has three clocks, and they run from the moment you become aware, not from the moment you finish investigating:</p>

@@ -112,8 +112,6 @@ export const body = `
 
 <p>Compare <a href="/posts/teardown-ripple20-treck/">Ripple20</a>, disclosed a year later, which followed the same pattern through the Treck stack: licensed widely, forked privately, renamed, and found decades in.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — If you have shipped on VxWorks, INTEGRITY or another commercial RTOS, describe how your team would have learned which network stack (and which version) was in a given product line in 2019. One paragraph; the honest answer is the useful one.</blockquote>
-
 <h2>What would have caught it</h2>
 
 <h3>An SBOM that goes below the RTOS name</h3>

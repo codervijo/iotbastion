@@ -182,8 +182,6 @@ allocated to ECU (your requirement):
   <li><strong>Evidence.</strong> Verification reports, fuzzing and penetration test results, a weakness list, and an SBOM — the <a href="/posts/sbom-for-embedded-firmware/">firmware SBOM</a> serves clause 8 vulnerability analysis directly.</li>
 </ol>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — From your own ECU work: the clause of a real cybersecurity interface agreement that caused the most argument (who owns vulnerability monitoring after SOP, who pays for the penetration test, which TARA assumptions the supplier was asked to accept), and how it was resolved.</blockquote>
-
 <h3>A failure case worth planning for</h3>
 
 <p>An illustrative scenario (constructed, not a reported incident): an ECU platform was developed out-of-context with a generic TARA that assumed the gateway blocks diagnostic traffic from the OBD port. The OEM's vehicle TARA for the new platform routes certain diagnostic services through the gateway to support remote diagnostics. The supplier's assumption is now false, the ECU's unauthenticated read-memory service is reachable, and the attack path in Annex 5 threat 18.3 is open. Nothing in the firmware changed — the context did. The defence is procedural and boring: every out-of-context assumption is listed in the CIA, and every OEM TARA revision is checked against that list before SOP.</p>

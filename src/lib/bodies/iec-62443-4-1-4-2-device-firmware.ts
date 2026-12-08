@@ -196,8 +196,6 @@ requirement: CR 2.x diagnostic/test interfaces (FR 2)
 
 <p>The third row is the failure case worth noticing. The technical control exists, but the requirement is not met until the exception path — how a returned unit is unlocked for failure analysis, and who is allowed to do it — is designed and written down. Assessors probe exactly these exception paths, and they are almost always where the gap is.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — A concrete account from your own bench of mapping a real device to 62443-4-2: which EDR requirement was hardest on the MCU you used (boot authenticity, tamper detection, key provisioning), what it cost in flash, cycles or BOM, and what you told the assessor where you fell short.</blockquote>
-
 <h2>Certification paths: ISASecure and the alternatives</h2>
 
 <p>The standards themselves do not certify anything. Certification comes from schemes built on them. The best-known for components is ISASecure, whose CSA (Component Security Assurance) programme certifies components against 62443-4-2. Per <a href="https://www.isasecure.org/certification/iec-62443-csa-certification">ISASecure's description</a>, a CSA certification has four elements:</p>

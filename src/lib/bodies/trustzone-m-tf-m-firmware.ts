@@ -163,9 +163,7 @@ cmake --build build -- install
 
 <p>This is the default-configuration example from the <a href="https://trustedfirmware-m.readthedocs.io/en/latest/building/tfm_build_instruction.html">TF-M build instructions</a> plus the isolation-level option. The SPE build produces the artefacts that the separate non-secure application build consumes; the build instructions describe the steps for your release.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — Your bring-up: the board and TF-M version (tag), the exact build commands that worked, the isolation level and profile you chose, and the UART boot log from BL2 through TF-M to the non-secure application, pasted verbatim. Then the measured footprint from your build (flash and RAM for BL2, SPE and NSPE, from the map files) — your numbers only.</blockquote>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — One integration problem you actually hit (a peripheral left on the wrong side of the PPC, a DMA that could reach secure SRAM, an RTOS context-switch issue with secure calls, a NS pointer the secure side trusted) and how you found it.</blockquote>
 
 <h2>What it buys you under the CRA</h2>
 

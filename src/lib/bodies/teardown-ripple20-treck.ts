@@ -102,8 +102,6 @@ export const body = `
 
 <p>The same pattern appears in the IPnet stack behind <a href="/posts/teardown-urgent-11-ipnet/">URGENT/11</a>, and in Bluetooth controller firmware in <a href="/posts/teardown-sweyntooth-ble/">SweynTooth</a> and <a href="/posts/teardown-braktooth-bluetooth-classic/">BrakTooth</a>: a closed, shared component, many integrators, and no inventory linking one to the other.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — If you have ever had to answer "are we affected by Ripple20?" (or an equivalent stack CVE) for a real product line, describe how long it took and where the answer actually came from: SBOM, supplier email, or grepping a binary. One paragraph.</blockquote>
-
 <h2>What would have caught it</h2>
 
 <h3>An SBOM that names the network stack</h3>

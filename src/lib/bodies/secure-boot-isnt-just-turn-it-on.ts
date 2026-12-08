@@ -160,8 +160,6 @@ imgtool sign \\
 
 <p>On Armv8-M parts, Trusted Firmware-M uses MCUboot as its BL2 to verify both the secure and non-secure images; <a href="/posts/trustzone-m-tf-m-firmware/">TrustZone-M and TF-M</a> covers how that chain extends into runtime isolation and attestation.</p>
 
-<blockquote class="fill-me"><strong>‹FILL›</strong> — Your MCUboot bring-up on a real part: the MCU, MCUboot version, upgrade mode and why you chose it, your actual flash map (slot sizes, scratch), the exact <code>imgtool sign</code> line from your build, and the UART log of a test swap, a deliberate crash before confirmation, and the revert on the next boot — verbatim. If you implemented the security counter, say where it lives (which OTP / counter) and how you tested that an older image is refused.</blockquote>
-
 <h2>The CRA reporting clock</h2>
 
 <p>Under Article 14 of the CRA, a manufacturer has <strong>24 hours</strong> to send an early-warning notification of an actively exploited vulnerability to ENISA and the CSIRT of the member state where the manufacturer is established. Seventy-two hours for the full notification. Fourteen days to confirm whether mitigation is available.</p>
