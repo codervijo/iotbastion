@@ -39,14 +39,17 @@ team purchases. Full ICP statement lives in `AI_AGENTS.md § ICP` and
   reporting applies (since 2026-09-11) and ahead of the 2027-12-11
   conformity deadline.
 - 10,000 Google impressions/month (set 2026-12-07; baseline ~140/28d).
-  CRA terms alone cap near ~3k (§9), so this needs the v2.B/v2.D clusters
-  and the v3 breadth tier.
+  CRA terms alone cap near ~3k (§9); the v3 plan and its arithmetic are in
+  §12 (estimate range ~1.2k–8k, not a forecast).
 
 **Non-goals:**
-- Beginner or explainer content. Posts assume a practicing engineer.
-  A short definitional section is allowed where a post must answer a
-  head term (e.g. "What JTAG is" in the v2.B JTAG post); the post's
-  purpose stays practitioner-level.
+- Shallow beginner content. Fundamentals pages (embedded-systems terms
+  such as UART, GPIO, LDO, EEPROM) are in scope, decided 2026-12-08,
+  because the low-KD, high-volume pool needed for the 10k goal is mostly
+  fundamentals. They must be written at practitioner depth: real
+  register/bus/timing detail, failure modes, and a link into the
+  security or compliance clusters. A definition with nothing beyond it
+  does not ship.
 - Paid acquisition. Growth is organic search + owned email list.
 - Multi-author or guest-post operation. Single-byline credibility is
   the asset.
@@ -63,7 +66,7 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | v0 | scaffold | local builds, CF wrangler.jsonc + public/_headers in place, repo initialized |
 | v1 | publication live and indexable | Astro site deployed, real post bodies on every sitemap URL, clean canonical/schema surface, GSC coverage ≥90% |
 | v2 | lead capture → product | keyword-mapped content clusters (§8) driving CRA checklist sign-ups; build-in-public posts feeding a validated SaaS wedge |
-| v3 | breadth | topic clusters beyond CRA (§9) taking the site toward 10k impressions/month: tool pages, secure-dev + disclosure, root of trust, non-EU device laws |
+| v3 | winnable breadth | pages only for keywords that pass the §12 winnability test (low KD **and** weak page 1), plus indexing as its own workstream; per-URL GSC review at 4/8/12 weeks decides what continues |
 
 ## 5. Phases
 
@@ -87,11 +90,10 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v2.E** | standards cluster | new posts: EN 18031 / RED cybersecurity for firmware engineers; IEC 62443-4-1/4-2 for device firmware teams; ISO 21434 + UN R155 from the ECU side; EN 303 645 vs EN 18031 vs CRA Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v2.F** | CRA hub + SBOM | retarget the existing CRA post as hub for `cyber resilience act` / `cra compliance`; new dated CRA timeline post (depends on v1.H `updated`); ENISA Single Reporting Platform walkthrough; expand SBOM post for `cra sbom`; new CycloneDX vs SPDX for firmware Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v2.G** | bench cluster | new posts: firmware extraction with binwalk on a real image; voltage glitching / side-channel bench post; TF-M / TrustZone-M; expand secure-boot post (`mcuboot`) and CAN post (`can bus hacking/attack/security`). Requires operator bench material — no synthesized bench detail Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
-| **v3.A** | kickoff / breadth lock | SERP-check every §9 v3 cluster before committing (tool names may be navigational to project docs/GitHub; `psti` acronym clash unchecked); lock one keyword per URL; order v3.B–E | planned |
-| **v3.B** | tool pages | hands-on: OpenOCD (links JTAG cluster), Buildroot, flashrom, RAUC, hawkBit, JTAGulator, router UART, EMBA, EEPROM dump, Firmadyne. Requires operator bench material | planned |
-| **v3.C** | secure development + disclosure | STRIDE threat modelling for devices, MISRA C, CERT C, SESIP, stack canaries; security.txt + coordinated disclosure as the CRA Annex I Part II mechanism | planned |
-| **v3.D** | root-of-trust cluster | secure element, root of trust / hardware RoT, chain of trust, PSA API, ATECC608, SE050, anti-rollback, measured boot (TF-M stays with v2.G); links to the secure-boot post | planned |
-| **v3.E** | non-EU device laws | UK PSTI, US Cyber Trust Mark, UL 2900, California SB-327, NISTIR 8259 — each framed against the CRA | planned |
+| **v3.A** | kickoff / winnability lock | lock §12 keyword → URL list. Fix existing targets: timeline post off `cra deadline` (SERP is Canada Revenue Agency) onto `cyber resilience act timeline`; add `bootloader` (secure-boot post) and `what is can bus` (CAN post) as secondaries. Set per-URL review dates | planned |
+| **v3.B** | on-topic quick wins | openocd, buildroot, stride threat model, firmware vs software, checksum vs CRC vs signature, UART, ECC for embedded, static analysis (§12 table A). Practitioner depth, each linking into JTAG / secure-boot / CRA clusters. OpenOCD + Buildroot need operator bench material | planned |
+| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), ordered by volume × SERP weakness, 2–3/week. §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters | planned |
+| **v3.D** | indexing + links | request indexing per new URL; weekly coverage check. Gate: if <40% of v3 URLs indexed at 4 weeks, pause v3.C and pursue relevant links (weak page-1 sites sit at DR 0–16 with ~50–130 referring domains). 4/8/12-week per-URL review: pos 11–20 → refresh + internal links; zero impressions at 12 weeks → stop that cluster | planned |
 
 v1.D and v1.E shipped ahead of v1.C completing (commit `a9c2884`). The
 original gating rule — fix the duplicate bodies before optimising how Google
@@ -230,10 +232,10 @@ alone cannot reach 10k impressions/month.
 | Cluster | Sample terms — WW vol (KD) | KD≤25 sum | Phase |
 |---|---|---|---|
 | Threat teardowns | badbox 5,400 (14), blueborne 1,600 (8), krack attack 1,000 (14), ripple20 210 (0), braktooth 210 (11), sweyntooth 140 (0), urgent/11 70 (4) | ~8,630 | v2.D |
-| Tool pages | openocd 8,100 (25), buildroot 8,100 (14), flashrom 2,900 (7), rauc 1,900 (13), hawkbit 1,900 (14), jtagulator 1,000 (7), router uart 590 (10), emba firmware 480 (5), eeprom dump 390 (0), firmadyne 260 (0) | ~25,620 | v3.B |
-| Secure dev + disclosure | stride threat model 6,600 (19), misra c 4,400 (14), sesip 2,400 (6), stack canary 1,300 (1), cert c 880 (7), security.txt 6,600 (–) | ~15,580 + security.txt | v3.C |
-| Root of trust | secure element 1,000 (12), root of trust 1,000 (8), psa api 880 (10), chain of trust 720 (23), atecc608 720 (17), anti rollback 590 (0), measured boot 480 (2), hardware root of trust 480 (7), tf-m 480 (0), se050 390 (11) | ~6,740 | v3.D |
-| Non-EU laws | psti 3,600 (12), cyber trust mark 590 (11), ul 2900 320 (0), uk psti 210 (10), sb-327 140 (0), nistir 8259 140 (0) | ~5,000 | v3.E |
+| Tool pages | openocd 8,100 (25), buildroot 8,100 (14), flashrom 2,900 (7), rauc 1,900 (13), hawkbit 1,900 (14), jtagulator 1,000 (7), router uart 590 (10), emba firmware 480 (5), eeprom dump 390 (0), firmadyne 260 (0) | ~25,620 | openocd, buildroot → v3.B; rest deferred (§12) |
+| Secure dev + disclosure | stride threat model 6,600 (19), misra c 4,400 (14), sesip 2,400 (6), stack canary 1,300 (1), cert c 880 (7), security.txt 6,600 (–) | ~15,580 + security.txt | stride → v3.B; rest deferred (§12) |
+| Root of trust | secure element 1,000 (12), root of trust 1,000 (8), psa api 880 (10), chain of trust 720 (23), atecc608 720 (17), anti rollback 590 (0), measured boot 480 (2), hardware root of trust 480 (7), tf-m 480 (0), se050 390 (11) | ~6,740 | deferred (§12) |
+| Non-EU laws | psti 3,600 (12), cyber trust mark 590 (11), ul 2900 320 (0), uk psti 210 (10), sb-327 140 (0), nistir 8259 140 (0) | ~5,000 | deferred (§12) |
 | Checklist | cra checklist 70, cyber resilience act checklist 40, cra compliance checklist 30 | ~140 | v2.C |
 
 **Rejected (no demand):** CRA × Annex III product-category pages (0–30
@@ -366,3 +368,98 @@ delete the line here. Never synthesize these — they are the author's only.
 - [ ] If you ran CPA: the target, the number of traces captured, and the trace count at which the correct key byte became distinguishable in your run, with the correlation plot. Your numbers only.
 - [ ] Your judgement call from real products: where you have drawn the line between "physical attacks are in scope" and "out of scope", and what made the difference (asset value, field access, fleet key versus per-device key). One paragraph.
 
+## 12. Winnability plan (v3) — 2026-12-08
+
+Replaces the §9 v3 clusters, which were sized by volume and KD only. Data
+pulled 2026-12-07/08 via treg (DataForSEO SERP + Labs, Ahrefs DR) and the
+portfolio GSC client; raw files were session scratch, not the repo.
+
+**Why low KD is not enough.** All seven v2.D teardowns have KD 0–14, but
+the weakest page-1 domain on each is DR 41–78. Our domain: Ahrefs DR 0,
+57 referring domains. A keyword counts as winnable only when it has low KD
+**and** page 1 shows ≥2 UGC (Reddit, forums, social) or small-site (DR ≲ 20)
+results.
+
+**Measured conversion (fleet GSC, impressions ÷ WW volume, positions 4–10):**
+
+| Slice | Ratio | n |
+|---|---|---|
+| All fleet | 0.192 median | — (driven by montereybayevents) |
+| Excluding montereybayevents | 0.027 median | 42 |
+| Keyword volume ≥ 1,000 | ~0.004 | 33 |
+| Keyword volume ≥ 100 | 0.041 | — |
+
+**Measured indexing (fleet):** 24% of URLs that started non-indexed became
+indexed; median ~40 days (upper bound); "discovered – not indexed" ~93 days.
+
+**Estimate (synthesized, not a forecast).** Impressions/mo ≈ pool WW volume
+× conversion × indexed share. Pool ≈ 600k WW (on-topic winnable ~37k + wide
+~565k). Pessimistic 600k × 0.004 × 0.5 ≈ 1,200; middle 600k × 0.027 × 0.5 ≈
+8,000. The 50% indexed share is a target, above the fleet's measured 24%.
+10k needs the middle ratio at ~60% indexed, or ~20% more pool.
+
+**Table A — on-topic, winnable now (v3.A/v3.B).** Volumes WW from §9 /
+sweep; weakest non-UGC page-1 domain from the SERP pull.
+
+| Keyword | Weakest page-1 domain (DR) | Target |
+|---|---|---|
+| cra compliance checklist | threatstealth.com (0) | /cra-checklist/ (live) |
+| cra compliance | norppa.io (0.1) | CRA hub (live) |
+| enisa single reporting platform | fortitude-omnis (2.6) | ENISA SRP post (live) |
+| en 18031 | secuvise.com (2.6) | EN 18031 post (live) |
+| mcuboot | iandmorris.com (0) | secure-boot post (live) |
+| binwalk | erhanbirol.com (4.2) | binwalk post (live) |
+| jtag | circuits-central.com (12) | JTAG post (live) |
+| sbom tools | deepbits.com (17) | SBOM post (live) |
+| stride threat model | alamzaib.ca (0) | new (v3.B) |
+| openocd | rau-deaver.org (11) — SERP unstable across two samples | new (v3.B) |
+| buildroot | e-ale.org (22), 3 UGC | new (v3.B) |
+| firmware vs software (+ `firmware`) | 4 UGC/small | new (v3.B) |
+| checksum | 2 UGC/small | new: checksum vs CRC vs signature (v3.B) |
+| uart what is | 2 UGC/small | new: UART explained (v3.B) |
+| elliptic curve cryptography | 7 UGC/small | new: ECC for embedded (v3.B) |
+| static analysis | 7 UGC/small | new (v3.B) |
+| bootloader | 7 small (Android/Windows intent mix) | secure-boot post secondary (v3.A) |
+| what is can bus | 7 UGC/small | CAN post secondary (v3.A) |
+
+**Table B — wide sweep, fundamentals (v3.C).** Filter: KD ≤ 20, US volume
+≥ 500, ≥2 UGC/small results on page 1.
+
+| Page | Keyword(s) | US vol | WW vol | KD |
+|---|---|---|---|---|
+| FSMs in firmware | finite state machines; moore vs mealy | 33,100; 1,600 | 165,000; 3,600 | 12; 0 |
+| What is an RTOS | rtos | 22,200 | 450,000* | 20 |
+| RS-232 | rs232 | 12,100 | 90,500 | 16 |
+| LDO | low-dropout regulator | 12,100 | 49,500 | 0 |
+| What is an embedded system | embedded system; what is an embedded system | 9,900; 4,400 | 74,000; 22,200 | 17; 9 |
+| DMA | what is dma direct memory access | 8,100 | 12,100 | 4 |
+| EEPROM vs flash | eeprom | 5,400 | 40,500 | 20 |
+| Wireless sensor networks | wireless sensor network | 5,400 | 22,200 | 8 |
+| I3C | i3c | 4,400 | 27,100 | 10 |
+| Reed-Solomon | reed solomon | 3,600 | 14,800 | 19 |
+| GPIO | gpios | 3,600 | 27,100 | 5 |
+| Yocto | yocto project | 2,900 | 22,200 | 16 |
+| ISR | what is an interrupt service routine | 2,400 | 4,400 | 3 |
+| Ring buffer | ring buffer | 2,400 | 9,900 | 13 |
+| CoAP | coap | 2,400 | 33,100 | 6 |
+| Decoupling capacitors | decoupling capacitor | 2,400 | 8,100 | 12 |
+| SPI vs I2C | spi vs i2c; what is spi | 1,600; 1,900 | 4,400; 4,400 | 0; 14 |
+| MCU vs MPU | microcontroller vs microprocessor | 1,600 | 18,100 | 3 |
+| RISC vs CISC | risc vs cisc | 1,600 | 9,900 | 5 |
+| Matter over Thread | matter over thread | 1,600 | 8,100 | 4 |
+| HIL testing | hardware in the loop | 1,600 | 6,600 | 7 |
+| SAR ADC | successive approximation adc | 1,600 | 5,400 | 0 |
+| volatile in C | volatile keyword in c | 1,300 | 8,100 | 2 |
+| STM32 vs ESP32 | stm32 vs esp32 | 880 | 4,400 | 0 |
+
+\* `rtos` WW volume as returned; treat as suspect until rechecked in v3.A.
+
+**Needs links first (not in v3):** cyclonedx, iso 21434, etsi en 303 645,
+security.txt, jtag connector, side channel attack — live pages stay, no new
+work until DR moves. **Not realistic now:** the seven teardowns, iec
+62443-4-2, arm trustzone, can bus hacking, misra c. **Wrong intent:** `cra
+deadline` (Canada Revenue Agency), `psti` (acronym/ticker mix).
+**Deferred from the old v3:** flashrom, RAUC, hawkBit, JTAGulator, router
+UART, EMBA, EEPROM dump, Firmadyne, CERT C, SESIP, stack canaries, the
+root-of-trust cluster, non-EU device laws — not SERP-checked; revisit after
+the 12-week review.
