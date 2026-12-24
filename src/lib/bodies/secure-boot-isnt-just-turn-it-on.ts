@@ -7,8 +7,8 @@ export const meta: PostMeta = {
     "Secure boot is a chain of trust, not a checkbox. Most embedded teams implement the first link (ROM verifies the bootloader) and stop. Under the EU Cyber Resilience Act, a half-implemented secure boot won't just be a security problem — it'll be a compliance problem with a 24-hour reporting clock.",
   date: "April 14, 2026",
   dateISO: "2026-04-14",
-  updated: "December 7, 2026",
-  updatedISO: "2026-12-07",
+  updated: "December 24, 2026",
+  updatedISO: "2026-12-24",
   pillar: "Engineering",
   faq: [
     {
@@ -51,6 +51,19 @@ export const body = `
 </ol>
 
 <p>If any link is missing, the chain isn't broken — it's absent. A signed bootloader that boots an unsigned application is a wrapper around an attack surface, not a defense.</p>
+
+<h2>What a bootloader does on a microcontroller</h2>
+
+<p>A bootloader is the code that runs after reset and before your application. It decides which firmware image runs, and usually also how a new one gets written. On a microcontroller there are often two of them, and the difference matters for everything below.</p>
+
+<ul>
+  <li><strong>The ROM bootloader</strong> is the vendor's, in mask ROM or factory-locked flash. You cannot change it. On many parts it is also a programming path, accepting new firmware over UART, USB or CAN when a boot pin is strapped. ST documents its STM32 version in application note AN2606, for example. If secure boot is enabled at this stage, this ROM is the first link of the chain.</li>
+  <li><strong>Your own bootloader</strong> lives in ordinary flash, typically in the first sector. MCUboot is one. It owns the image slots, applies updates, can revert a bad one, and checks the signature before jumping to the application's reset vector. This is where most of the chain-of-trust decisions on this page get made.</li>
+</ul>
+
+<p>If you came here from a phone or PC context, the word means the same thing at a different scale. "Unlocking the bootloader" on an Android phone means telling it to boot images the vendor did not sign. Shipping a microcontroller whose bootloader does not check signatures leaves it in that unlocked state permanently, from the factory.</p>
+
+<p>Two failure modes come from confusing the two bootloaders. The first: a team signs images for their own bootloader but leaves the ROM's serial programming path open, so anyone with the boot pin and a UART adapter can replace the bootloader itself. The second: the bootloader verifies the application but is not itself verified by the ROM, so the check can be removed by reflashing one sector.</p>
 
 <h2>Where teams actually stop</h2>
 

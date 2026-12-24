@@ -90,9 +90,9 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v2.E** | standards cluster | new posts: EN 18031 / RED cybersecurity for firmware engineers; IEC 62443-4-1/4-2 for device firmware teams; ISO 21434 + UN R155 from the ECU side; EN 303 645 vs EN 18031 vs CRA Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v2.F** | CRA hub + SBOM | retarget the existing CRA post as hub for `cyber resilience act` / `cra compliance`; new dated CRA timeline post (depends on v1.H `updated`); ENISA Single Reporting Platform walkthrough; expand SBOM post for `cra sbom`; new CycloneDX vs SPDX for firmware Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v2.G** | bench cluster | new posts: firmware extraction with binwalk on a real image; voltage glitching / side-channel bench post; TF-M / TrustZone-M; expand secure-boot post (`mcuboot`) and CAN post (`can bus hacking/attack/security`). Requires operator bench material — no synthesized bench detail Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
-| **v3.A** | kickoff / winnability lock | lock §12 keyword → URL list. Fix existing targets: timeline post off `cra deadline` (SERP is Canada Revenue Agency) onto `cyber resilience act timeline`; add `bootloader` (secure-boot post) and `what is can bus` (CAN post) as secondaries. Set per-URL review dates | planned |
+| **v3.A** | kickoff / winnability lock | lock §12 keyword → URL list. Fix existing targets: timeline post off `cra deadline` (SERP is Canada Revenue Agency) onto `cyber resilience act timeline`; add `bootloader` (secure-boot post) and `what is can bus` (CAN post) as secondaries. Set per-URL review dates Done 2026-12-24: timeline retargeted, `bootloader` / `what is can bus` / Cortex 10-pin sections added, v3.B URLs locked (§10), `rtos` rechecked (§12). `openocd` SERP still unsettled (third sample returned only google.com redirect rows) — recheck before writing it in v3.B | ✅ |
 | **v3.B** | on-topic quick wins | openocd, buildroot, stride threat model, firmware vs software, checksum vs CRC vs signature, UART, ECC for embedded, static analysis (§12 table A). Practitioner depth, each linking into JTAG / secure-boot / CRA clusters. OpenOCD + Buildroot need operator bench material | planned |
-| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), ordered by volume × SERP weakness, 2–3/week. §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters | planned |
+| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), 2–3/week, 2k–10k-volume terms first (best measured ratio, §12). §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters. **Extension (2026-12-24):** second wide sweep with broader embedded-fundamentals seeds, same filter (KD ≤ 20, ≥2 UGC/small on page 1), aiming for 60–80 more pages — the only measured route from ~10k to 10× (~22k/mo) | planned |
 | **v3.D** | indexing + links | request indexing per new URL; weekly coverage check. Gate: if <40% of v3 URLs indexed at 4 weeks, pause v3.C and pursue relevant links (weak page-1 sites sit at DR 0–16 with ~50–130 referring domains). 4/8/12-week per-URL review: pos 11–20 → refresh + internal links; zero impressions at 12 weeks → stop that cluster | planned |
 
 v1.D and v1.E shipped ahead of v1.C completing (commit `a9c2884`). The
@@ -257,7 +257,7 @@ builds, so pages ship complete without them).
 |---|---|---|---|
 | /cra-checklist/ | cra compliance checklist | cra checklist, cyber resilience act checklist | 0 |
 | /posts/eu-cra-what-every-embedded-engineer-should-know/ | cra compliance | cyber resilience act, cra requirements, what is the cyber resilience act, cra article 14 | 0 |
-| /posts/cyber-resilience-act-timeline/ | cra deadline | cyber resilience act timeline, cyber resilience act 2027 | 0 |
+| /posts/cyber-resilience-act-timeline/ | cyber resilience act timeline | cra timeline, eu cra timeline, cyber resilience act 2027 (`cra deadline` dropped v3.A: Canada Revenue Agency SERP) | 0 |
 | /posts/enisa-single-reporting-platform-walkthrough/ | enisa single reporting platform | cra reporting obligations, cra vulnerability reporting | 0 |
 | /posts/sbom-for-embedded-firmware/ | sbom tools | cra sbom, sbom meaning, sbom example, sbom for rtos | 0 |
 | /posts/cyclonedx-vs-spdx-firmware/ | cyclonedx | spdx vs cyclonedx | 0 |
@@ -266,7 +266,7 @@ builds, so pages ship complete without them).
 | /posts/iec-62443-4-1-4-2-device-firmware/ | iec 62443-4-2 | iec 62443-4-1 | 0 |
 | /posts/iso-21434-un-r155-ecu-firmware/ | iso 21434 | un r155 | 0 |
 | /posts/reading-jtag-output-locked-out/ | jtag | jtag interface, jtag programmer | 0 |
-| /posts/jtag-swd-connector-pinout-reference/ | jtag connector | jtag pinout, jtag cable | 0 |
+| /posts/jtag-swd-connector-pinout-reference/ | jtag connector | jtag pinout, jtag cable, arm cortex 10-pin swd connector (v3.A) | 0 |
 | /posts/teardown-badbox-2-botnet/ | badbox | badbox 2.0 | 0 |
 | /posts/teardown-blueborne-bluetooth/ | blueborne | — | 0 |
 | /posts/teardown-krack-wpa2/ | krack attack | — | 0 |
@@ -277,8 +277,24 @@ builds, so pages ship complete without them).
 | /posts/binwalk-firmware-extraction/ | binwalk | — | 0 |
 | /posts/voltage-glitching-side-channel-attacks/ | side channel attack | voltage glitching, fault injection attack | 0 |
 | /posts/trustzone-m-tf-m-firmware/ | arm trustzone | trusted firmware-m, tf-m | 0 |
-| /posts/secure-boot-isnt-just-turn-it-on/ | mcuboot | secure boot linux | 0 |
-| /posts/can-bus-security-weak-points/ | can bus hacking | can bus attack, can bus security | 0 |
+| /posts/secure-boot-isnt-just-turn-it-on/ | mcuboot | secure boot linux, bootloader (v3.A) | 0 |
+| /posts/can-bus-security-weak-points/ | can bus hacking | can bus attack, can bus security, what is can bus (v3.A) | 0 |
+
+**v3.B URLs (locked 2026-12-24, not yet written):**
+
+| URL | Primary | Secondaries |
+|---|---|---|
+| /posts/stride-threat-model-embedded/ | stride threat model | stride threat modeling |
+| /posts/openocd-guide/ | openocd | openocd jtag, openocd swd |
+| /posts/buildroot-embedded-linux/ | buildroot | buildroot vs yocto |
+| /posts/firmware-vs-software/ | firmware vs software | firmware, what is firmware |
+| /posts/checksum-vs-crc-vs-signature/ | checksum | crc, checksum vs crc |
+| /posts/uart-explained/ | uart what is | uart, uart protocol |
+| /posts/elliptic-curve-cryptography-embedded/ | elliptic curve cryptography | ecc, ecdsa |
+| /posts/static-analysis-embedded-c/ | static analysis | static code analysis |
+
+Review dates for every v3 URL: 4, 8 and 12 weeks after its publish date
+(v3.D). v3.A retargets above: 2027-01-21 / 02-18 / 03-18.
 
 All ‹FILL› blocks removed 2026-12-08 (operator decision); the prompts are
 preserved in §11 for adding the bench detail back later.
@@ -452,7 +468,7 @@ sweep; weakest non-UGC page-1 domain from the SERP pull.
 | volatile in C | volatile keyword in c | 1,300 | 8,100 | 2 |
 | STM32 vs ESP32 | stm32 vs esp32 | 880 | 4,400 | 0 |
 
-\* `rtos` WW volume as returned; treat as suspect until rechecked in v3.A.
+\* `rtos` 450,000 reproduced 2026-12-24 but is a Google Ads close-variant grouping artefact: `what is rtos` 4,400, `real time operating system` 12,100, `freertos` 27,100. The RTOS page targets `real time operating system` + `what is rtos`; estimates exclude the 450k.
 
 **Needs links first (not in v3):** cyclonedx, iso 21434, etsi en 303 645,
 security.txt, jtag connector, side channel attack — live pages stay, no new
@@ -463,3 +479,18 @@ deadline` (Canada Revenue Agency), `psti` (acronym/ticker mix).
 UART, EMBA, EEPROM dump, Firmadyne, CERT C, SESIP, stack canaries, the
 root-of-trust cluster, non-EU device laws — not SERP-checked; revisit after
 the 12-week review.
+
+**Own-site measurement — 2026-12-24.** 25/27 sitemap URLs indexed, v2 pages
+within ~2 days of crawl (fleet: 24%). Impressions/mo ÷ WW target volume (28d
+impressions × 2, pages live ~14d; DataForSEO Google Ads volume):
+
+| Target volume | Ratio/mo | Pages |
+|---|---|---|
+| < 2,000 | 0.024–0.146 | ENISA SRP, timeline, EN 303 645, secure boot, SBOM, EN 18031 |
+| 2,000–10,000 | 0.031–0.086 | binwalk, JTAG pinout |
+| > 20,000 | 0.001–0.005 | JTAG post, CRA hub |
+
+Winnability test check: 8/8 "winnable" pages earned impressions; 3/10 "not
+realistic" did. Re-estimate (synthesized: ratio 0.07 / 0.04 / 0.004 by band ×
+volume): today ~2,200/mo + table A ~1,800 + table B without `rtos` ~5,400 ≈
+~9,400/mo. 10× (~22k) needs the v3.C extension sweep.

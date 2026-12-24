@@ -7,8 +7,8 @@ export const meta: PostMeta = {
     "CAN was designed for trust between cooperating MCUs in a sealed enclosure. Every modern attack against it exploits the same assumption. Notes from a decade on the bench.",
   date: "May 26, 2026",
   dateISO: "2026-05-26",
-  updated: "December 7, 2026",
-  updatedISO: "2026-12-07",
+  updated: "December 24, 2026",
+  updatedISO: "2026-12-24",
   pillar: "Engineering",
   faq: [
     {
@@ -36,6 +36,18 @@ export const body = `
 <p>I have written firmware for about ten years — motor control and connected industrial gear, mostly Cortex-M class parts running an RTOS or bare metal. For the last four of those, the work has mostly been some flavour of making an existing product talk to the cloud without burning it down.</p>
 
 <p>That last sentence is where CAN becomes a security problem rather than a wiring problem. The products I am describing were designed as closed systems. The bus was internal, the enclosure was sealed, and the threat model was electrical noise. Then someone adds a gateway so the fleet can be monitored remotely, and a bus designed on the assumption that every participant is cooperative acquires a participant that is reachable from somewhere else. Nothing about the protocol changed. Everything about the assumption did.</p>
+
+<h2>What is CAN bus?</h2>
+
+<p>CAN (Controller Area Network) is a two-wire serial bus that lets microcontrollers exchange short messages without a central controller. Bosch developed it for in-vehicle networks in the 1980s, and it is standardised as ISO 11898: part 1 covers the data link layer, part 2 the high-speed physical layer. It is now used in cars, industrial machinery, medical equipment and building automation.</p>
+
+<ul>
+  <li><strong>Physical layer.</strong> A differential pair, CAN_H and CAN_L, terminated with 120 &Omega; at each end of the bus. A bit is either <em>dominant</em> (driven) or <em>recessive</em> (left to the terminators). If any node drives dominant, the bus reads dominant.</li>
+  <li><strong>Frames.</strong> Classic CAN carries 0&ndash;8 data bytes, with an 11-bit identifier (CAN 2.0A) or a 29-bit extended identifier (CAN 2.0B), at up to 1 Mbit/s. CAN FD raises the payload to 64 bytes and lets the data phase run faster than the arbitration phase.</li>
+  <li><strong>Arbitration.</strong> Nodes start transmitting at the same time and read the bus back bit by bit. A node that sends recessive but reads dominant has lost and backs off. Because 0 is dominant, the lowest identifier wins without a single bit being corrupted.</li>
+</ul>
+
+<p>That last property is why CAN is so reliable, and the next section explains why it is also why CAN is so easy to attack.</p>
 
 <h2>The trust model, stated plainly</h2>
 

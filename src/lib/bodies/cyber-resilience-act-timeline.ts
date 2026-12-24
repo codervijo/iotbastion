@@ -9,7 +9,7 @@ export const meta: PostMeta = {
   slug: "cyber-resilience-act-timeline",
   title: "Cyber Resilience Act Timeline: Every CRA Deadline, 2022–2030",
   excerpt:
-    "Every Cyber Resilience Act date from proposal to full application on 11 December 2027: which have passed, and what firmware teams must do by each.",
+    "The CRA timeline in one place: every Cyber Resilience Act date from proposal to full application on 11 December 2027, which have passed, and what firmware teams owe by each.",
   date: "December 7, 2026",
   dateISO: "2026-12-07",
   pillar: "Compliance",

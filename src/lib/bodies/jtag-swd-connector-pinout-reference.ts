@@ -71,7 +71,7 @@ export const body = `
   <li><strong>Pin 11, RTCK.</strong> This is the return clock for adaptive clocking on cores that sync JTAG to an internal clock. SEGGER's guidance is to connect it to RTCK if the target has one and to GND otherwise. TI's connector FAQ notes that ARM9 and ARM11 devices require adaptive clocking.</li>
 </ul>
 
-<h2>Arm Cortex Debug 10-pin pinout (0.05-inch)</h2>
+<h2>Arm Cortex 10-pin JTAG/SWD connector pinout (0.05-inch)</h2>
 
 <p>Arm's note recommends this header for new Cortex-M designs. It is based on the Samtec FTSH-105 micro header, and it carries JTAG or SWD with SWO.</p>
 
