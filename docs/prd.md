@@ -91,8 +91,8 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v2.F** | CRA hub + SBOM | retarget the existing CRA post as hub for `cyber resilience act` / `cra compliance`; new dated CRA timeline post (depends on v1.H `updated`); ENISA Single Reporting Platform walkthrough; expand SBOM post for `cra sbom`; new CycloneDX vs SPDX for firmware Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v2.G** | bench cluster | new posts: firmware extraction with binwalk on a real image; voltage glitching / side-channel bench post; TF-M / TrustZone-M; expand secure-boot post (`mcuboot`) and CAN post (`can bus hacking/attack/security`). Requires operator bench material — no synthesized bench detail Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v3.A** | kickoff / winnability lock | lock §12 keyword → URL list. Fix existing targets: timeline post off `cra deadline` (SERP is Canada Revenue Agency) onto `cyber resilience act timeline`; add `bootloader` (secure-boot post) and `what is can bus` (CAN post) as secondaries. Set per-URL review dates Done 2026-12-24: timeline retargeted, `bootloader` / `what is can bus` / Cortex 10-pin sections added, v3.B URLs locked (§10), `rtos` rechecked (§12). `openocd` SERP still unsettled (third sample returned only google.com redirect rows) — recheck before writing it in v3.B | ✅ |
-| **v3.B** | on-topic quick wins | openocd, buildroot, stride threat model, firmware vs software, checksum vs CRC vs signature, UART, ECC for embedded, static analysis (§12 table A). Practitioner depth, each linking into JTAG / secure-boot / CRA clusters. OpenOCD + Buildroot need operator bench material | planned |
-| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), 2–3/week, 2k–10k-volume terms first (best measured ratio, §12). §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters. **Extension (2026-12-24):** second wide sweep with broader embedded-fundamentals seeds, same filter (KD ≤ 20, ≥2 UGC/small on page 1), aiming for 60–80 more pages — the only measured route from ~10k to 10× (~22k/mo) | planned |
+| **v3.B** | on-topic quick wins | openocd, buildroot, stride threat model, firmware vs software, checksum vs CRC vs signature, UART, ECC for embedded, static analysis (§12 table A). Practitioner depth, each linking into JTAG / secure-boot / CRA clusters. OpenOCD + Buildroot need operator bench material Written 2026-12-24: 8 pages, 2,500–3,400 words each, every claim linked to a fetched primary source; first-hand additions in §11 | 🚧 |
+| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), 2–3/week, 2k–10k-volume terms first (best measured ratio, §12). §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters. **Extension (2026-12-24):** second wide sweep with broader embedded-fundamentals seeds, same filter (KD ≤ 20, ≥2 UGC/small on page 1), aiming for 60–80 more pages. Result: 49 pages kept (§12 table C) — the only measured route from ~10k to 10× (~22k/mo) | planned |
 | **v3.D** | indexing + links | request indexing per new URL; weekly coverage check. Gate: if <40% of v3 URLs indexed at 4 weeks, pause v3.C and pursue relevant links (weak page-1 sites sit at DR 0–16 with ~50–130 referring domains). 4/8/12-week per-URL review: pos 11–20 → refresh + internal links; zero impressions at 12 weeks → stop that cluster | planned |
 
 v1.D and v1.E shipped ahead of v1.C completing (commit `a9c2884`). The
@@ -384,6 +384,51 @@ delete the line here. Never synthesize these — they are the author's only.
 - [ ] If you ran CPA: the target, the number of traces captured, and the trace count at which the correct key byte became distinguishable in your run, with the correlation plot. Your numbers only.
 - [ ] Your judgement call from real products: where you have drawn the line between "physical attacks are in scope" and "out of scope", and what made the difference (asset value, field access, fleet key versus per-device key). One paragraph.
 
+**/posts/openocd-guide/** (v3.B)
+- [ ] A real start-up log from your probe and board, with `openocd --version`.
+- [ ] One real connection failure: exact log line and the fix.
+- [ ] Photo of SWD wiring with reset, illustrating `connect_assert_srst`.
+- [ ] `program` time on a named part at two `adapter speed` values.
+- [ ] Your production debug-lock policy and how field returns are analysed.
+
+**/posts/buildroot-embedded-linux/** (v3.B)
+- [ ] Clean-build time and image size for one defconfig on your hardware.
+- [ ] Real `make legal-info` warnings and a trimmed `pkg-stats` CVE excerpt.
+- [ ] A real `_IGNORE_CVES` justification.
+- [ ] Why you chose Buildroot or Yocto for a real product.
+
+**/posts/stride-threat-model-embedded/** (v3.B)
+- [ ] Photo of a real DFD whiteboard session.
+- [ ] A real STRIDE finding on a shipped device (e.g. external SPI flash dumped with a clip).
+- [ ] Redacted excerpt of a real CRA technical-file risk table.
+
+**/posts/static-analysis-embedded-c/** (v3.B)
+- [ ] Real `-fanalyzer` / Cppcheck / clang-tidy output on the example, with versions.
+- [ ] Warning counts before/after a baseline on a real firmware tree.
+- [ ] Common false positives on vendor HAL code and how they were suppressed.
+
+**/posts/firmware-vs-software/** (v3.B)
+- [ ] A real firmware SBOM excerpt (RTOS, HAL, TLS, bootloader) next to the app-only SBOM it replaced.
+- [ ] Flash-map numbers from a real A/B OTA layout.
+- [ ] A logged rollback event.
+- [ ] A `dfu-util -l` listing from a real device.
+
+**/posts/uart-explained/** (v3.B)
+- [ ] Logic-analyzer capture of a real boot console, baud derived from the narrowest pulse.
+- [ ] Finding TX on a real product's unlabeled pads.
+- [ ] A real U-Boot autoboot banner, then the same board with `bootdelay=-2`.
+- [ ] Measured baud error, RC oscillator vs crystal.
+
+**/posts/checksum-vs-crc-vs-signature/** (v3.B)
+- [ ] Measured cycles, bitwise vs table CRC-32 on a named MCU.
+- [ ] Hardware CRC peripheral config matching CRC-32/ISO-HDLC on a specific part.
+- [ ] Bench demo of a forged-CRC update passing a CRC-only bootloader.
+
+**/posts/elliptic-curve-cryptography-embedded/** (v3.B)
+- [ ] Measured P-256 vs Ed25519 verify time and code size on a named Cortex-M (software vs hardware PKA).
+- [ ] An HSM-backed imgtool signing setup.
+- [ ] A trace of a non-constant-time scalar multiplication.
+
 ## 12. Winnability plan (v3) — 2026-12-08
 
 Replaces the §9 v3 clusters, which were sized by volume and KD only. Data
@@ -494,3 +539,59 @@ Winnability test check: 8/8 "winnable" pages earned impressions; 3/10 "not
 realistic" did. Re-estimate (synthesized: ratio 0.07 / 0.04 / 0.004 by band ×
 volume): today ~2,200/mo + table A ~1,800 + table B without `rtos` ~5,400 ≈
 ~9,400/mo. 10× (~22k) needs the v3.C extension sweep.
+
+**Table C — v3.C extension sweep, 2026-12-24.** Same filter as table B (Labs KD ≤ 20, US ≥ 500, ≥2 UGC/small on page 1). 120 candidates → 79 SERP-checked → 60 passed → 59 pages. Spend $1.01. Primaries only: US 166,860 / WW 856,900 (variants share volume clusters, so summed variants overstate). Estimate (same band ratios): ~8,600/mo for the 49 kept pages. **10 weak passes dropped 2026-12-24 (operator):** resistor symbol, mosfet symbol (image intent); zigbee vs z-wave, thread vs zigbee (consumer); lorawan gateway, ble beacon (commercial); 741 op amp, mosfet amplifier (shopping on p1); sha256 checksum (overlaps checksum page); buck-boost converter (weak UGC only). Families with no survivors: embedded Linux (device tree KD 32, initramfs KD 28), original C-idiom seeds (linker script, startup code, bit fields: volume < 500), watchdog timer (failed SERP).
+
+| Page | Primary (secondaries) | US | WW | KD | UGC/small | Note |
+|---|---|---|---|---|---|---|
+| what-is-an-fpga | field programmable gate array fpga (fpga design) | 27,100 | 135,000 | 14 | 2 |  |
+| pwm | pwm pulse width modulation | 18,100 | 110,000 | 18 | 2 |  |
+| buck-converter | buck converter (dc-dc buck converter, buck converter circuit, what is a buck converter, mosfet buck converter) | 12,100 | 74,000 | 8 | 2 |  |
+| trng | true random number generator trng | 8,100 | 9,900 | 14 | 2 |  |
+| resistors-in-parallel | parallel resistor equation (resistor parallel calculator) | 6,600 | 18,100 | 9 | 2 |  |
+| endianness | little endian big endian (little endian, big endian) | 6,600 | 33,100 | 16 | 5 |  |
+| pull-up-vs-pull-down-resistor | pull up pull down resistor (pull down resistor, pull-up vs pull-down resistor, pull-up resistor arduino) | 5,400 | 22,200 | 14 | 5 |  |
+| optocoupler | optocoupler | 5,400 | 40,500 | 12 | 2 |  |
+| hmac | hmac hash (hmac-sha-256) | 5,400 | 27,100 | 19 | 5 |  |
+| arduino-vs-raspberry-pi | arduino vs raspberry pi | 4,400 | 12,100 | 4 | 6 |  |
+| schmitt-trigger | schmitt trigger | 3,600 | 22,200 | 19 | 5 |  |
+| t-flip-flop | t flip flop | 3,600 | 27,100 | 11 | 4 |  |
+| crystal-oscillator | crystal oscillator (oscillator circuit) | 2,900 | 14,800 | 12 | 2 |  |
+| inverting-vs-non-inverting-op-amp | inverting and non inverting op amp (non inverting op amp, inverting op amp) | 2,900 | 9,900 | 3 | 2 |  |
+| op-amp-circuits | op amp circuits (op amp configurations) | 2,900 | 9,900 | 18 | 2 |  |
+| crc | crc cyclic redundancy check | 2,400 | 12,100 | 15 | 2 |  |
+| hamming-code | hamming code | 1,900 | 18,100 | 9 | 4 |  |
+| can-fd | can fd (can and can fd) | 1,600 | 9,900 | 7 | 3 |  |
+| bitwise-operators-in-c | bitwise operators in c (bitwise in c, bitwise xor in c) | 1,600 | 9,900 | 15 | 3 |  |
+| bit-masking | bitwise mask | 1,600 | 6,600 | 4 | 7 |  |
+| op-amp-integrator | op amp integrator | 1,300 | 6,600 | 1 | 2 |  |
+| npn-vs-pnp-transistor | pnp vs npn transistor (pnp transistor) | 1,300 | 3,600 | 0 | 2 |  |
+| what-is-zigbee | what is zigbee | 1,300 | 4,400 | 19 | 2 |  |
+| mosfet-vs-bjt | mosfet vs bjt (mosfet vs transistor) | 1,000 | 2,900 | 0 | 6 |  |
+| op-amp-buffer | buffer op amp (voltage follower op amp) | 1,000 | 3,600 | 7 | 4 |  |
+| sr-flip-flop | sr flip flop | 1,000 | 22,200 | 0 | 2 |  |
+| rs232-vs-rs485 | rs232 vs rs485 | 1,000 | 3,600 | 0 | 5 |  |
+| lin-bus | lin bus (what is lin bus) | 1,000 | 5,400 | 4 | 4 |  |
+| nand-flash-vs-dram | nand flash vs dram | 1,000 | 1,900 | 4 | 5 |  |
+| colpitts-oscillator | colpitts oscillator | 880 | 6,600 | 7 | 3 |  |
+| rs485-wiring | rs485 wiring | 880 | 1,900 | 11 | 3 |  |
+| asic-vs-fpga | asic vs fpga | 880 | 2,400 | 0 | 2 |  |
+| n-vs-p-channel-mosfet | n channel vs p channel mosfet (n channel mosfet, mosfet p-channel) | 720 | 1,600 | 0 | 5 |  |
+| mosfet-as-a-switch | mosfet as a switch (mosfet as switch circuit, mosfet transistor as a switch, mosfet switch) | 720 | 4,400 | 0 | 6 |  |
+| ring-oscillator | ring oscillator | 720 | 2,900 | 0 | 2 |  |
+| arduino-pwm | arduino pwm (arduino hardware pwm) | 720 | 5,400 | 8 | 5 |  |
+| servo-pwm | servo pwm control | 720 | 3,600 | 3 | 3 |  |
+| latch-vs-flip-flop | latches vs flip flop | 720 | 2,900 | 6 | 5 |  |
+| rs485-modbus | rs485 modbus | 720 | 12,100 | 0 | 6 |  |
+| nand-vs-nor-flash | nand vs nor flash | 720 | 1,900 | 7 | 5 |  |
+| 3d-nand-flash | 3d nand flash | 720 | 5,400 | 11 | 4 |  |
+| esp32-vs-arduino | esp32 vs arduino | 720 | 2,900 | 0 | 5 |  |
+| lorawan-range | lorawan range | 720 | 2,400 | 12 | 2 |  |
+| what-is-lorawan | lorawan meaning | 720 | 3,600 | 12 | 3 |  |
+| op-amp-gain | op amp gain formula | 590 | 1,300 | 9 | 4 |  |
+| summing-op-amp | summing op amp | 590 | 1,600 | 4 | 5 |  |
+| modbus-rtu-vs-tcp | modbus rtu vs tcp | 590 | 1,900 | 0 | 3 |  |
+| risc-v-vs-arm | risc-v vs arm | 590 | 1,900 | 0 | 3 |  |
+| sha1-vs-sha256 | sha1 vs sha256 | 590 | 1,600 | 8 | 3 |  |
+
+Volume artefacts: `field programmable gate array fpga` shares the `fpga` cluster (KD 38) — target `what is an fpga`; `pwm pulse width modulation` shares `pwm` (Portland airport noise). Excluded: `local oscillator` 246k / KD 0, `numerically-controlled oscillator` 18.1k (artefacts).
