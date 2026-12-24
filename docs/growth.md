@@ -62,5 +62,14 @@ https://search.google.com/search-console directly.
 - **KPI:** any GSC traffic — clicks, impressions, indexed-page count
 - **Baseline:** 0 clicks / 0 impressions (just deployed)
 - **Action:** project scaffolded via `portfolio new bootstrap`; first deploy pending. After deploy: verify in GSC as `sc-domain:iotbastion.com` and submit the sitemap.
-- **Result:** TBD — review 2026-07-07
-- **Learning:** TBD
+- **Result:** reviewed late, 2026-12-24. Deployed and verified; sitemap 27 URLs, 25/27 indexed. GSC 28d to 2026-12-22: 898 impressions, 4 clicks, avg pos ~40. Pre-v2 (2026-11-25→12-08): 92 impressions/14d.
+- **Learning:** Site is indexable and earning impressions; the volume came from the v2 content push (see 2026-12-08 entry), not from the original 9 posts. Kept active as the umbrella bet; per-push results tracked in their own entries.
+
+## 2026-12-08 — v2 content clusters (17 new pages, 6 rewrites) lift impressions ~10× within 28 days
+- **Status:** active
+- **Hypothesis:** keyword-mapped clusters (JTAG, standards, CRA hub/SBOM, teardowns, bench) with one target term per URL, plus the v1.J soft-404 fix, raise impressions roughly an order of magnitude within one GSC window.
+- **KPI:** GSC impressions per 14d; indexed share of the 27 sitemap URLs; positions on §10-locked terms.
+- **Baseline:** 92 impressions / 0 clicks (2026-11-25→12-08, avg pos 53.8).
+- **Action:** commits `ac6d82f`–`03a3a5b` (v1.J, v2.A–G) shipped 2026-12-08. Logged retroactively 2026-12-24.
+- **Result:** interim 2026-12-24: 854 impressions / 4 clicks (2026-12-09→12-22, avg pos 38.1), ~9.3×. Daily rose from ~5 to 47–164 from 2026-12-13. Indexed 25/27; `teardown-krack-wpa2` and `teardown-braktooth-bluetooth-classic` are "crawled – currently not indexed". Top pages 28d: JTAG/SWD pinout 254 imp (pos 19), binwalk 125 (45.6), /cra-checklist/ 111 (71.0), CRA timeline 70 (79.1), EN 18031 69 (52.8). Final review 2027-01-05.
+- **Learning:** TBD. Early read: the pinout reference (pos 19) and secure-boot post (pos 8.2) are the nearest page-1 candidates; CRA terms (`cra checklist` 67 imp, pos 76) still sit deep, consistent with §12's link-gated read.
