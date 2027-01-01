@@ -91,8 +91,8 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v2.F** | CRA hub + SBOM | retarget the existing CRA post as hub for `cyber resilience act` / `cra compliance`; new dated CRA timeline post (depends on v1.H `updated`); ENISA Single Reporting Platform walkthrough; expand SBOM post for `cra sbom`; new CycloneDX vs SPDX for firmware Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v2.G** | bench cluster | new posts: firmware extraction with binwalk on a real image; voltage glitching / side-channel bench post; TF-M / TrustZone-M; expand secure-boot post (`mcuboot`) and CAN post (`can bus hacking/attack/security`). Requires operator bench material — no synthesized bench detail Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v3.A** | kickoff / winnability lock | lock §12 keyword → URL list. Fix existing targets: timeline post off `cra deadline` (SERP is Canada Revenue Agency) onto `cyber resilience act timeline`; add `bootloader` (secure-boot post) and `what is can bus` (CAN post) as secondaries. Set per-URL review dates Done 2026-12-24: timeline retargeted, `bootloader` / `what is can bus` / Cortex 10-pin sections added, v3.B URLs locked (§10), `rtos` rechecked (§12). `openocd` SERP still unsettled (third sample returned only google.com redirect rows) — recheck before writing it in v3.B | ✅ |
-| **v3.B** | on-topic quick wins | openocd, buildroot, stride threat model, firmware vs software, checksum vs CRC vs signature, UART, ECC for embedded, static analysis (§12 table A). Practitioner depth, each linking into JTAG / secure-boot / CRA clusters. OpenOCD + Buildroot need operator bench material Written 2026-12-24: 8 pages, 2,500–3,400 words each, every claim linked to a fetched primary source; first-hand additions in §11 | 🚧 |
-| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), 2–3/week, 2k–10k-volume terms first (best measured ratio, §12). §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters. **Extension (2026-12-24):** second wide sweep with broader embedded-fundamentals seeds, same filter (KD ≤ 20, ≥2 UGC/small on page 1), aiming for 60–80 more pages. Result: 49 pages kept (§12 table C) — the only measured route from ~10k to 10× (~22k/mo) | planned |
+| **v3.B** | on-topic quick wins | openocd, buildroot, stride threat model, firmware vs software, checksum vs CRC vs signature, UART, ECC for embedded, static analysis (§12 table A). Practitioner depth, each linking into JTAG / secure-boot / CRA clusters. OpenOCD + Buildroot need operator bench material Written 2026-12-24: 8 pages, 2,500–3,400 words each, every claim linked to a fetched primary source; first-hand additions in §11 | ✅ |
+| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), 2–3/week, 2k–10k-volume terms first (best measured ratio, §12). §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters. **Extension (2026-12-24):** second wide sweep with broader embedded-fundamentals seeds, same filter (KD ≤ 20, ≥2 UGC/small on page 1), aiming for 60–80 more pages. Result: 49 pages kept (§12 table C) — the only measured route from ~10k to 10× (~22k/mo) Batch 1 (8 pages) published 2027-01-01 — §10 | 🚧 |
 | **v3.D** | indexing + links | request indexing per new URL; weekly coverage check. Gate: if <40% of v3 URLs indexed at 4 weeks, pause v3.C and pursue relevant links (weak page-1 sites sit at DR 0–16 with ~50–130 referring domains). 4/8/12-week per-URL review: pos 11–20 → refresh + internal links; zero impressions at 12 weeks → stop that cluster | planned |
 
 v1.D and v1.E shipped ahead of v1.C completing (commit `a9c2884`). The
@@ -280,7 +280,7 @@ builds, so pages ship complete without them).
 | /posts/secure-boot-isnt-just-turn-it-on/ | mcuboot | secure boot linux, bootloader (v3.A) | 0 |
 | /posts/can-bus-security-weak-points/ | can bus hacking | can bus attack, can bus security, what is can bus (v3.A) | 0 |
 
-**v3.B URLs (locked 2026-12-24, not yet written):**
+**v3.B URLs (locked 2026-12-24, published 2026-12-24):**
 
 | URL | Primary | Secondaries |
 |---|---|---|
@@ -292,6 +292,20 @@ builds, so pages ship complete without them).
 | /posts/uart-explained/ | uart what is | uart, uart protocol |
 | /posts/elliptic-curve-cryptography-embedded/ | elliptic curve cryptography | ecc, ecdsa |
 | /posts/static-analysis-embedded-c/ | static analysis | static code analysis |
+
+**v3.C batch 1 URLs (locked 2027-01-01).** Picked from §12 table B, WW
+2k–10k band first (best measured ratio).
+
+| URL | Primary | Secondaries |
+|---|---|---|
+| /posts/volatile-keyword-in-c/ | volatile keyword in c | volatile in c |
+| /posts/ring-buffer-embedded-c/ | ring buffer | circular buffer |
+| /posts/interrupt-service-routine/ | what is an interrupt service routine | isr, interrupt handler |
+| /posts/spi-vs-i2c/ | spi vs i2c | what is spi |
+| /posts/decoupling-capacitors/ | decoupling capacitor | bypass capacitor |
+| /posts/sar-adc-successive-approximation/ | successive approximation adc | sar adc |
+| /posts/hardware-in-the-loop-testing/ | hardware in the loop | hil testing |
+| /posts/risc-vs-cisc/ | risc vs cisc | — |
 
 Review dates for every v3 URL: 4, 8 and 12 weeks after its publish date
 (v3.D). v3.A retargets above: 2027-01-21 / 02-18 / 03-18.
@@ -428,6 +442,40 @@ delete the line here. Never synthesize these — they are the author's only.
 - [ ] Measured P-256 vs Ed25519 verify time and code size on a named Cortex-M (software vs hardware PKA).
 - [ ] An HSM-backed imgtool signing setup.
 - [ ] A trace of a non-constant-time scalar multiplication.
+
+**/posts/volatile-keyword-in-c/** (v3.C)
+- [ ] The -O2 flag hang reproduced on a real Cortex-M board with arm-none-eabi-gcc.
+- [ ] A logic-analyzer capture of the register read-modify-write race.
+
+**/posts/ring-buffer-embedded-c/** (v3.C)
+- [ ] Measured worst-case main-loop latency on a target, replacing the 10 ms sizing example.
+- [ ] Drop counts at 115200 baud with a deliberately slow consumer.
+
+**/posts/interrupt-service-routine/** (v3.C)
+- [ ] Scope capture of an ISR re-entering when its flag is cleared last.
+- [ ] Measured entry latency and tail-chain savings on a real Cortex-M4.
+- [ ] The 64-bit tick tear forced by pre-loading the counter near 0xFFFFFFFF.
+
+**/posts/spi-vs-i2c/** (v3.C)
+- [ ] Logic-analyzer capture of a mode-0 device read in mode 1.
+- [ ] Rise time vs the 300 ns limit for several pull-up values.
+- [ ] A real SDA-stuck-low recovery trace; a flashrom in-circuit SPI flash read.
+
+**/posts/decoupling-capacitors/** (v3.C)
+- [ ] Scope capture of VDD droop with the 100 nF fitted vs removed.
+- [ ] An ESP32 brownout on TX with an undersized bulk cap.
+- [ ] LCR reading of a 4.7 µF 0402 at 3.3 V bias.
+
+**/posts/sar-adc-successive-approximation/** (v3.C)
+- [ ] Measured divider readings at 3, 15 and 28 sampling cycles.
+- [ ] VREF ripple vs code spread; aliasing with and without the RC filter.
+
+**/posts/hardware-in-the-loop-testing/** (v3.C)
+- [ ] Measured trip latency from fault injection to gates-safe.
+- [ ] Scope capture of a flaky plant-model staircase; a real BKIN nuisance-trip profile.
+
+**/posts/risc-vs-cisc/** (v3.C)
+- [ ] Real arm-none-eabi-gcc (Thumb) and rv32imc disassembly of the worked example, with byte sizes.
 
 ## 12. Winnability plan (v3) — 2026-12-08
 
