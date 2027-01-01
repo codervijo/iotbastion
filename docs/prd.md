@@ -95,7 +95,7 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v2.G** | bench cluster | new posts: firmware extraction with binwalk on a real image; voltage glitching / side-channel bench post; TF-M / TrustZone-M; expand secure-boot post (`mcuboot`) and CAN post (`can bus hacking/attack/security`). Requires operator bench material — no synthesized bench detail Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v3.A** | kickoff / winnability lock | lock §12 keyword → URL list. Fix existing targets: timeline post off `cra deadline` (SERP is Canada Revenue Agency) onto `cyber resilience act timeline`; add `bootloader` (secure-boot post) and `what is can bus` (CAN post) as secondaries. Set per-URL review dates Done 2026-12-24: timeline retargeted, `bootloader` / `what is can bus` / Cortex 10-pin sections added, v3.B URLs locked (§10), `rtos` rechecked (§12). `openocd` SERP still unsettled (third sample returned only google.com redirect rows) — recheck before writing it in v3.B | ✅ |
 | **v3.B** | on-topic quick wins | openocd, buildroot, stride threat model, firmware vs software, checksum vs CRC vs signature, UART, ECC for embedded, static analysis (§12 table A). Practitioner depth, each linking into JTAG / secure-boot / CRA clusters. OpenOCD + Buildroot need operator bench material Written 2026-12-24: 8 pages, 2,500–3,400 words each, every claim linked to a fetched primary source; first-hand additions in §11 | ✅ |
-| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), 2–3/week, 2k–10k-volume terms first (best measured ratio, §12). §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters. **Extension (2026-12-24):** second wide sweep with broader embedded-fundamentals seeds, same filter (KD ≤ 20, ≥2 UGC/small on page 1), aiming for 60–80 more pages. Result: 49 pages kept (§12 table C) — the only measured route from ~10k to 10× (~22k/mo) Batch 1 (8 pages) published 2027-01-01; batch 2 published 2027-01-01; batch 3 published 2027-01-01; batch 4 published 2027-01-01 — §10 | 🚧 |
+| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), 2–3/week, 2k–10k-volume terms first (best measured ratio, §12). §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters. **Extension (2026-12-24):** second wide sweep with broader embedded-fundamentals seeds, same filter (KD ≤ 20, ≥2 UGC/small on page 1), aiming for 60–80 more pages. Result: 49 pages kept (§12 table C) — the only measured route from ~10k to 10× (~22k/mo) Batch 1 (8 pages) published 2027-01-01; batch 2 published 2027-01-01; batch 3 published 2027-01-01; batch 4 published 2027-01-01; batch 5 published 2027-01-01 — §10 | 🚧 |
 | **v3.D** | indexing + links | request indexing per new URL; weekly coverage check. Gate: if <40% of v3 URLs indexed at 4 weeks, pause v3.C and pursue relevant links (weak page-1 sites sit at DR 0–16 with ~50–130 referring domains). 4/8/12-week per-URL review: pos 11–20 → refresh + internal links; zero impressions at 12 weeks → stop that cluster | planned |
 
 v1.D and v1.E shipped ahead of v1.C completing (commit `a9c2884`). The
@@ -349,6 +349,19 @@ builds, so pages ship complete without them).
 | /posts/crystal-oscillator/ | crystal oscillator | oscillator circuit |
 | /posts/colpitts-oscillator/ | colpitts oscillator | — |
 
+**v3.C batch 5 URLs (locked 2027-01-01).** Security-adjacent pages first (TRNG, HMAC, Hamming, ring oscillator as the TRNG entropy source), plus the two hubs that unblock held pages: PWM (then `arduino pwm`, `servo pwm`) and RS-232 (then `rs232 vs rs485`). Table C `crc` is **not** a separate page: `crc` is already a secondary of /posts/checksum-vs-crc-vs-signature/ (§10), so a second URL would cannibalise it.
+
+| URL | Primary | Secondaries |
+|---|---|---|
+| /posts/true-random-number-generator/ | true random number generator | trng |
+| /posts/hmac/ | hmac hash | hmac-sha-256 |
+| /posts/hamming-code/ | hamming code | — |
+| /posts/ring-oscillator/ | ring oscillator | — |
+| /posts/endianness/ | little endian big endian | little endian, big endian |
+| /posts/pull-up-vs-pull-down-resistor/ | pull up pull down resistor | pull down resistor, pull-up vs pull-down resistor, pull-up resistor arduino |
+| /posts/pwm-pulse-width-modulation/ | pwm pulse width modulation | pwm |
+| /posts/rs-232/ | rs232 | rs-232 |
+
 Review dates for every v3 URL: 4, 8 and 12 weeks after its publish date
 (v3.D). v3.A retargets above: 2027-01-21 / 02-18 / 03-18.
 
@@ -596,6 +609,30 @@ delete the line here. Never synthesize these — they are the author's only.
 
 **/posts/colpitts-oscillator/** (v3.C)
 - [ ] Build the 1 MHz design and record frequency and amplitude vs the derived 1.023 MHz / 2.2 V; find the emitter resistor where it stops starting.
+
+**/posts/true-random-number-generator/** (v3.C)
+- [ ] Misconfigure the RNG clock on a real STM32F4 and capture CECS/CEIS; time the CTR_DRBG seed.
+
+**/posts/ring-oscillator/** (v3.C)
+- [ ] Measure a 5-stage 74HC04 ring at 4.5 V against the derived 4.2–11.1 MHz; drift with heat; FPGA netlist with and without DONT_TOUCH.
+
+**/posts/hmac/** (v3.C)
+- [ ] Time HMAC-SHA-256 on a real MCU with/without precomputed ipad/opad or hardware SHA; memcmp vs constant-time compare timing on target.
+
+**/posts/hamming-code/** (v3.C)
+- [ ] Trigger a real STM32G4 FLASH_ECCR ECCC event and capture it; software SECDED overhead on a target MCU.
+
+**/posts/endianness/** (v3.C)
+- [ ] Run the struct and get_be32 examples under arm-none-eabi-gcc on a Cortex-M4; read AIRCR bit 15 on an STM32.
+
+**/posts/pull-up-vs-pull-down-resistor/** (v3.C)
+- [ ] Scope rise time with internal pull-up vs 10 kΩ on a real cable; capture an ESP32 GPIO12-high boot failure.
+
+**/posts/pwm-pulse-width-modulation/** (v3.C)
+- [ ] Scope the CCR glitch with/without OC1PE; measured ripple on the 10 kΩ/1 µF filter; 500 ns dead-time gate waveforms; BKIN trip latency.
+
+**/posts/rs-232/** (v3.C)
+- [ ] Measure idle voltages on DB9 pins 2/3 for a PC/adapter and a MAX3232 board; scope the same byte at logic and RS-232 level; photo of a null-modem adapter.
 
 ## 12. Winnability plan (v3) — 2026-12-08
 
