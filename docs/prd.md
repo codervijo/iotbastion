@@ -95,7 +95,7 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v2.G** | bench cluster | new posts: firmware extraction with binwalk on a real image; voltage glitching / side-channel bench post; TF-M / TrustZone-M; expand secure-boot post (`mcuboot`) and CAN post (`can bus hacking/attack/security`). Requires operator bench material — no synthesized bench detail Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v3.A** | kickoff / winnability lock | lock §12 keyword → URL list. Fix existing targets: timeline post off `cra deadline` (SERP is Canada Revenue Agency) onto `cyber resilience act timeline`; add `bootloader` (secure-boot post) and `what is can bus` (CAN post) as secondaries. Set per-URL review dates Done 2026-12-24: timeline retargeted, `bootloader` / `what is can bus` / Cortex 10-pin sections added, v3.B URLs locked (§10), `rtos` rechecked (§12). `openocd` SERP still unsettled (third sample returned only google.com redirect rows) — recheck before writing it in v3.B | ✅ |
 | **v3.B** | on-topic quick wins | openocd, buildroot, stride threat model, firmware vs software, checksum vs CRC vs signature, UART, ECC for embedded, static analysis (§12 table A). Practitioner depth, each linking into JTAG / secure-boot / CRA clusters. OpenOCD + Buildroot need operator bench material Written 2026-12-24: 8 pages, 2,500–3,400 words each, every claim linked to a fetched primary source; first-hand additions in §11 | ✅ |
-| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), 2–3/week, 2k–10k-volume terms first (best measured ratio, §12). §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters. **Extension (2026-12-24):** second wide sweep with broader embedded-fundamentals seeds, same filter (KD ≤ 20, ≥2 UGC/small on page 1), aiming for 60–80 more pages. Result: 49 pages kept (§12 table C) — the only measured route from ~10k to 10× (~22k/mo) Batch 1 (8 pages) published 2027-01-01; batch 2 published 2027-01-01; batch 3 published 2027-01-01 — §10 | 🚧 |
+| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), 2–3/week, 2k–10k-volume terms first (best measured ratio, §12). §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters. **Extension (2026-12-24):** second wide sweep with broader embedded-fundamentals seeds, same filter (KD ≤ 20, ≥2 UGC/small on page 1), aiming for 60–80 more pages. Result: 49 pages kept (§12 table C) — the only measured route from ~10k to 10× (~22k/mo) Batch 1 (8 pages) published 2027-01-01; batch 2 published 2027-01-01; batch 3 published 2027-01-01; batch 4 published 2027-01-01 — §10 | 🚧 |
 | **v3.D** | indexing + links | request indexing per new URL; weekly coverage check. Gate: if <40% of v3 URLs indexed at 4 weeks, pause v3.C and pursue relevant links (weak page-1 sites sit at DR 0–16 with ~50–130 referring domains). 4/8/12-week per-URL review: pos 11–20 → refresh + internal links; zero impressions at 12 weeks → stop that cluster | planned |
 
 v1.D and v1.E shipped ahead of v1.C completing (commit `a9c2884`). The
@@ -336,6 +336,19 @@ builds, so pages ship complete without them).
 | /posts/esp32-vs-arduino/ | esp32 vs arduino | — |
 | /posts/lorawan-range/ | lorawan range | — |
 
+**v3.C batch 4 URLs (locked 2027-01-01).** The held op-amp cluster shipped together (hub: op-amp-circuits), plus the oscillator pair with crystal-oscillator as hub. `op amp gain formula` and `summing op amp` sit below the 2k band but complete the cluster.
+
+| URL | Primary | Secondaries |
+|---|---|---|
+| /posts/op-amp-circuits/ | op amp circuits | op amp configurations |
+| /posts/inverting-vs-non-inverting-op-amp/ | inverting and non inverting op amp | non inverting op amp, inverting op amp |
+| /posts/op-amp-buffer/ | buffer op amp | voltage follower op amp |
+| /posts/op-amp-integrator/ | op amp integrator | — |
+| /posts/summing-op-amp/ | summing op amp | — |
+| /posts/op-amp-gain-formula/ | op amp gain formula | — |
+| /posts/crystal-oscillator/ | crystal oscillator | oscillator circuit |
+| /posts/colpitts-oscillator/ | colpitts oscillator | — |
+
 Review dates for every v3 URL: 4, 8 and 12 weeks after its publish date
 (v3.D). v3.A retargets above: 2027-01-21 / 02-18 / 03-18.
 
@@ -559,6 +572,30 @@ delete the line here. Never synthesize these — they are the author's only.
 
 **/posts/lorawan-range/** (v3.C)
 - [ ] RSSI/SNR drive test at SF7 vs SF12 from one gateway; basement vs ground-floor packet success; PCB antenna VSWR in and out of the enclosure.
+
+**/posts/op-amp-circuits/** (v3.C)
+- [ ] Scope capture of an LM358B follower clipping on 3.3 V vs the MCP6002; comparator-mode delay vs a real comparator; transimpedance ringing with and without CF.
+
+**/posts/inverting-vs-non-inverting-op-amp/** (v3.C)
+- [ ] Measured −3 dB point at gain −1 vs +2 on an MCP6002; measured offset of the gain-1001 stage.
+
+**/posts/op-amp-buffer/** (v3.C)
+- [ ] Scope the ADC-pin kickback with and without the buffer at 15 and 84 cycles; step into 150 nF with/without RISO; MCP6002 output floor on 3.3 V.
+
+**/posts/op-amp-gain-formula/** (v3.C)
+- [ ] Measured ×1000 single-stage response at 1 kHz and 10 kHz and its output offset on an MCP6002.
+
+**/posts/op-amp-integrator/** (v3.C)
+- [ ] Scope capture of the power-up rail run; dielectric-absorption step after reset, X7R vs C0G.
+
+**/posts/summing-op-amp/** (v3.C)
+- [ ] Measured GPIO-DAC staircase and INL on an RP2040; MCP6002 output swing limit at 3.3 V.
+
+**/posts/crystal-oscillator/** (v3.C)
+- [ ] Measured frequency offset with wrong vs correct load caps; RADD negative-resistance test on a Nucleo HSE/LSE; CSS trip by pulling the HSE crystal.
+
+**/posts/colpitts-oscillator/** (v3.C)
+- [ ] Build the 1 MHz design and record frequency and amplitude vs the derived 1.023 MHz / 2.2 V; find the emitter resistor where it stops starting.
 
 ## 12. Winnability plan (v3) — 2026-12-08
 
