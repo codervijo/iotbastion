@@ -83,6 +83,7 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v1.H** | revision tracking | optional `updated`/`updatedISO` on post meta; byline shows "Updated …", emits `dateModified` + `article:modified_time` only when set. Original `date` never bumped (listing order stable). CRA post carries its 2026-09-19 revision (commit `95c551e`) | ✅ |
 | **v1.I** | per-post FAQ | posts moved to one module each (`src/lib/bodies/<slug>.ts`, auto-registered via `import.meta.glob`); optional per-post `faq`; no FAQ section when absent. The shared CRA/secure-boot Q&As now live only on those two posts. `FAQPage` schema not added | ✅ |
 | **v1.J** | soft-404 fix | `not_found_handling` → `"404-page"`; noindex `src/pages/404.astro` (no canonical, kept out of sitemap); test asserts the config. Same pass: internal links now carry the trailing slash (no 308 hop), dropped the footer link to the nonexistent `/rss.xml`, `‹FILL›` prompts stripped from production builds, `/posts/` no longer ships every post body as island props | ✅ |
+| **v1.K** | content-integrity tests | vitest over the built `dist/`: every internal `href` resolves to a built page and ends in `/`; no sentence (>60 chars) repeats verbatim across post bodies. Both caught only by manual review in v3.C batch 2 (23 links missing `/posts/`, one shared sentence) | planned |
 | **v2.A** | kickoff / keyword-map lock | research done 2026-11-03 (§8). Lock: final post list, one target keyword per URL (no two URLs on the same term), checklist CTA per post. Build phases gated on v1.C + v1.J landing — no new URLs beside duplicate/soft-404 pages **Locked 2026-12-08 — see §10.** Gate overridden by operator ("finish all of v2"); v1.C still open. | ✅ |
 | **v2.B** | JTAG cluster | expand the JTAG post (`reading-jtag-output-locked-out`) to also own `jtag` / `jtag interface`; new JTAG/SWD connector & pinout reference (`jtag connector`, `jtag pinout`, `jtag cable`); `jtag programmer` folded into the JTAG post (SERP 2026-12-07: non-shop results are "what is it / do I need one" Q&A); `jtag debugger` dropped — SERP is shopping (product carousel, 6 of 8 organic are shops/vendors). One target keyword per URL. Existing JTAG post already ranks ~16, so this is the cheapest lift Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v2.C** | /cra-checklist/ fix | page ranks ~66 as a ~200-word gated page on a SERP shared with clinical-research-associate and Community Reinvestment Act results. Put the Annex I items on-page as HTML; spell out "Cyber Resilience Act" in title + H1; keep the PDF as the email incentive. Owns `cra compliance checklist` / `cra checklist`; `cra compliance` stays with the v2.F hub Rewritten 2026-12-07: full Annex I / Art 13–14 / Annex VII checklist on-page, ~5,600 words, sourced to EUR-Lex. | ✅ |
@@ -92,7 +93,7 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v2.G** | bench cluster | new posts: firmware extraction with binwalk on a real image; voltage glitching / side-channel bench post; TF-M / TrustZone-M; expand secure-boot post (`mcuboot`) and CAN post (`can bus hacking/attack/security`). Requires operator bench material — no synthesized bench detail Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v3.A** | kickoff / winnability lock | lock §12 keyword → URL list. Fix existing targets: timeline post off `cra deadline` (SERP is Canada Revenue Agency) onto `cyber resilience act timeline`; add `bootloader` (secure-boot post) and `what is can bus` (CAN post) as secondaries. Set per-URL review dates Done 2026-12-24: timeline retargeted, `bootloader` / `what is can bus` / Cortex 10-pin sections added, v3.B URLs locked (§10), `rtos` rechecked (§12). `openocd` SERP still unsettled (third sample returned only google.com redirect rows) — recheck before writing it in v3.B | ✅ |
 | **v3.B** | on-topic quick wins | openocd, buildroot, stride threat model, firmware vs software, checksum vs CRC vs signature, UART, ECC for embedded, static analysis (§12 table A). Practitioner depth, each linking into JTAG / secure-boot / CRA clusters. OpenOCD + Buildroot need operator bench material Written 2026-12-24: 8 pages, 2,500–3,400 words each, every claim linked to a fetched primary source; first-hand additions in §11 | ✅ |
-| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), 2–3/week, 2k–10k-volume terms first (best measured ratio, §12). §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters. **Extension (2026-12-24):** second wide sweep with broader embedded-fundamentals seeds, same filter (KD ≤ 20, ≥2 UGC/small on page 1), aiming for 60–80 more pages. Result: 49 pages kept (§12 table C) — the only measured route from ~10k to 10× (~22k/mo) Batch 1 (8 pages) published 2027-01-01 — §10 | 🚧 |
+| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), 2–3/week, 2k–10k-volume terms first (best measured ratio, §12). §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters. **Extension (2026-12-24):** second wide sweep with broader embedded-fundamentals seeds, same filter (KD ≤ 20, ≥2 UGC/small on page 1), aiming for 60–80 more pages. Result: 49 pages kept (§12 table C) — the only measured route from ~10k to 10× (~22k/mo) Batch 1 (8 pages) published 2027-01-01; batch 2 published 2027-01-01 — §10 | 🚧 |
 | **v3.D** | indexing + links | request indexing per new URL; weekly coverage check. Gate: if <40% of v3 URLs indexed at 4 weeks, pause v3.C and pursue relevant links (weak page-1 sites sit at DR 0–16 with ~50–130 referring domains). 4/8/12-week per-URL review: pos 11–20 → refresh + internal links; zero impressions at 12 weeks → stop that cluster | planned |
 
 v1.D and v1.E shipped ahead of v1.C completing (commit `a9c2884`). The
@@ -307,6 +308,19 @@ builds, so pages ship complete without them).
 | /posts/hardware-in-the-loop-testing/ | hardware in the loop | hil testing |
 | /posts/risc-vs-cisc/ | risc vs cisc | — |
 
+**v3.C batch 2 URLs (locked 2027-01-01).** 2k–10k WW band, embedded/security-adjacent first; `rs232 vs rs485` held back so it doesn't pre-empt the RS-232 page.
+
+| URL | Primary | Secondaries |
+|---|---|---|
+| /posts/can-fd/ | can fd | can and can fd |
+| /posts/lin-bus/ | lin bus | what is lin bus |
+| /posts/bitwise-operators-in-c/ | bitwise operators in c | bitwise in c, bitwise xor in c |
+| /posts/bit-masking-in-c/ | bitwise mask | bit masking |
+| /posts/matter-over-thread/ | matter over thread | — |
+| /posts/stm32-vs-esp32/ | stm32 vs esp32 | — |
+| /posts/what-is-lorawan/ | lorawan meaning | what is lorawan |
+| /posts/what-is-zigbee/ | what is zigbee | — |
+
 Review dates for every v3 URL: 4, 8 and 12 weeks after its publish date
 (v3.D). v3.A retargets above: 2027-01-21 / 02-18 / 03-18.
 
@@ -476,6 +490,35 @@ delete the line here. Never synthesize these — they are the author's only.
 
 **/posts/risc-vs-cisc/** (v3.C)
 - [ ] Real arm-none-eabi-gcc (Thumb) and rv32imc disassembly of the worked example, with byte sizes.
+
+**/posts/can-fd/** (v3.C)
+- [ ] Scope capture of the FDF→res loop delay and SSP with TDC on/off at 5 Mbit/s.
+- [ ] Analyzer traces of an ISO vs non-ISO CRC failure and a Classical node destroying an FD frame.
+
+**/posts/lin-bus/** (v3.C)
+- [ ] Logic-analyzer capture of a real break, sync and PID decode.
+- [ ] Measured responder RC drift against the 11-bit break threshold; a spoofed go-to-sleep demo.
+
+**/posts/bitwise-operators-in-c/** (v3.C)
+- [ ] arm-none-eabi-gcc output for `1u << n` with n=32 on a Cortex-M4; target-side UBSan output.
+
+**/posts/bit-masking-in-c/** (v3.C)
+- [ ] Scope capture of a BSRR write vs an ODR read-modify-write.
+- [ ] Real-hardware demo of an RMW lost to an ISR; a bit-band alias write toggling PA5.
+
+**/posts/matter-over-thread/** (v3.C)
+- [ ] chip-tool log of commissioning stalling without a border router.
+- [ ] Measured current at 5 s vs 60 min slow poll; BDX OTA transfer time on a real mesh.
+
+**/posts/stm32-vs-esp32/** (v3.C)
+- [ ] Measured deep-sleep current, S3/C6 vs U585 Stop 2.
+- [ ] SPI-clip dump of an unencrypted ESP32 module through binwalk; ADC noise histograms; `idf.py efuse-summary` before/after release mode.
+
+**/posts/what-is-lorawan/** (v3.C)
+- [ ] Measured airtime vs the derived table; a network-server log rejecting frames after an ABP counter reset.
+
+**/posts/what-is-zigbee/** (v3.C)
+- [ ] Sniffer capture of a default-key join vs an install-code join; packet loss on ch 18 vs 25 near a busy AP.
 
 ## 12. Winnability plan (v3) — 2026-12-08
 
