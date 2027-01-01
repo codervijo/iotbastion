@@ -73,3 +73,23 @@ https://search.google.com/search-console directly.
 - **Action:** commits `ac6d82f`–`03a3a5b` (v1.J, v2.A–G) shipped 2026-12-08. Logged retroactively 2026-12-24.
 - **Result:** interim 2026-12-24: 854 impressions / 4 clicks (2026-12-09→12-22, avg pos 38.1), ~9.3×. Daily rose from ~5 to 47–164 from 2026-12-13. Indexed 25/27; `teardown-krack-wpa2` and `teardown-braktooth-bluetooth-classic` are "crawled – currently not indexed". Top pages 28d: JTAG/SWD pinout 254 imp (pos 19), binwalk 125 (45.6), /cra-checklist/ 111 (71.0), CRA timeline 70 (79.1), EN 18031 69 (52.8). Final review 2027-01-05.
 - **Learning:** TBD. Early read: the pinout reference (pos 19) and secure-boot post (pos 8.2) are the nearest page-1 candidates; CRA terms (`cra checklist` 67 imp, pos 76) still sit deep, consistent with §12's link-gated read.
+
+## 2027-01-01 — v3.B–v3.G (48 winnable-keyword pages) lift impressions to ~12k/mo within 4–8 weeks
+- **Status:** active
+- **Hypothesis:** pages that pass the §12 winnability test (KD ≤ 20, ≥2 UGC/small sites on page 1), targeted mostly at the 2k–10k WW band, convert at this site's measured impression/volume ratios, so 48 new pages take the site from ~1.5k to ~12k impressions/mo once indexed.
+- **KPI:** GSC impressions per 28d; indexed share of the 48 v3 URLs; per-URL impressions at 4/8/12 weeks (PRD §10 review dates).
+- **Baseline:** ~1,100–1,900 impressions/mo, ~0 clicks (measured: 438 in 2026-12-16→22, 265 in 2026-12-23→29, holiday week).
+- **Action:** v3.B (8 pages, 2026-12-24), v3.C–v3.G (40 pages, 2027-01-01); commits `704542c`–`f0d7827`. Then stop building and let pages crawl/index; operator requests indexing for the new URLs.
+- **Estimate (synthesized, not measured):** WW volume × this site's measured monthly impressions/volume ratio by band — <2k: 0.024–0.146 (mid 0.07); 2k–10k: 0.031–0.086 (mid 0.04); >20k: 0.001–0.005 (mid 0.004); 10k–20k interpolated 0.005–0.031 (mid 0.02, no measured page).
+
+  | Pages | Count | Low | Mid | High |
+  |---|---|---|---|---|
+  | Existing v1/v2 (measured) | 27 | 1,100 | 1,500 | 1,900 |
+  | v3.B | 8 | ~1,400 | ~1,800 | ~3,900 |
+  | v3.C–v3.G | 40 | 6,300 | 9,400 | 18,800 |
+  | Total, ~all indexed | 75 | ~8,800 | ~12,700 | ~24,600 |
+  | Total, 24% of v3 indexed (fleet rate) | 75 | ~3,000 | ~4,300 | ~7,700 |
+
+  Weaknesses: ratios come from ~10 own pages; v3.B low/high scaled from its mid; head terms (pwm 110k, rs232 90.5k, endianness 33k WW) add little at <0.5%. This site indexed 25/27 v2 pages in ~2 days, so the "all indexed" row is the likelier one, not assured.
+- **Result:** review 2027-01-21 (v3.B 4 weeks) and 2027-01-29 (v3.C–v3.G 4 weeks). v3.L gate: <40% of v3 URLs indexed at 4 weeks → pause v3.H–v3.K, work on links.
+- **Learning:** TBD.
