@@ -85,7 +85,7 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v1.H** | revision tracking | optional `updated`/`updatedISO` on post meta; byline shows "Updated …", emits `dateModified` + `article:modified_time` only when set. Original `date` never bumped (listing order stable). CRA post carries its 2026-09-19 revision (commit `95c551e`) | ✅ |
 | **v1.I** | per-post FAQ | posts moved to one module each (`src/lib/bodies/<slug>.ts`, auto-registered via `import.meta.glob`); optional per-post `faq`; no FAQ section when absent. The shared CRA/secure-boot Q&As now live only on those two posts. `FAQPage` schema not added | ✅ |
 | **v1.J** | soft-404 fix | `not_found_handling` → `"404-page"`; noindex `src/pages/404.astro` (no canonical, kept out of sitemap); test asserts the config. Same pass: internal links now carry the trailing slash (no 308 hop), dropped the footer link to the nonexistent `/rss.xml`, `‹FILL›` prompts stripped from production builds, `/posts/` no longer ships every post body as island props | ✅ |
-| **v1.K** | content-integrity tests | vitest over the built `dist/`: every internal `href` resolves to a built page and ends in `/`; no sentence (>60 chars) repeats verbatim across post bodies. Both caught only by manual review in v3.C batch 2 (23 links missing `/posts/`, one shared sentence) | planned |
+| **v1.K** | content-integrity tests | vitest over the built `dist/`: every internal `href` resolves to a built page and ends in `/`; no sentence (>60 chars) repeats verbatim across post bodies. Both caught only by manual review in v3.D (23 links missing `/posts/`, one shared sentence) | planned |
 | **v2.A** | kickoff / keyword-map lock | research done 2026-11-03 (§8). Lock: final post list, one target keyword per URL (no two URLs on the same term), checklist CTA per post. Build phases gated on v1.C + v1.J landing — no new URLs beside duplicate/soft-404 pages **Locked 2026-12-08 — see §10.** Gate overridden by operator ("finish all of v2"); v1.C still open. | ✅ |
 | **v2.B** | JTAG cluster | expand the JTAG post (`reading-jtag-output-locked-out`) to also own `jtag` / `jtag interface`; new JTAG/SWD connector & pinout reference (`jtag connector`, `jtag pinout`, `jtag cable`); `jtag programmer` folded into the JTAG post (SERP 2026-12-07: non-shop results are "what is it / do I need one" Q&A); `jtag debugger` dropped — SERP is shopping (product carousel, 6 of 8 organic are shops/vendors). One target keyword per URL. Existing JTAG post already ranks ~16, so this is the cheapest lift Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v2.C** | /cra-checklist/ fix | page ranks ~66 as a ~200-word gated page on a SERP shared with clinical-research-associate and Community Reinvestment Act results. Put the Annex I items on-page as HTML; spell out "Cyber Resilience Act" in title + H1; keep the PDF as the email incentive. Owns `cra compliance checklist` / `cra checklist`; `cra compliance` stays with the v2.F hub Rewritten 2026-12-07: full Annex I / Art 13–14 / Annex VII checklist on-page, ~5,600 words, sourced to EUR-Lex. | ✅ |
@@ -95,8 +95,16 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v2.G** | bench cluster | new posts: firmware extraction with binwalk on a real image; voltage glitching / side-channel bench post; TF-M / TrustZone-M; expand secure-boot post (`mcuboot`) and CAN post (`can bus hacking/attack/security`). Requires operator bench material — no synthesized bench detail Shipped 2026-12-08; first-hand additions tracked in §11. | ✅ |
 | **v3.A** | kickoff / winnability lock | lock §12 keyword → URL list. Fix existing targets: timeline post off `cra deadline` (SERP is Canada Revenue Agency) onto `cyber resilience act timeline`; add `bootloader` (secure-boot post) and `what is can bus` (CAN post) as secondaries. Set per-URL review dates Done 2026-12-24: timeline retargeted, `bootloader` / `what is can bus` / Cortex 10-pin sections added, v3.B URLs locked (§10), `rtos` rechecked (§12). `openocd` SERP still unsettled (third sample returned only google.com redirect rows) — recheck before writing it in v3.B | ✅ |
 | **v3.B** | on-topic quick wins | openocd, buildroot, stride threat model, firmware vs software, checksum vs CRC vs signature, UART, ECC for embedded, static analysis (§12 table A). Practitioner depth, each linking into JTAG / secure-boot / CRA clusters. OpenOCD + Buildroot need operator bench material Written 2026-12-24: 8 pages, 2,500–3,400 words each, every claim linked to a fetched primary source; first-hand additions in §11 | ✅ |
-| **v3.C** | fundamentals cluster | 24 pages from §12 table B (embedded system, RTOS, FSMs, RS-232, LDO, DMA, EEPROM, GPIO, I3C, SPI vs I2C, …), 2–3/week, 2k–10k-volume terms first (best measured ratio, §12). §3 depth rule applies: register/bus/timing detail, failure modes, link into security clusters. **Extension (2026-12-24):** second wide sweep with broader embedded-fundamentals seeds, same filter (KD ≤ 20, ≥2 UGC/small on page 1), aiming for 60–80 more pages. Result: 49 pages kept (§12 table C) — the only measured route from ~10k to 10× (~22k/mo) Batch 1 (8 pages) published 2027-01-01; batch 2 published 2027-01-01; batch 3 published 2027-01-01; batch 4 published 2027-01-01; batch 5 published 2027-01-01 — §10 | 🚧 |
-| **v3.D** | indexing + links | request indexing per new URL; weekly coverage check. Gate: if <40% of v3 URLs indexed at 4 weeks, pause v3.C and pursue relevant links (weak page-1 sites sit at DR 0–16 with ~50–130 referring domains). 4/8/12-week per-URL review: pos 11–20 → refresh + internal links; zero impressions at 12 weeks → stop that cluster | planned |
+| **v3.C** | fundamentals I | volatile, ring buffer, ISR, SPI vs I2C, decoupling caps, SAR ADC, HIL, RISC vs CISC (§12 table B). 8 pages, published 2027-01-01 — URLs §10, first-hand additions §11. Scope for v3.C–v3.K: pages from §12 table B (24) and table C (49 kept from the extension sweep, 2026-12-24), 2k–10k-volume terms first (best measured ratio, §12); §3 depth rule applies. | ✅ |
+| **v3.D** | fundamentals II | CAN FD, LIN, bitwise operators, bit masking, Matter over Thread, STM32 vs ESP32, LoRaWAN, Zigbee. 8 pages, published 2027-01-01 — URLs §10, first-hand additions §11. | ✅ |
+| **v3.E** | fundamentals III | MOSFET switch, MOSFET vs BJT, NPN vs PNP, latch vs flip-flop, ASIC vs FPGA, 3D NAND, ESP32 vs Arduino, LoRaWAN range. 8 pages, published 2027-01-01 — URLs §10, first-hand additions §11. | ✅ |
+| **v3.F** | op-amp + oscillator clusters | op-amp circuits hub, inverting/non-inverting, buffer, gain formula, integrator, summing; crystal (hub) + Colpitts. Standardised on MCP6002. 8 pages, published 2027-01-01 — URLs §10, first-hand additions §11. | ✅ |
+| **v3.G** | security-adjacent + hubs | TRNG, ring oscillator, HMAC, Hamming code, endianness, pull-up/pull-down, PWM hub, RS-232 hub. 8 pages, published 2027-01-01 — URLs §10, first-hand additions §11. | ✅ |
+| **v3.H** | fundamentals (remaining) | 8 pages from the 33 left in §12 tables B/C (incl. `arduino pwm`, `servo pwm`, `rs232 vs rs485` now that their hubs exist); URLs locked in §10 at phase start | planned |
+| **v3.I** | fundamentals (remaining) | 8 pages from the 33 left in §12 tables B/C (incl. `arduino pwm`, `servo pwm`, `rs232 vs rs485` now that their hubs exist); URLs locked in §10 at phase start | planned |
+| **v3.J** | fundamentals (remaining) | 8 pages from the 33 left in §12 tables B/C (incl. `arduino pwm`, `servo pwm`, `rs232 vs rs485` now that their hubs exist); URLs locked in §10 at phase start | planned |
+| **v3.K** | fundamentals (remaining) | 9 pages from the 33 left in §12 tables B/C (incl. `arduino pwm`, `servo pwm`, `rs232 vs rs485` now that their hubs exist); URLs locked in §10 at phase start | planned |
+| **v3.L** | indexing + links | request indexing per new URL; weekly coverage check. Gate: if <40% of v3 URLs indexed at 4 weeks, pause v3.H–v3.K and pursue relevant links (weak page-1 sites sit at DR 0–16 with ~50–130 referring domains). 4/8/12-week per-URL review: pos 11–20 → refresh + internal links; zero impressions at 12 weeks → stop that cluster | planned |
 
 v1.D and v1.E shipped ahead of v1.C completing (commit `a9c2884`). The
 original gating rule — fix the duplicate bodies before optimising how Google
@@ -296,7 +304,7 @@ builds, so pages ship complete without them).
 | /posts/elliptic-curve-cryptography-embedded/ | elliptic curve cryptography | ecc, ecdsa |
 | /posts/static-analysis-embedded-c/ | static analysis | static code analysis |
 
-**v3.C batch 1 URLs (locked 2027-01-01).** Picked from §12 table B, WW
+**v3.C URLs (locked 2027-01-01).** Picked from §12 table B, WW
 2k–10k band first (best measured ratio).
 
 | URL | Primary | Secondaries |
@@ -310,7 +318,7 @@ builds, so pages ship complete without them).
 | /posts/hardware-in-the-loop-testing/ | hardware in the loop | hil testing |
 | /posts/risc-vs-cisc/ | risc vs cisc | — |
 
-**v3.C batch 2 URLs (locked 2027-01-01).** 2k–10k WW band, embedded/security-adjacent first; `rs232 vs rs485` held back so it doesn't pre-empt the RS-232 page.
+**v3.D URLs (locked 2027-01-01).** 2k–10k WW band, embedded/security-adjacent first; `rs232 vs rs485` held back so it doesn't pre-empt the RS-232 page.
 
 | URL | Primary | Secondaries |
 |---|---|---|
@@ -323,7 +331,7 @@ builds, so pages ship complete without them).
 | /posts/what-is-lorawan/ | lorawan meaning | what is lorawan |
 | /posts/what-is-zigbee/ | what is zigbee | — |
 
-**v3.C batch 3 URLs (locked 2027-01-01).** §12 table C, 2k–10k WW band (table B has no band terms left). PWM variants (`arduino pwm`, `servo pwm`) held until the PWM head page exists; op-amp pages held to ship as one cluster.
+**v3.E URLs (locked 2027-01-01).** §12 table C, 2k–10k WW band (table B has no band terms left). PWM variants (`arduino pwm`, `servo pwm`) held until the PWM head page exists; op-amp pages held to ship as one cluster.
 
 | URL | Primary | Secondaries |
 |---|---|---|
@@ -336,7 +344,7 @@ builds, so pages ship complete without them).
 | /posts/esp32-vs-arduino/ | esp32 vs arduino | — |
 | /posts/lorawan-range/ | lorawan range | — |
 
-**v3.C batch 4 URLs (locked 2027-01-01).** The held op-amp cluster shipped together (hub: op-amp-circuits), plus the oscillator pair with crystal-oscillator as hub. `op amp gain formula` and `summing op amp` sit below the 2k band but complete the cluster.
+**v3.F URLs (locked 2027-01-01).** The held op-amp cluster shipped together (hub: op-amp-circuits), plus the oscillator pair with crystal-oscillator as hub. `op amp gain formula` and `summing op amp` sit below the 2k band but complete the cluster.
 
 | URL | Primary | Secondaries |
 |---|---|---|
@@ -349,7 +357,7 @@ builds, so pages ship complete without them).
 | /posts/crystal-oscillator/ | crystal oscillator | oscillator circuit |
 | /posts/colpitts-oscillator/ | colpitts oscillator | — |
 
-**v3.C batch 5 URLs (locked 2027-01-01).** Security-adjacent pages first (TRNG, HMAC, Hamming, ring oscillator as the TRNG entropy source), plus the two hubs that unblock held pages: PWM (then `arduino pwm`, `servo pwm`) and RS-232 (then `rs232 vs rs485`). Table C `crc` is **not** a separate page: `crc` is already a secondary of /posts/checksum-vs-crc-vs-signature/ (§10), so a second URL would cannibalise it.
+**v3.G URLs (locked 2027-01-01).** Security-adjacent pages first (TRNG, HMAC, Hamming, ring oscillator as the TRNG entropy source), plus the two hubs that unblock held pages: PWM (then `arduino pwm`, `servo pwm`) and RS-232 (then `rs232 vs rs485`). Table C `crc` is **not** a separate page: `crc` is already a secondary of /posts/checksum-vs-crc-vs-signature/ (§10), so a second URL would cannibalise it.
 
 | URL | Primary | Secondaries |
 |---|---|---|
@@ -363,7 +371,7 @@ builds, so pages ship complete without them).
 | /posts/rs-232/ | rs232 | rs-232 |
 
 Review dates for every v3 URL: 4, 8 and 12 weeks after its publish date
-(v3.D). v3.A retargets above: 2027-01-21 / 02-18 / 03-18.
+(v3.L). v3.A retargets above: 2027-01-21 / 02-18 / 03-18.
 
 All ‹FILL› blocks removed 2026-12-08 (operator decision); the prompts are
 preserved in §11 for adding the bench detail back later.
@@ -532,106 +540,106 @@ delete the line here. Never synthesize these — they are the author's only.
 **/posts/risc-vs-cisc/** (v3.C)
 - [ ] Real arm-none-eabi-gcc (Thumb) and rv32imc disassembly of the worked example, with byte sizes.
 
-**/posts/can-fd/** (v3.C)
+**/posts/can-fd/** (v3.D)
 - [ ] Scope capture of the FDF→res loop delay and SSP with TDC on/off at 5 Mbit/s.
 - [ ] Analyzer traces of an ISO vs non-ISO CRC failure and a Classical node destroying an FD frame.
 
-**/posts/lin-bus/** (v3.C)
+**/posts/lin-bus/** (v3.D)
 - [ ] Logic-analyzer capture of a real break, sync and PID decode.
 - [ ] Measured responder RC drift against the 11-bit break threshold; a spoofed go-to-sleep demo.
 
-**/posts/bitwise-operators-in-c/** (v3.C)
+**/posts/bitwise-operators-in-c/** (v3.D)
 - [ ] arm-none-eabi-gcc output for `1u << n` with n=32 on a Cortex-M4; target-side UBSan output.
 
-**/posts/bit-masking-in-c/** (v3.C)
+**/posts/bit-masking-in-c/** (v3.D)
 - [ ] Scope capture of a BSRR write vs an ODR read-modify-write.
 - [ ] Real-hardware demo of an RMW lost to an ISR; a bit-band alias write toggling PA5.
 
-**/posts/matter-over-thread/** (v3.C)
+**/posts/matter-over-thread/** (v3.D)
 - [ ] chip-tool log of commissioning stalling without a border router.
 - [ ] Measured current at 5 s vs 60 min slow poll; BDX OTA transfer time on a real mesh.
 
-**/posts/stm32-vs-esp32/** (v3.C)
+**/posts/stm32-vs-esp32/** (v3.D)
 - [ ] Measured deep-sleep current, S3/C6 vs U585 Stop 2.
 - [ ] SPI-clip dump of an unencrypted ESP32 module through binwalk; ADC noise histograms; `idf.py efuse-summary` before/after release mode.
 
-**/posts/what-is-lorawan/** (v3.C)
+**/posts/what-is-lorawan/** (v3.D)
 - [ ] Measured airtime vs the derived table; a network-server log rejecting frames after an ABP counter reset.
 
-**/posts/what-is-zigbee/** (v3.C)
+**/posts/what-is-zigbee/** (v3.D)
 - [ ] Sniffer capture of a default-key join vs an install-code join; packet loss on ch 18 vs 25 near a busy AP.
 
-**/posts/mosfet-as-a-switch/** (v3.C)
+**/posts/mosfet-as-a-switch/** (v3.E)
 - [ ] Scope capture of the gate edge through 470 Ω; drain spike with and without the flyback diode.
 - [ ] Measured FDN337N temperature at 1.5 A; PA13 load current during reset.
 
-**/posts/mosfet-vs-bjt/** (v3.C)
+**/posts/mosfet-vs-bjt/** (v3.E)
 - [ ] Measured VCE with 220 Ω vs 4.7 kΩ base resistors; relay release time, BJT vs MOSFET.
 
-**/posts/npn-vs-pnp-transistor/** (v3.C)
+**/posts/npn-vs-pnp-transistor/** (v3.E)
 - [ ] Scope of the PNP base with a 3.3 V GPIO high on a 5 V rail; turn-off time with and without the base-emitter resistor.
 
-**/posts/latch-vs-flip-flop/** (v3.C)
+**/posts/latch-vs-flip-flop/** (v3.E)
 - [ ] Logic-analyzer capture of a '373 race-through; RP2040 PIO synchronizer latency with bypass on/off.
 
-**/posts/asic-vs-fpga/** (v3.C)
+**/posts/asic-vs-fpga/** (v3.E)
 - [ ] Dump an unencrypted 7-series bitstream from SPI flash with flashrom and load it on a second board; confirm readback blocked at Level1.
 
-**/posts/3d-nand-flash/** (v3.C)
+**/posts/3d-nand-flash/** (v3.E)
 - [ ] `mtdinfo` / `ubinfo` from a real board; kernel ECC stats after an accelerated read-disturb run.
 
-**/posts/esp32-vs-arduino/** (v3.C)
+**/posts/esp32-vs-arduino/** (v3.E)
 - [ ] Measured ESP32-S3 VOH into an Uno input; esptool dump of an Arduino-built image showing plaintext credentials; Nano ESP32 deep-sleep current.
 
-**/posts/lorawan-range/** (v3.C)
+**/posts/lorawan-range/** (v3.E)
 - [ ] RSSI/SNR drive test at SF7 vs SF12 from one gateway; basement vs ground-floor packet success; PCB antenna VSWR in and out of the enclosure.
 
-**/posts/op-amp-circuits/** (v3.C)
+**/posts/op-amp-circuits/** (v3.F)
 - [ ] Scope capture of an LM358B follower clipping on 3.3 V vs the MCP6002; comparator-mode delay vs a real comparator; transimpedance ringing with and without CF.
 
-**/posts/inverting-vs-non-inverting-op-amp/** (v3.C)
+**/posts/inverting-vs-non-inverting-op-amp/** (v3.F)
 - [ ] Measured −3 dB point at gain −1 vs +2 on an MCP6002; measured offset of the gain-1001 stage.
 
-**/posts/op-amp-buffer/** (v3.C)
+**/posts/op-amp-buffer/** (v3.F)
 - [ ] Scope the ADC-pin kickback with and without the buffer at 15 and 84 cycles; step into 150 nF with/without RISO; MCP6002 output floor on 3.3 V.
 
-**/posts/op-amp-gain-formula/** (v3.C)
+**/posts/op-amp-gain-formula/** (v3.F)
 - [ ] Measured ×1000 single-stage response at 1 kHz and 10 kHz and its output offset on an MCP6002.
 
-**/posts/op-amp-integrator/** (v3.C)
+**/posts/op-amp-integrator/** (v3.F)
 - [ ] Scope capture of the power-up rail run; dielectric-absorption step after reset, X7R vs C0G.
 
-**/posts/summing-op-amp/** (v3.C)
+**/posts/summing-op-amp/** (v3.F)
 - [ ] Measured GPIO-DAC staircase and INL on an RP2040; MCP6002 output swing limit at 3.3 V.
 
-**/posts/crystal-oscillator/** (v3.C)
+**/posts/crystal-oscillator/** (v3.F)
 - [ ] Measured frequency offset with wrong vs correct load caps; RADD negative-resistance test on a Nucleo HSE/LSE; CSS trip by pulling the HSE crystal.
 
-**/posts/colpitts-oscillator/** (v3.C)
+**/posts/colpitts-oscillator/** (v3.F)
 - [ ] Build the 1 MHz design and record frequency and amplitude vs the derived 1.023 MHz / 2.2 V; find the emitter resistor where it stops starting.
 
-**/posts/true-random-number-generator/** (v3.C)
+**/posts/true-random-number-generator/** (v3.G)
 - [ ] Misconfigure the RNG clock on a real STM32F4 and capture CECS/CEIS; time the CTR_DRBG seed.
 
-**/posts/ring-oscillator/** (v3.C)
+**/posts/ring-oscillator/** (v3.G)
 - [ ] Measure a 5-stage 74HC04 ring at 4.5 V against the derived 4.2–11.1 MHz; drift with heat; FPGA netlist with and without DONT_TOUCH.
 
-**/posts/hmac/** (v3.C)
+**/posts/hmac/** (v3.G)
 - [ ] Time HMAC-SHA-256 on a real MCU with/without precomputed ipad/opad or hardware SHA; memcmp vs constant-time compare timing on target.
 
-**/posts/hamming-code/** (v3.C)
+**/posts/hamming-code/** (v3.G)
 - [ ] Trigger a real STM32G4 FLASH_ECCR ECCC event and capture it; software SECDED overhead on a target MCU.
 
-**/posts/endianness/** (v3.C)
+**/posts/endianness/** (v3.G)
 - [ ] Run the struct and get_be32 examples under arm-none-eabi-gcc on a Cortex-M4; read AIRCR bit 15 on an STM32.
 
-**/posts/pull-up-vs-pull-down-resistor/** (v3.C)
+**/posts/pull-up-vs-pull-down-resistor/** (v3.G)
 - [ ] Scope rise time with internal pull-up vs 10 kΩ on a real cable; capture an ESP32 GPIO12-high boot failure.
 
-**/posts/pwm-pulse-width-modulation/** (v3.C)
+**/posts/pwm-pulse-width-modulation/** (v3.G)
 - [ ] Scope the CCR glitch with/without OC1PE; measured ripple on the 10 kΩ/1 µF filter; 500 ns dead-time gate waveforms; BKIN trip latency.
 
-**/posts/rs-232/** (v3.C)
+**/posts/rs-232/** (v3.G)
 - [ ] Measure idle voltages on DB9 pins 2/3 for a PC/adapter and a MAX3232 board; scope the same byte at logic and RS-232 level; photo of a null-modem adapter.
 
 ## 12. Winnability plan (v3) — 2026-12-08
@@ -688,7 +696,7 @@ sweep; weakest non-UGC page-1 domain from the SERP pull.
 | bootloader | 7 small (Android/Windows intent mix) | secure-boot post secondary (v3.A) |
 | what is can bus | 7 UGC/small | CAN post secondary (v3.A) |
 
-**Table B — wide sweep, fundamentals (v3.C).** Filter: KD ≤ 20, US volume
+**Table B — wide sweep, fundamentals (v3.C–v3.K).** Filter: KD ≤ 20, US volume
 ≥ 500, ≥2 UGC/small results on page 1.
 
 | Page | Keyword(s) | US vol | WW vol | KD |
@@ -743,9 +751,9 @@ impressions × 2, pages live ~14d; DataForSEO Google Ads volume):
 Winnability test check: 8/8 "winnable" pages earned impressions; 3/10 "not
 realistic" did. Re-estimate (synthesized: ratio 0.07 / 0.04 / 0.004 by band ×
 volume): today ~2,200/mo + table A ~1,800 + table B without `rtos` ~5,400 ≈
-~9,400/mo. 10× (~22k) needs the v3.C extension sweep.
+~9,400/mo. 10× (~22k) needs the extension sweep (table C).
 
-**Table C — v3.C extension sweep, 2026-12-24.** Same filter as table B (Labs KD ≤ 20, US ≥ 500, ≥2 UGC/small on page 1). 120 candidates → 79 SERP-checked → 60 passed → 59 pages. Spend $1.01. Primaries only: US 166,860 / WW 856,900 (variants share volume clusters, so summed variants overstate). Estimate (same band ratios): ~8,600/mo for the 49 kept pages. **10 weak passes dropped 2026-12-24 (operator):** resistor symbol, mosfet symbol (image intent); zigbee vs z-wave, thread vs zigbee (consumer); lorawan gateway, ble beacon (commercial); 741 op amp, mosfet amplifier (shopping on p1); sha256 checksum (overlaps checksum page); buck-boost converter (weak UGC only). Families with no survivors: embedded Linux (device tree KD 32, initramfs KD 28), original C-idiom seeds (linker script, startup code, bit fields: volume < 500), watchdog timer (failed SERP).
+**Table C — extension sweep (v3.C–v3.K), 2026-12-24.** Same filter as table B (Labs KD ≤ 20, US ≥ 500, ≥2 UGC/small on page 1). 120 candidates → 79 SERP-checked → 60 passed → 59 pages. Spend $1.01. Primaries only: US 166,860 / WW 856,900 (variants share volume clusters, so summed variants overstate). Estimate (same band ratios): ~8,600/mo for the 49 kept pages. **10 weak passes dropped 2026-12-24 (operator):** resistor symbol, mosfet symbol (image intent); zigbee vs z-wave, thread vs zigbee (consumer); lorawan gateway, ble beacon (commercial); 741 op amp, mosfet amplifier (shopping on p1); sha256 checksum (overlaps checksum page); buck-boost converter (weak UGC only). Families with no survivors: embedded Linux (device tree KD 32, initramfs KD 28), original C-idiom seeds (linker script, startup code, bit fields: volume < 500), watchdog timer (failed SERP).
 
 | Page | Primary (secondaries) | US | WW | KD | UGC/small | Note |
 |---|---|---|---|---|---|---|
